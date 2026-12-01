@@ -10,7 +10,7 @@
 
   When you publish a new version, change CACHE_VERSION below (any new text).
 */
-const CACHE_VERSION = 'vcore-app-v3';   // Nov 30, 2026: first GitHub Pages version (vcorepro.github.io)
+const CACHE_VERSION = 'vcore-app-v4';   // Nov 30, 2026: first GitHub Pages version (vcorepro.github.io)
 const APP_FILES = [
   './',
   './index.html',
