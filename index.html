@@ -1207,6 +1207,24 @@ html.dark .fc { background: #161b26; } html.dark .fc.all { color: #eef1f7; } htm
 html.dark .fc.all[aria-pressed="true"] { background: #2966ff; border-color: #2966ff; }
 /* Dec 6, 2026 (Aldo): no background illustration in dark mode - plain dark Home screen */
 html.dark .home-img { display: none !important; }
+/* Dec 7, 2026: Toolbox Talks / Training list rows */
+.tr-badge { flex: 0 0 auto; width: 34px; height: 34px; color: #000232; display: inline-flex; align-items: center; justify-content: center; margin-right: 12px; }
+.tr-badge svg { width: 30px; height: 30px; }
+html.dark .tr-badge { color: #dfe6ff; }
+/* Dec 7, 2026: training topic chips and toolbox talk points */
+.tp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+.tp-chips .chip { min-height: 44px; font-size: 16px !important; }
+.tk-card .tk-pt + .tk-pt { border-top: 1px solid #e3e6ef; margin-top: 12px; padding-top: 12px; }
+.tk-pt .tk-h { font-weight: 700; font-size: 18px; margin-bottom: 4px; }
+.tk-pt div { line-height: 1.4; }
+.tk-print { margin: 10px 0; font-size: 10.5pt; }
+.tk-print .tk-pt { margin-bottom: 8px; page-break-inside: avoid; }
+.tk-print .tk-h { font-size: 11pt; }
+html.dark .tk-card .tk-pt + .tk-pt { border-top-color: #2a3243; }
+.tp-chips .chip[aria-pressed="true"] { background: var(--blue) !important; color: #fff !important; border-color: var(--blue) !important; }
+.tp-chips .chip[aria-pressed="true"]::before { content: "\2713  "; }
+.tp-chips .chip-other { border-style: dashed; color: var(--blue); }
+#t-ptitle[hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -2546,6 +2564,8 @@ function openMenu() {
     photo: ic('<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/>'),
     ppl:   ic('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3.2-6 6.5-6s6 2 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 1.8 5.5 5"/>'),
     sign:  ic('<path d="M4 18c3-6 5-9 7-9s-2 7 1 7 3-4 5-4 2 3 3 3"/><path d="M3 21h18"/>'),
+    talk:  ic('<path d="M4 5h16v10H10l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/>'),
+    cap:   ic('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'),
     rep:   ic('<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>'),
     home:  ic('<path d="M3 11l9-8 9 8M5 10v10h14V10"/>'),
     plus:  ic('<path d="M12 5v14M5 12h14"/>'),
@@ -2586,7 +2606,7 @@ function openMenu() {
       item('haz', I.haz, 'Hazards', hz.length) +
       item('photos', I.photo, 'Photos', photos) +
       item('people', I.ppl, 'Employers and contacts', people) +
-      item('train', I.sign, 'Training Record', trn) +
+      item('train', I.sign, 'Toolbox Talks And Training', trn) +
       item('report', I.rep, 'Report', '');
     // Hazards grouped by employer and by category; tap one to show only those items.
     const grp = (type, label, rows) => rows.length < 1 ? '' :
@@ -2628,7 +2648,8 @@ function openMenu() {
     item('home', I.home, 'Home', '') +
     item('new', I.plus, 'New inspection', '') +
     item('projects', I.site, 'Projects', projectList().length) +
-    item('trainings', I.sign, 'Training sign-ins', trainings.length) +
+    item('talks', I.talk, 'Toolbox Talks', sheetsOf('talk').length) +
+    item('trainings', I.cap, 'Training', sheetsOf('training').length) +
     item('settings', I.gear, 'Settings and backup', '') +
     '<div class="dr-bk">' + lastBackupText() + '<br><button type="button" class="link-btn" id="drBackup">Back up now</button></div>' +
     '<div class="dr-foot">VCORE Field Inspections &middot; 29 CFR 1926<br>Data is saved on this phone only.</div>' +
@@ -2676,7 +2697,7 @@ function openMenu() {
     closeMenu();
     if (k === 'haz' || k === 'site') hazardFilter = null;   // full list again
     const routes = { site: base, photos: base + '/photos', people: base + '/people', report: base + '/report',
-                     home: '#/', new: '#/new', projects: '#/projects', list: '#/inspections', trainings: '#/trainings', settings: '#/settings' };
+                     home: '#/', new: '#/new', projects: '#/projects', list: '#/inspections', trainings: '#/trainings', talks: '#/talks', settings: '#/settings' };
     // Dec 2, 2026: the menu's New inspection goes straight to the blank New Inspection form.
     // (The home + button still opens the project picker. If the name and address match an
     // existing project, the form asks to add it to that project when saved.)
@@ -4996,31 +5017,38 @@ function renderInspectionList() {
 }
 
 /* ---------- Training Sign-Ins: list of sign-in sheets ---------- */
-function renderTrainingList() {
-  setBar('Training Sign-Ins', '#/');
+function renderTrainingList(kind) {
+  kind = kind === 'talk' ? 'talk' : 'training';
+  const K = SHEET_KIND[kind];
+  setBar(K.many, '#/');
   const app = document.getElementById('app');
-  const sorted = trainings.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const sorted = sheetsOf(kind).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   let html = '';
   if (sorted.length === 0) {
-    html += '<div class="empty"><p><strong>No sign-in sheets yet.</strong></p>' +
-            '<p>Tap <strong>New Training Sign-In</strong> below, or start one from an inspection\'s findings.</p></div>';
+    html += '<div class="empty"><p><strong>No ' + K.many.toLowerCase() + ' yet.</strong></p>' +
+            '<p>Tap <strong>+ New ' + K.one + '</strong> below, or start one from an inspection\'s findings.</p></div>';
   } else {
-    html += '<div class="section-title">Training sign-in sheets (' + sorted.length + ')</div>';
-    sorted.forEach(t => {
-      const n = (t.attendees || []).length;
-      html += '<button type="button" class="card tr-card" data-tid="' + esc(t.id) + '">' +
-        '<div class="card-title">' + esc(t.title || 'Training') + '</div>' +
-        '<div class="meta">' + esc(prettyDate(t.date)) + (t.site ? ' &middot; ' + esc(t.site) : '') + '</div>' +
-        '<span class="pill">' + n + ' signed</span>' +
-        (t.inspectionId ? '<span class="pill">From inspection</span>' : '') + '</button>';
-    });
+    html += '<input type="search" id="trSearch" class="pj-search" placeholder="Search ' + (kind === 'talk' ? 'topic' : 'training') + ', site or date" autocomplete="off">' +
+            '<div class="section-title">' + K.many + ' (' + sorted.length + ')</div><div class="card in-list" id="trList">' +
+      sorted.map(t => {
+        const n = (t.attendees || []).length;
+        return '<button type="button" class="in-row pj-row tr-row" data-tid="' + esc(t.id) + '" data-search="' +
+            esc(projKey([t.title, t.site, prettyDate(t.date), t.date].join(' '))) + '">' +
+          '<span class="tr-badge" aria-hidden="true">' + (kind === 'talk' ? I_TALK : I_TRAIN) + '</span>' +
+          '<span class="in-txt"><span class="in-t">' + esc(t.title || K.one) + '</span>' +
+          '<span class="in-s row-meta"><span>' + esc(shortDate(t.date)) + ' &middot; ' + n + ' signed</span>' +
+            (t.site ? '<span class="in-cl">' + esc(t.site) + '</span>' : '') + '</span></span></button>';
+      }).join('') + '<div class="pj-none empty" hidden>Nothing matches that search.</div></div>';
   }
   app.innerHTML = html;
-  app.querySelectorAll('button.tr-card').forEach(card => {
-    card.onclick = () => go('#/train/' + card.dataset.tid);
-  });
-  setActions([makeButton('+ New Training Sign-In', 'btn-primary', () => go('#/train/new'))]);
+  const box = document.getElementById('trList');
+  if (box) wireProjectSearch(document.getElementById('trSearch'), box);
+  app.querySelectorAll('.tr-row').forEach(r => { r.onclick = () => go('#/train/' + r.dataset.tid); });
+  setActions([makeButton('+ New ' + K.one, 'btn-primary', () => go(K.newHash))]);
 }
+// Row icons for the two lists (same line style as the menu icons).
+const I_TALK  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H10l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg>';
+const I_TRAIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>';
 
 /* =====================================================================
    5. SCREEN: NEW / EDIT INSPECTION FORM
@@ -5524,12 +5552,13 @@ function renderDetail(insp) {
   html += '<div id="sec-training" style="height:14px"></div>';
   html += linked.length
     ? '<div class="card hz-list">' + linked.map(t =>
-        '<button type="button" class="hz-row tr-card" data-tid="' + esc(t.id) + '"><span class="hz-txt"><span class="hz-t">' + esc(t.title || 'Training') + '</span>' +
-        '<span class="hz-s">' + esc(prettyDate(t.date)) + ' &middot; ' + (t.attendees || []).length + ' signed</span></span></button>').join('') + '</div>'
+        '<button type="button" class="hz-row tr-card" data-tid="' + esc(t.id) + '"><span class="hz-txt"><span class="hz-t">' + esc(t.title || SHEET_KIND[sheetKind(t)].one) + '</span>' +
+        '<span class="hz-s">' + SHEET_KIND[sheetKind(t)].one + ' &middot; ' + esc(shortDate(t.date)) + ' &middot; ' + (t.attendees || []).length + ' signed</span></span></button>').join('') + '</div>'
     : '';
   // Dec 3, 2026: one clear button; it shows the steps first (unless turned off), then starts the record.
-  html += '<button type="button" class="btn btn-secondary train-big" id="trainBtn">Hazard Training Record</button>' +
-    (loadCompany().trainHelpOff ? '<button type="button" class="link-btn train-how" id="trainHow">How it works</button>' : '');
+  // Dec 7, 2026: Toolbox Talk and Training are separate.
+  // Training is started from the menu (pick the topics); this screen builds the Toolbox Talk from the walk.
+  html += '<button type="button" class="btn btn-secondary train-big" id="talkBtn">Toolbox Talk From Findings</button>';
 
   html += '<div style="margin-top:24px"><button type="button" class="btn btn-danger" id="delBtn">Delete Inspection</button></div>';
   app.innerHTML = html;
@@ -5544,10 +5573,8 @@ function renderDetail(insp) {
     if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 30);
   }
   document.getElementById('reportBtn').onclick = () => { reportAnim.start('Building your report'); go('#/insp/' + insp.id + '/report'); };
-  document.getElementById('trainBtn').onclick = () =>
-    loadCompany().trainHelpOff ? go('#/train/new/' + insp.id) : openTrainingHelp(insp.id);
-  const howBtn = document.getElementById('trainHow');
-  if (howBtn) howBtn.onclick = () => openTrainingHelp(insp.id);
+  document.getElementById('talkBtn').onclick = () => go('#/talk/new/' + insp.id);
+
   document.getElementById('editInspBtn').onclick = () => go('#/edit/' + insp.id);
   document.getElementById('addHzLink').onclick = () => go('#/insp/' + insp.id + '/hazard/new');
   const cf = document.getElementById('clearFilter');
@@ -6376,7 +6403,7 @@ const REPORT_SECTIONS = [
   { key: 'contacts',    label: 'Contacts' },
   { key: 'summary',     label: 'Summary tables (by category and employer)' },
   { key: 'interim',     label: 'Interim protection on open items' },
-  { key: 'training',    label: 'Training sign-in sheets' },
+  { key: 'training',    label: 'Toolbox talk and training sign-in sheets' },
   { key: 'photoApx',    label: 'Photo appendix (all photos, larger, at the end)' },
   { key: 'limitations', label: 'Limitations statement (from Settings)' }
 ];
@@ -6766,6 +6793,21 @@ function saveTrainings() {
   catch (e) { showToast('Could not save. Storage may be full.', true); return false; }
 }
 function findTraining(id) { return trainings.find(t => t.id === id); }
+
+/* Dec 7, 2026: two kinds of sign-in sheet, kept apart in the menu.
+     'talk'     = Toolbox Talk: a short safety talk on site (often from today's findings).
+     'training' = Training: formal training with a trainer (what a standard may require a record of).
+   Sheets saved before Dec 7 have no kind and count as Training. */
+const SHEET_KIND = {
+  talk: { one: 'Toolbox Talk', many: 'Toolbox Talks', list: '#/talks', newHash: '#/talk/new',
+          titleLbl: 'Topic', leader: 'Presented by', points: 'Talking points', sheet: 'Toolbox Talk Sign-In Sheet',
+          ack: 'By signing below, I acknowledge that I attended this toolbox talk.', ph: 'e.g. Ladder Safety', dur: 'e.g. 15 minutes' },
+  training: { one: 'Training', many: 'Training', list: '#/trainings', newHash: '#/train/new',
+          titleLbl: 'Training title', leader: 'Trainer', points: 'Topics covered', sheet: 'Training Sign-In Sheet',
+          ack: 'By signing below, I acknowledge that I attended this training.', ph: 'e.g. Fall Protection Training', dur: 'e.g. 2 hours' }
+};
+function sheetKind(t) { return t && t.kind === 'talk' ? 'talk' : 'training'; }
+function sheetsOf(kind) { return trainings.filter(t => sheetKind(t) === kind); }
 function trainingsFor(inspId) { return trainings.filter(t => t.inspectionId === inspId); }
 
 /* Topics built from an inspection's findings: one per distinct hazard,
@@ -6783,58 +6825,126 @@ function topicsFromFindings(insp) {
   return out;
 }
 
+/* Dec 7, 2026: a Toolbox Talk is generated from the site walk's hazards. For each topic kept on
+   the sheet, the talk shows what was found, why it matters and what to do - taken from the
+   inspection's own hazard items (observation, potential effect, recommended action). */
+function talkPoints(t) {
+  const insp = t.inspectionId ? findInspection(t.inspectionId) : null;
+  if (!insp) return [];
+  const keep = new Set((t.topics || []).map(x => x.toLowerCase()));
+  const seen = new Set();
+  const out = [];
+  (insp.hazards || []).forEach(h => {
+    const head = interimHeading(h);
+    const std = (h.standard || '').trim();
+    const text = head ? head + (std ? ' (' + std + ')' : '') : std;
+    const key = text.toLowerCase();
+    if (!text || !keep.has(key) || seen.has(key)) return;
+    seen.add(key);
+    out.push({ head: text, found: (h.observation || '').trim(), where: (h.location || '').trim(),
+               effect: (h.potentialEffect || '').trim(), action: (h.recommendedAction || '').trim() });
+  });
+  return out;
+}
+function talkPointsHtml(t, cls) {
+  const pts = talkPoints(t);
+  if (!pts.length) return '';
+  return '<div class="' + cls + '">' + pts.map((p, i) =>
+    '<div class="tk-pt"><div class="tk-h">' + (i + 1) + '. ' + esc(p.head) + '</div>' +
+    (p.found ? '<div><b>What we found:</b> ' + esc(p.found) + (p.where ? ' (' + esc(p.where) + ')' : '') + '</div>' : '') +
+    (p.effect ? '<div><b>Why it matters:</b> ' + esc(p.effect) + '</div>' : '') +
+    (p.action ? '<div><b>What to do:</b> ' + esc(p.action) + '</div>' : '') + '</div>').join('') + '</div>';
+}
+
+/* Training topics that aren't hazard library categories (Dec 7, 2026). Names only - no citations. */
+const TRAINING_EXTRA_TOPICS = ['Heat Illness Prevention', 'Emergency Eyewash', 'First Aid and CPR', 'Cold Stress',
+  'Emergency Action Plan', 'Fire Extinguisher Use', 'Hearing Conservation', 'Lockout/Tagout', 'Forklifts',
+  'Struck-By Hazards', 'Overhead Hazards', 'Impalement Hazards', 'Caught-In or -Between Hazards', 'Safe Lifting', 'Focus Four Hazards'];
+
 /* ---------- Training form: new or edit ---------- */
-function renderTrainingForm(existing, fromInspId) {
+function renderTrainingForm(existing, fromInspId, newKind) {
   const isEdit = !!existing;
   const fromInsp = fromInspId ? findInspection(fromInspId) : null;
+  const kind = isEdit ? sheetKind(existing) : (newKind === 'talk' ? 'talk' : 'training');
+  const K = SHEET_KIND[kind];
   const t = existing || {
     title: '', date: todayISO(), trainer: loadCompany().consultantName || '', site: '', duration: '', expected: '',
     inspectionId: fromInsp ? fromInsp.id : '', topics: []
   };
   if (!isEdit && fromInsp) {
-    t.title = 'Safety Training – ' + (fromInsp.company || 'Inspection Findings');
+    t.title = (kind === 'talk' ? 'Toolbox Talk – ' : 'Safety Training – ') + (fromInsp.company || 'Inspection Findings');
     t.site = [fromInsp.company, (fromInsp.siteAddress || '').replace(/\n/g, ', ')].filter(Boolean).join(' – ');
     t.topics = topicsFromFindings(fromInsp);
   }
-  const backTo = isEdit ? '#/train/' + existing.id : (fromInsp ? '#/insp/' + fromInsp.id : '#/trainings');
-  setBar(isEdit ? 'Edit Training' : 'New Training', backTo);
+  const backTo = isEdit ? '#/train/' + existing.id : (fromInsp ? '#/insp/' + fromInsp.id : K.list);
+  setBar((isEdit ? 'Edit ' : 'New ') + K.one, backTo);
 
   const sorted = inspections.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  // Toolbox Talk: always from a site walk. New one from the menu: start with the newest walk that found hazards.
+  if (kind === 'talk' && !t.inspectionId) {
+    const first = sorted.find(i => (i.hazards || []).length) || sorted[0];
+    if (first) {
+      t.inspectionId = first.id;
+      t.title = 'Toolbox Talk – ' + (first.company || 'Inspection Findings');
+      t.site = [first.company, (first.siteAddress || '').replace(/\n/g, ', ')].filter(Boolean).join(' – ');
+      t.topics = topicsFromFindings(first);
+    }
+  }
+  // Training: topics are picked from the list (hazard library categories) - no inspection needed.
+  // Dec 7, 2026: hazard library categories plus common construction training topics, A to Z.
+  const TOPICS = mergeLists(categoryChoices(), TRAINING_EXTRA_TOPICS).sort((a, b) => a.localeCompare(b));
+  const isTalk = kind === 'talk';
   const app = document.getElementById('app');
+  if (isTalk && !sorted.length) {
+    app.innerHTML = '<div class="empty"><p><strong>No site walks yet.</strong></p><p>A toolbox talk is built from the hazards found on an inspection. Start an inspection first.</p></div>';
+    setActions([makeButton('Back', 'btn-secondary', () => go(backTo))]);
+    return;
+  }
+  const picked = new Set((t.topics || []).filter(x => TOPICS.some(c => c.toLowerCase() === x.toLowerCase())).map(x => x.toLowerCase()));
+  const otherTopics = (t.topics || []).filter(x => !picked.has(x.toLowerCase()));
   app.innerHTML =
     '<form id="trForm" novalidate>' +
-      '<label for="t-from">Based on inspection findings</label>' +
-      '<select id="t-from"><option value="">None &ndash; blank sheet</option>' +
-        sorted.map(i => '<option value="' + esc(i.id) + '"' + (i.id === t.inspectionId ? ' selected' : '') + '>' +
-          esc((i.company || 'Untitled') + ' – ' + prettyDate(i.date)) + ' (' + (i.hazards || []).length + ' items)</option>').join('') +
-      '</select>' +
-      '<div class="hint">Pick an inspection to fill the topics from its hazard items. The sheet then also prints with that inspection\'s report.</div>' +
+      (isTalk
+        ? '<label for="t-from">Site Walk <span class="req">*</span></label>' +
+          '<select id="t-from">' +
+            sorted.map(i => '<option value="' + esc(i.id) + '"' + (i.id === t.inspectionId ? ' selected' : '') + '>' +
+              esc((i.company || 'Untitled') + ' – ' + shortDate(i.date)) + ' (' + (i.hazards || []).length + ' hazard' + ((i.hazards || []).length === 1 ? '' : 's') + ')</option>').join('') +
+          '</select>' +
+          '<div class="hint">The talk is built from the hazards found on this walk: what was found, why it matters and what to do. It also prints with that inspection\'s report.</div>'
+        : '<input type="hidden" id="t-from" value="' + esc(t.inspectionId || '') + '">' +
+          '<label style="margin-top:0">Training Topics <span class="req">*</span></label>' +
+          '<div class="hint" style="margin-top:0">Tap each topic this training covers.</div>' +
+          '<div class="tp-chips" id="t-chips">' + TOPICS.map(c =>
+            '<button type="button" class="chip" data-topic="' + esc(c) + '" aria-pressed="' + picked.has(c.toLowerCase()) + '">' + esc(c) + '</button>').join('') +
+            '<button type="button" class="chip chip-other" id="t-other">+ Other</button></div>' +
+          '<div class="field-error" id="err-topics" hidden>Pick at least one topic.</div>') +
 
-      '<label for="t-title">Training title <span class="req">*</span></label>' +
-      '<input id="t-title" type="text" autocapitalize="words" placeholder="e.g. Toolbox Talk – Fall Protection" value="' + esc(t.title) + '">' +
+      '<label for="t-title">' + K.titleLbl + ' <span class="req">*</span></label>' +
+      '<input id="t-title" type="text" autocapitalize="words" placeholder="' + K.ph + '" value="' + esc(t.title) + '">' +
       '<div class="field-error" id="err-title" hidden>Enter a title.</div>' +
 
       '<label for="t-date">Date <span class="req">*</span></label>' +
       '<input id="t-date" type="date" value="' + esc(t.date) + '">' +
 
-      '<label for="t-trainer">Trainer</label>' +
+      '<label for="t-trainer">' + K.leader + '</label>' +
       '<input id="t-trainer" type="text" data-suggest="person" autocomplete="off" autocapitalize="words" value="' + esc(t.trainer) + '">' +
 
       '<label for="t-site">Company / site</label>' +
       '<input id="t-site" type="text" data-suggest="site" autocomplete="off" autocapitalize="words" value="' + esc(t.site) + '">' +
 
-      '<label for="t-count">How many employees will be trained?</label>' +
+      '<label for="t-count">' + (kind === 'talk' ? 'How many employees will attend?' : 'How many employees will be trained?') + '</label>' +
       '<input id="t-count" type="text" placeholder="e.g. 12" value="' + esc(t.expected) + '">' +
       '<div class="hint">The printed sheet gets this many numbered lines to print and sign names.</div>' +
 
       '<label for="t-dur">Duration</label>' +
-      '<input id="t-dur" type="text" placeholder="e.g. 30 minutes" value="' + esc(t.duration) + '">' +
+      '<input id="t-dur" type="text" placeholder="' + K.dur + '" value="' + esc(t.duration) + '">' +
 
-      '<div class="section-title">Topics covered</div>' +
+      '<div class="section-title" id="t-ptitle">' + (isTalk ? 'Talking Points' : 'Other Topics') + '</div>' +
+      (isTalk ? '<div class="hint" style="margin-top:0">One per hazard found. Remove any you won\'t cover.</div>' : '') +
       '<div id="t-topics"></div>' +
       '<div class="btn-row">' +
-        '<button type="button" class="btn btn-secondary btn-small" id="t-add">+ Add topic</button>' +
-        '<button type="button" class="btn btn-secondary btn-small" id="t-fill">Refill from findings</button>' +
+        (isTalk ? '<button type="button" class="btn btn-secondary btn-small" id="t-add">+ Add talking point</button>' : '<span id="t-add" hidden></span>') +
+        (isTalk ? '<button type="button" class="btn btn-secondary btn-small" id="t-fill">Refill from findings</button>' : '<span id="t-fill" hidden></span>') +
       '</div>' +
     '</form>';
 
@@ -6848,24 +6958,57 @@ function renderTrainingForm(existing, fromInspId) {
     return row;
   };
   const setTopics = arr => { list.innerHTML = ''; arr.forEach(v => list.appendChild(topicRow(v))); };
-  setTopics(t.topics || []);
+  setTopics(isTalk ? (t.topics || []) : otherTopics);
+  // Training: "+ Other" adds a box to type a topic that isn't in the list; the Other Topics heading shows once there is one.
+  const ptitle = document.getElementById('t-ptitle');
+  if (!isTalk) document.getElementById('err-topics').after(ptitle, list);   // typed topics sit right under the chips
+  const showOther = () => { if (!isTalk) ptitle.hidden = !list.querySelector('.list-row'); };
+  showOther();
+  const otherChip = document.getElementById('t-other');
+  if (otherChip) otherChip.onclick = () => {
+    const row = topicRow(''); list.appendChild(row);
+    row.querySelector('input').placeholder = 'Type the topic';
+    row.querySelector('button').addEventListener('click', () => setTimeout(showOther, 0));
+    showOther(); document.getElementById('err-topics').hidden = true;
+    row.querySelector('input').focus();
+  };
+  list.querySelectorAll('.list-row button').forEach(b => b.addEventListener('click', () => setTimeout(showOther, 0)));
+  // Training topic chips: tap to pick; the title fills in from the picks until you type your own.
+  let titleTouched = isEdit;
+  const titleEl = document.getElementById('t-title');
+  titleEl.addEventListener('input', () => { titleTouched = true; });
+  const pickedTopics = () => Array.from(document.querySelectorAll('#t-chips .chip[data-topic][aria-pressed="true"]')).map(b => b.dataset.topic);
+  document.querySelectorAll('#t-chips .chip[data-topic]').forEach(b => {
+    b.onclick = () => {
+      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+      document.getElementById('err-topics').hidden = true;
+      if (!titleTouched) {
+        const p = pickedTopics();
+        titleEl.value = p.length ? (p.length <= 2 ? p.join(' and ') : p[0] + ' and More') + ' Training' : '';
+      }
+    };
+  });
 
   const fromSel = document.getElementById('t-from');
   const fillBtn = document.getElementById('t-fill');
-  const updateFill = () => { fillBtn.hidden = !fromSel.value; };
+  const updateFill = () => { fillBtn.hidden = !isTalk || !fromSel.value; };
   updateFill();
   fromSel.onchange = () => {
     updateFill();
     const insp = findInspection(fromSel.value);
     if (!insp) return;
     const hasTopics = Array.from(document.querySelectorAll('.t-topic')).some(i => i.value.trim());
-    if (!hasTopics || confirm('Replace the topic list with this inspection\'s findings?')) setTopics(topicsFromFindings(insp));
+    if (!hasTopics || confirm('Replace the talking points with this walk\'s findings?')) setTopics(topicsFromFindings(insp));
+    if (isTalk) {   // a different walk: its site and title
+      document.getElementById('t-site').value = [insp.company, (insp.siteAddress || '').replace(/\n/g, ', ')].filter(Boolean).join(' – ');
+      document.getElementById('t-title').value = 'Toolbox Talk – ' + (insp.company || 'Inspection Findings');
+    }
     if (!document.getElementById('t-site').value.trim()) {
       document.getElementById('t-site').value =
         [insp.company, (insp.siteAddress || '').replace(/\n/g, ', ')].filter(Boolean).join(' – ');
     }
     if (!document.getElementById('t-title').value.trim()) {
-      document.getElementById('t-title').value = 'Safety Training – ' + (insp.company || 'Inspection Findings');
+      document.getElementById('t-title').value = (kind === 'talk' ? 'Toolbox Talk – ' : 'Safety Training – ') + (insp.company || 'Inspection Findings');
     }
   };
   fillBtn.onclick = () => {
@@ -6882,20 +7025,23 @@ function renderTrainingForm(existing, fromInspId) {
     document.getElementById('t-title').classList.toggle('invalid', !title);
     document.getElementById('err-title').hidden = !!title;
     if (!title) { document.getElementById('t-title').focus(); showToast('Enter a title.', true); return; }
+    const typed = Array.from(document.querySelectorAll('.t-topic')).map(i => i.value.trim()).filter(Boolean);
+    const allTopics = isTalk ? typed : mergeLists(pickedTopics(), typed);
+    if (!isTalk && !allTopics.length) { document.getElementById('err-topics').hidden = false; showToast('Pick at least one topic.', true); return; }
     const now = new Date().toISOString();
     const fields = {
       title, date: v('t-date') || todayISO(), trainer: v('t-trainer'), site: v('t-site'), duration: v('t-dur'),
       expected: Math.min(500, Math.max(0, parseInt(v('t-count'), 10) || 0)) || '',
       inspectionId: fromSel.value,
-      topics: Array.from(document.querySelectorAll('.t-topic')).map(i => i.value.trim()).filter(Boolean),
+      topics: allTopics,
       updatedAt: now
     };
     let target;
     if (existing) { Object.assign(existing, fields); target = existing; }
-    else { target = Object.assign({ id: newId(), attendees: [], createdAt: now }, fields); trainings.push(target); }
+    else { target = Object.assign({ id: newId(), kind, attendees: [], createdAt: now }, fields); trainings.push(target); }
     if (!saveTrainings()) return;
     if (fields.trainer) setLastInspector(fields.trainer);
-    showToast(existing ? 'Changes saved' : 'Training sheet saved');
+    showToast(existing ? 'Changes saved' : K.one + ' saved');
     location.replace('#/train/' + target.id);
   };
   setActions([
@@ -6907,19 +7053,22 @@ function renderTrainingForm(existing, fromInspId) {
 /* ---------- Training sheet details: topics and who has signed ---------- */
 function renderTraining(t) {
   const insp = t.inspectionId ? findInspection(t.inspectionId) : null;
-  setBar(t.title || 'Training', insp ? '#/insp/' + insp.id : '#/trainings');
+  const K = SHEET_KIND[sheetKind(t)];
+  setBar(t.title || K.one, insp ? '#/insp/' + insp.id : K.list);
   const app = document.getElementById('app');
   const kv = (label, value) => value ? '<dl class="kv"><dt>' + esc(label) + '</dt><dd>' + value + '</dd></dl>' : '';
   const people = t.attendees || [];
   app.innerHTML =
     '<div class="card">' +
-      kv('Training', esc(t.title)) + kv('Date', esc(prettyDate(t.date))) + kv('Trainer', esc(t.trainer)) +
+      kv('Type', K.one) + kv(K.titleLbl, esc(t.title)) + kv('Date', esc(prettyDate(t.date))) + kv(K.leader, esc(t.trainer)) +
       kv('Company / site', esc(t.site)) + kv('Duration', esc(t.duration)) +
-      kv('Employees to be trained', t.expected ? esc(t.expected) : '') +
+      kv(sheetKind(t) === 'talk' ? 'Employees expected' : 'Employees to be trained', t.expected ? esc(t.expected) : '') +
       kv('Based on inspection', insp ? esc((insp.company || 'Untitled') + ' – ' + prettyDate(insp.date)) : '') +
     '</div>' +
-    '<div class="section-title">Topics covered (' + (t.topics || []).length + ')</div>' +
-    ((t.topics || []).length
+    '<div class="section-title">' + K.points + ' (' + (t.topics || []).length + ')</div>' +
+    (sheetKind(t) === 'talk' && talkPoints(t).length
+      ? talkPointsHtml(t, 'card tk-card')
+      : (t.topics || []).length
       ? '<div class="card"><ul class="plain">' + t.topics.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>'
       : '<div class="card meta">No topics listed. Tap Edit to add them.</div>') +
     '<div class="section-title">Signed in (' + people.length + (t.expected ? ' of ' + esc(t.expected) : '') + ')</div>' +
@@ -6935,7 +7084,7 @@ function renderTraining(t) {
       '<button type="button" class="btn btn-secondary" id="trEdit">Edit Details</button>' +
       '<button type="button" class="btn btn-secondary" id="trPrint">Print Sheet</button>' +
     '</div>' +
-    '<div style="margin-top:12px"><button type="button" class="btn btn-danger" id="trDel">Delete Training Sheet</button></div>';
+    '<div style="margin-top:12px"><button type="button" class="btn btn-danger" id="trDel">Delete ' + K.one + '</button></div>';
 
   showPhotos(app);
   app.querySelectorAll('[data-aid]').forEach(b => {
@@ -6950,12 +7099,12 @@ function renderTraining(t) {
   document.getElementById('trEdit').onclick = () => go('#/train/' + t.id + '/edit');
   document.getElementById('trPrint').onclick = () => { reportAnim.start('Building your sign-in sheet', 'sheet'); go('#/train/' + t.id + '/print'); };
   document.getElementById('trDel').onclick = () => {
-    if (!confirm('Delete the training sheet "' + t.title + '" and its ' + people.length + ' signature(s)? This cannot be undone.')) return;
+    if (!confirm('Delete the ' + K.one.toLowerCase() + ' "' + t.title + '" and its ' + people.length + ' signature(s)? This cannot be undone.')) return;
     trainings = trainings.filter(x => x.id !== t.id);
     if (saveTrainings()) {
       deletePhotos(people.map(a => a.sig));
-      showToast('Training sheet deleted');
-      location.replace(insp ? '#/insp/' + insp.id : '#/trainings');
+      showToast(K.one + ' deleted');
+      location.replace(insp ? '#/insp/' + insp.id : K.list);
     }
   };
   setActions([
@@ -6974,7 +7123,7 @@ function renderSignIn(t) {
   const app = document.getElementById('app');
   app.innerHTML =
     '<div class="card"><div class="card-title">' + esc(t.title) + '</div>' +
-      '<div class="meta">' + esc(prettyDate(t.date)) + (t.trainer ? ' &middot; Trainer: ' + esc(t.trainer) : '') + '</div>' +
+      '<div class="meta">' + esc(prettyDate(t.date)) + (t.trainer ? ' &middot; ' + SHEET_KIND[sheetKind(t)].leader + ': ' + esc(t.trainer) : '') + '</div>' +
       '<div class="meta">' + (t.attendees || []).length + (t.expected ? ' of ' + esc(t.expected) : '') + ' signed so far</div></div>' +
     '<label for="a-name">Printed name <span class="req">*</span></label>' +
     '<input id="a-name" type="text" data-suggest="attendee" autocomplete="off" autocapitalize="words">' +
@@ -7052,6 +7201,7 @@ function renderSignIn(t) {
 const BLANK_SIGN_ROWS = 5;   // empty rows added when "how many employees" was left blank
 function signInSheetHtml(t) {
   const co = loadCompany();
+  const K = SHEET_KIND[sheetKind(t)];
   const blank = '<span class="r-blank">&mdash;</span>';
   const people = t.attendees || [];
   let rows = people.map((a, i) =>
@@ -7066,20 +7216,21 @@ function signInSheetHtml(t) {
   return '<div class="r-signin">' +
     '<div class="si-head">' +
       (co.logo ? '<img class="si-logo" src="' + co.logo + '" alt="">' : (co.firmName ? '<strong>' + esc(co.firmName) + '</strong>' : '')) +
-      '<h2>Training Sign-In Sheet</h2></div>' +
+      '<h2>' + K.sheet + '</h2></div>' +
     '<table class="r-info"><tbody>' +
-      '<tr><td>Training</td><td>' + (esc(t.title) || blank) + '</td></tr>' +
+      '<tr><td>' + K.titleLbl + '</td><td>' + (esc(t.title) || blank) + '</td></tr>' +
       '<tr><td>Date</td><td>' + esc(prettyDate(t.date)) + '</td></tr>' +
-      '<tr><td>Trainer</td><td>' + (esc(t.trainer) || blank) + '</td></tr>' +
+      '<tr><td>' + K.leader + '</td><td>' + (esc(t.trainer) || blank) + '</td></tr>' +
       '<tr><td>Company / site</td><td>' + (esc(t.site) || blank) + '</td></tr>' +
       (t.duration ? '<tr><td>Duration</td><td>' + esc(t.duration) + '</td></tr>' : '') +
-      (t.expected ? '<tr><td>Employees to be trained</td><td>' + esc(t.expected) + '</td></tr>' : '') +
-      '<tr><td>Topics covered</td><td>' + ((t.topics || []).length ? t.topics.map(esc).join('<br>') : blank) + '</td></tr>' +
+      (t.expected ? '<tr><td>' + (sheetKind(t) === 'talk' ? 'Employees expected' : 'Employees to be trained') + '</td><td>' + esc(t.expected) + '</td></tr>' : '') +
+      '<tr><td>' + K.points + '</td><td>' + ((t.topics || []).length ? t.topics.map(esc).join('<br>') : blank) + '</td></tr>' +
     '</tbody></table>' +
-    '<p style="margin:8px 0">By signing below, I acknowledge that I attended this training.</p>' +
+    (sheetKind(t) === 'talk' ? talkPointsHtml(t, 'tk-print') : '') +
+    '<p style="margin:8px 0">' + K.ack + '</p>' +
     '<table class="si-table"><thead><tr><th class="num">#</th><th>Printed name</th><th>Employer</th><th>Signature</th></tr></thead>' +
     '<tbody>' + rows + '</tbody></table>' +
-    '<div class="si-trainer">Trainer signature: ______________________________ &nbsp; Date: ______________</div>' +
+    '<div class="si-trainer">' + (sheetKind(t) === 'talk' ? 'Presenter' : 'Trainer') + ' signature: ______________________________ &nbsp; Date: ______________</div>' +
   '</div>';
 }
 
@@ -7386,10 +7537,12 @@ function render() {
   if (view === 'settings') return renderSettings();
   if (view === 'backup') return renderBackup();
   if (view === 'inspections') return location.replace('#/projects');   // Dec 6, 2026: My Inspections folded into Projects
-  if (view === 'trainings') return renderTrainingList();
+  if (view === 'trainings') return renderTrainingList('training');
+  if (view === 'talks') return renderTrainingList('talk');
+  if (view === 'talk' && id === 'new') return renderTrainingForm(null, parts[2] || '', 'talk');   // #/talk/new[/<inspId>]
 
   if (view === 'train') {
-    if (id === 'new') return renderTrainingForm(null, parts[2] || '');
+    if (id === 'new') return renderTrainingForm(null, parts[2] || '', 'training');
     const t = findTraining(id);
     if (!t) { showToast('That training sheet was not found.', true); return location.replace('#/'); }
     if (parts[2] === 'edit') return renderTrainingForm(t);
