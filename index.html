@@ -893,7 +893,7 @@
   /* Rounded status tags (orange = open, green = closed, gray = none) */
   .in-st { padding: 5px 12px !important; border-radius: 999px !important; font-weight: 700 !important; font-size: 14px !important;
            background: #eef0f4; color: #4a5563 !important; white-space: nowrap; }
-  .in-st.op { background: var(--open-bg) !important; color: #b54708 !important; }
+  .in-st.op { background: var(--open-bg) !important; color: #c0261c !important; }
   .in-st.ok { background: var(--done-bg) !important; color: #1f8a4c !important; }
   .hz-badge { border-radius: 999px !important; padding: 3px 10px !important; }
 
@@ -902,7 +902,7 @@
   .t3 { text-align: left !important; padding: 12px 14px !important; display: flex; flex-direction: column-reverse; justify-content: flex-end; }
   .t3 span { color: var(--muted) !important; font-size: 14px !important; }
   .t3 b { font-size: 34px !important; font-weight: 900 !important; line-height: 1.1; }
-  .t3 b.op { color: #b54708 !important; } .t3 b.ok { color: #1f8a4c !important; }
+  .t3 b.op { color: #c0261c !important; } .t3 b.ok { color: #1f8a4c !important; }
 
   /* Boxes you type in */
   input:not([type=checkbox]):not([type=radio]), select, textarea, .pj-search {
@@ -927,7 +927,7 @@
   .pj-stats button { flex: 1; text-align: left; background: #fff; border: 1.5px solid var(--line); border-radius: 16px;
                      padding: 12px 14px; font: inherit; font-size: 15px; color: var(--muted); }
   .pj-stats b { display: block; font-size: 38px; font-weight: 900; line-height: 1.15; }
-  .pj-stats .op b { color: #b54708; } .pj-stats .ok b { color: #1f8a4c; }
+  .pj-stats .op b { color: #c0261c; } .pj-stats .ok b { color: #1f8a4c; }
 
   /* Side menu (dashboard) in the modern look - Dec 3, 2026 */
   .dr-panel { background: var(--page) !important; }
@@ -945,10 +945,10 @@
              background: #fff; display: flex; flex-direction: column-reverse; justify-content: flex-end; }
   .dr-stat b { font-size: 30px !important; font-weight: 900; line-height: 1.1; }
   .dr-stat span { font-size: 13px !important; font-weight: 500 !important; }
-  .dr-stat b.op { color: #b54708 !important; } .dr-stat b.ok { color: #1f8a4c !important; }
+  .dr-stat b.op { color: #c0261c !important; } .dr-stat b.ok { color: #1f8a4c !important; }
   /* Counts on the right become rounded tags */
   .dr-cnt.op, .dr-cnt .op, .dr-cnt .ok { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 14px; font-weight: 700; }
-  .dr-cnt.op, .dr-cnt .op { background: var(--open-bg); color: #b54708 !important; }
+  .dr-cnt.op, .dr-cnt .op { background: var(--open-bg); color: #c0261c !important; }
   .dr-cnt .ok { background: var(--done-bg); color: #1f8a4c !important; }
   .dr-cnt { white-space: nowrap; display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
   .dr-head span { white-space: normal !important; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
@@ -1068,6 +1068,33 @@
   @media (prefers-reduced-motion: reduce) { .rb-wrap *, .rb-wrap { animation-duration: .01s !important; transition: none !important; } }
   .rb-vid { display: block; width: 180px; height: 180px; margin: -6px auto 10px; background: #fff; }
   @media print { .rb-wrap { display: none !important; } }
+
+  /* =====================================================================
+     Dec 6, 2026: list rows + "open" color
+     - "Open" is a true red everywhere (was burnt orange). Closed stays green.
+     - Open ovals are an outline only: same background as the row, red border, red letters.
+     - Row status sits under the name; "No hazards" is plain gray text; > arrow on the right.
+     ===================================================================== */
+  :root { --open-fg: #c0261c; --open-bd: #c0261c; --open-bg: #fdecec; }
+  .in-st.op, .dr-cnt.op, .hz-badge.op, .pill-open {
+    background: transparent !important; color: #c0261c !important; border: 1.5px solid #c0261c !important; }
+  .row-meta { display: flex !important; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-top: 2px; }
+  .row-meta .in-st { font-size: 15px !important; padding: 0 10px !important; line-height: 22px; }
+  .row-meta .in-st:not(.op):not(.ok) { background: none !important; padding: 0 !important; border: 0 !important;
+                                       color: var(--muted) !important; font-weight: 400 !important; }
+  .row-meta .in-st:not(.op):not(.ok)::after { content: ' \00B7'; }
+  .row-meta .in-st.ok { background: transparent !important; border: 1.5px solid #1f8a4c !important; color: #1f8a4c !important; }
+  .row-chev { flex: none; font-size: 28px; line-height: 1; color: #b8bfd0; margin-left: 2px; }
+
+  /* Dec 6, 2026: status oval colors + no row striping (thin line between rows instead) */
+  .in-st.nh, .row-meta .in-st.nh.nh.nh { background: transparent !important; border: 1.5px solid #F2C200 !important; color: #E0B000 !important;
+                padding: 0 10px !important; font-weight: 700 !important; font-size: 15px !important; line-height: 22px; border-radius: 999px !important; }
+  .row-meta .in-st.nh.nh.nh::after { content: none !important; }
+  .in-st.ok { background: transparent !important; border: 1.5px solid #1f8a4c !important; color: #1f8a4c !important; }
+  .dr-lbl .row-meta small { display: inline !important; margin: 0 !important; }
+  :is(.pj-row.alt, .in-row:nth-of-type(even), .hz-list > .hz-row:nth-of-type(even), .dr-item.alt) { background: #fff !important; }
+  :is(.pj-row, .in-row) + :is(.pj-row, .in-row) { border-top: 1px solid #e3e6ef !important; }
+  .hz-list > .hz-row + .hz-row, .dr-item + .dr-item { border-top: 1px solid #e3e6ef !important; }
 </style>
 </head>
 <body>
@@ -2251,6 +2278,15 @@ function todayISO() {
 }
 
 /* "2026-11-25" -> "Nov 25, 2026" (built from parts to avoid time-zone shifts). */
+// Dec 6, 2026: short date for list rows - "Dec 3" this year, "Dec 3, 2025" for other years (no cut-off text).
+function shortDate(iso) {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-').map(Number);
+  if (!y || !m || !d) return iso;
+  return new Date(y, m - 1, d).toLocaleDateString(undefined,
+    y === new Date().getFullYear() ? { month: 'short', day: 'numeric' } : { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
 function prettyDate(iso) {
   if (!iso) return 'No date';
   const [y, m, d] = iso.split('-').map(Number);
@@ -2471,8 +2507,8 @@ function openMenu() {
         const days = r.date ? Math.floor((Date.now() - new Date(r.date + 'T12:00:00')) / 86400000) : null;
         const ago = days === null ? '' : days <= 0 ? ' \u00b7 today' : days === 1 ? ' \u00b7 1 day ago' : ' \u00b7 ' + days + ' days ago';
         return '<button type="button" class="dr-item dr-rec" data-id="' + esc(r.id) + '">' + I.site +
-          '<span class="dr-lbl">' + esc(r.company || 'Inspection') + '<small>' + esc(prettyDate(r.date) + ago) + '</small></span>' +
-          '<span class="dr-cnt op">' + op + ' open</span></button>';
+          '<span class="dr-lbl">' + esc(r.company || 'Inspection') +
+            '<span class="row-meta">' + statusPill(op, (r.hazards || []).length) + '<small>' + esc(shortDate(r.date) + ago) + '</small></span></span></button>';
       }).join('');
     }
   }
@@ -4258,7 +4294,17 @@ function projectList() {
   }).sort((a, b) => b.lastDate.localeCompare(a.lastDate) || (b.last.updatedAt || '').localeCompare(a.last.updatedAt || ''));
 }
 
+// Dec 6, 2026: one status oval used everywhere (Aldo's wording and colors):
+//   Hazards Open = red, Hazards Closed = green (all found hazards corrected), No Hazards = yellow.
+function statusPill(open, total) {
+  return open ? '<span class="in-st op">Hazards Open</span>'
+    : total ? '<span class="in-st ok">Hazards Closed</span>' : '<span class="in-st nh">No Hazards</span>';
+}
+
 function projectStatus(p) {
+  return statusPill(p.open, p.open + p.closed);
+}
+function projectStatusOld(p) {
   return p.open ? '<span class="in-st op">' + p.open + ' open</span>'
     : (p.closed ? '<span class="in-st ok">All closed</span>' : '<span class="in-st">No hazards</span>');
 }
@@ -4266,14 +4312,17 @@ function projectStatus(p) {
 // One project row (used on the Projects screen and in the start panel).
 // Dec 6, 2026: the address / GC line was removed (Aldo: project name only). Search still finds
 // projects by address or GC, it just isn't shown in the row.
+// Dec 6, 2026 layout: name gets the full width; the status sits on the line under it
+// ("1 open" red outline, or plain gray "No hazards"), then visits and a short date; a > arrow on the right.
+// rightHtml (optional) replaces the arrow, e.g. "New visit >" in the start panel.
 function projectRow(p, rightHtml) {
   return '<button type="button" class="in-row pj-row" data-pid="' + esc(p.id) + '" data-search="' +
       esc(projKey(p.name + ' ' + p.address + ' ' + p.gc)) + '">' +
       '<span class="pj-badge" aria-hidden="true">' + esc((p.name || '?').trim().charAt(0).toUpperCase() || '?') + '</span>' +
       '<span class="in-txt"><span class="in-t">' + esc(p.name) + '</span>' +
-      '<span class="in-s">' + p.visits.length + ' visit' + (p.visits.length === 1 ? '' : 's') +
-        (p.lastDate ? ' &middot; last ' + esc(prettyDate(p.lastDate)) : '') + '</span>' +
-      '</span>' + rightHtml + '</button>';
+      '<span class="in-s row-meta">' + projectStatus(p) + '<span>' + p.visits.length + ' visit' + (p.visits.length === 1 ? '' : 's') +
+        (p.lastDate ? ' &middot; ' + esc(shortDate(p.lastDate)) : '') + '</span></span>' +
+      '</span>' + (rightHtml || '<span class="row-chev" aria-hidden="true">&rsaquo;</span>') + '</button>';
 }
 
 // Search box filtering: hide rows that don't match what was typed.
@@ -4322,7 +4371,7 @@ function renderProjects() {
       '<div class="pj-stats"><button type="button" class="op" id="pjStatOpen">Open hazards<b>' + openAll + '</b></button>' +
         '<button type="button" class="ok" id="pjStatClosed">Closed this month<b>' + closedMonth + '</b></button></div>' +
       '<div class="section-title">Projects (' + list.length + ')</div>' +
-      '<div class="card in-list" id="pjList">' + list.map(p => projectRow(p, projectStatus(p))).join('') +
+      '<div class="card in-list" id="pjList">' + list.map(p => projectRow(p)).join('') +
       '<div class="pj-none empty" hidden>No project matches that search.</div></div>';
   }
   app.innerHTML = html;
@@ -4359,12 +4408,11 @@ function renderProject(pid) {
   const rows = p.visits.map((v, idx) => ({ v, n: idx + 1 })).reverse().map(({ v, n }) => {
     const hz = v.hazards || [];
     const op = hz.filter(h => h.status !== 'corrected').length;
-    const st = op ? '<span class="in-st op">' + op + ' open</span>'
-      : hz.length ? '<span class="in-st ok">All closed</span>' : '<span class="in-st">No hazards</span>';
     return '<button type="button" class="in-row" data-id="' + esc(v.id) + '">' +
       '<span class="in-txt"><span class="in-t">Visit ' + n + '</span>' +
-      '<span class="in-s">' + esc(prettyDate(v.date)) + (hz.length ? ' &middot; ' + hz.length + ' hazard' + (hz.length === 1 ? '' : 's') : '') + '</span></span>' +
-      st + '</button>';
+      '<span class="in-s row-meta">' + statusPill(op, hz.length) + '<span>' + esc(shortDate(v.date)) +
+        (hz.length ? ' &middot; ' + hz.length + ' hazard' + (hz.length === 1 ? '' : 's') : '') + '</span></span></span>' +
+      '<span class="row-chev" aria-hidden="true">&rsaquo;</span></button>';
   }).join('');
   app.innerHTML =
     '<div class="card pj-info">' +
@@ -4660,17 +4708,16 @@ function renderInspectionList() {
     sorted.forEach(i => {
       const hz = i.hazards || [];
       const open = hz.filter(h => h.status !== 'corrected').length;
-      const status = open ? '<span class="in-st op">' + open + ' open</span>'
-        : hz.length ? '<span class="in-st ok">All closed</span>' : '<span class="in-st">No hazards</span>';
+      const status = statusPill(open, hz.length);
       html +=
         '<button type="button" class="in-row pj-row" data-id="' + esc(i.id) + '" data-search="' +
             esc(projKey([i.company, i.generalContractor, i.address, (i.subcontractors || []).join(' '), prettyDate(i.date), i.date].join(' '))) + '">' +
           '<span class="pj-badge" aria-hidden="true">' + esc((i.company || '?').trim().charAt(0).toUpperCase() || '?') + '</span>' +
           '<span class="in-txt"><span class="in-t">' + esc(i.company || 'Untitled') + '</span>' +
-          '<span class="in-s">' + esc(prettyDate(i.date)) + '</span>' +   // Dec 6: GC removed from the row (search still finds it)
-          (hz.length ? '<span class="in-s">' + hz.length + ' hazard' + (hz.length === 1 ? '' : 's') +
-            (open && hz.length - open ? ' &middot; ' + (hz.length - open) + ' closed' : '') + '</span>' : '') +
-          '</span>' + status +
+          // Dec 6: same layout as Projects - status, then date and hazard count, on the line under the name
+          '<span class="in-s row-meta">' + status + '<span>' + esc(shortDate(i.date)) +
+            '</span></span>' +
+          '</span><span class="row-chev" aria-hidden="true">&rsaquo;</span>' +
         '</button>';
     });
     html += '<div class="pj-none empty" hidden>No inspection matches that search.</div></div>';
