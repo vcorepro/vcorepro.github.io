@@ -1188,6 +1188,25 @@
   .wu-label { font-size: 18px !important; font-weight: 700 !important; color: var(--text) !important; margin-bottom: 2px; }
   fieldset.group { position: relative; margin-top: 54px !important; padding-top: 6px !important; }
   fieldset.group legend { position: absolute; top: -42px; left: 2px; padding: 0 !important; }
+
+/* Dec 6, 2026: client (GC or sub) */
+.in-cl { color: var(--muted); font-size: 15px; }
+.gc-ref .emp-contacts, .gc-ref > .link-btn, .gc-ref .pick-row { display: none !important; }
+.sub-card[hidden], #addSub[hidden], .sub-pick[hidden] { display: none !important; }
+select.in-client { width: 100%; min-height: 48px; font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+.pj-cl { cursor: default; }
+.pj-cl .link-btn { display: inline; padding: 0; min-height: 0; font-size: inherit; }
+/* Dec 6, 2026: Projects filter chips (option 3) */
+.fc-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.fc { font: inherit; font-size: 15px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1.5px solid currentColor; background: #fff; cursor: pointer; min-height: 0 !important; }
+.fc b { font-weight: 800; }
+.fc.all { color: #000232; } .fc.op { color: #c0261c; } .fc.ok { color: #1f8a4c; } .fc.nh { color: #E0B000; border-color: #F2C200; }
+.fc[aria-pressed="true"] { color: #fff !important; } .fc.all[aria-pressed="true"] { background: #000232; } .fc.op[aria-pressed="true"] { background: #c0261c; }
+.fc.ok[aria-pressed="true"] { background: #1f8a4c; } .fc.nh[aria-pressed="true"] { background: #F2C200; color: #1a1a1a !important; }
+html.dark .fc { background: #161b26; } html.dark .fc.all { color: #eef1f7; } html.dark .fc.op { color: #ff6b5e; } html.dark .fc.ok { color: #4ad48a; }
+html.dark .fc.all[aria-pressed="true"] { background: #2966ff; border-color: #2966ff; }
+/* Dec 6, 2026 (Aldo): no background illustration in dark mode - plain dark Home screen */
+html.dark .home-img { display: none !important; }
 </style>
 </head>
 <body>
@@ -2609,7 +2628,6 @@ function openMenu() {
     item('home', I.home, 'Home', '') +
     item('new', I.plus, 'New inspection', '') +
     item('projects', I.site, 'Projects', projectList().length) +
-    item('list', I.list, 'My inspections', inspections.length) +
     item('trainings', I.sign, 'Training sign-ins', trainings.length) +
     item('settings', I.gear, 'Settings and backup', '') +
     '<div class="dr-bk">' + lastBackupText() + '<br><button type="button" class="link-btn" id="drBackup">Back up now</button></div>' +
@@ -4199,6 +4217,20 @@ function isSingleEmployer(insp) {
   return insp && insp.reportType === 'single';
 }
 
+/* Dec 6, 2026: every inspection has a CLIENT - the company that hired the consultant.
+     type "gc"  = the general contractor is the client: walk the whole site; each hazard is
+                  attributed to the GC or the sub whose employees were exposed.
+     type "sub" = a subcontractor is the client: inspect only its work areas; every hazard is
+                  theirs and the report goes to them only.
+   Older inspections (saved before Dec 6) have no client; it is read from the report type. */
+function clientOf(insp) {
+  if (insp && insp.client && insp.client.type) return insp.client;
+  if (isSingleEmployer(insp)) return { type: 'sub', name: (((insp.subcontractors || [])[0]) || insp.generalContractor || '').trim() };
+  return { type: 'gc', name: ((insp && insp.generalContractor) || '').trim() };
+}
+function clientKey(insp) { const c = clientOf(insp); return c.type + ':' + projKey(c.name); }
+function clientLabel(c) { return (c.name || 'No client set') + (c.type === 'sub' ? ' (Sub)' : ' (GC)'); }
+
 /* Interim Protection heading: "Category – Specific Hazard" (en dash). */
 function interimHeading(h) {
   return [h.interimCategory, h.interimHazard].map(s => (s || '').trim()).filter(Boolean).join(' – ');
@@ -4410,7 +4442,7 @@ function projectStatusOld(p) {
 // rightHtml (optional) replaces the arrow, e.g. "New visit >" in the start panel.
 function projectRow(p, rightHtml) {
   return '<button type="button" class="in-row pj-row" data-pid="' + esc(p.id) + '" data-search="' +
-      esc(projKey(p.name + ' ' + p.address + ' ' + p.gc)) + '">' +
+      esc(projKey(p.name + ' ' + p.address + ' ' + p.gc + ' ' + p.visits.map(v => clientOf(v).name).join(' '))) + '">' +
       '<span class="pj-badge" aria-hidden="true">' + esc((p.name || '?').trim().charAt(0).toUpperCase() || '?') + '</span>' +
       '<span class="in-txt"><span class="in-t">' + esc(p.name) + '</span>' +
       '<span class="in-s row-meta">' + projectStatus(p) + '<span>' + p.visits.length + ' visit' + (p.visits.length === 1 ? '' : 's') +
@@ -4443,82 +4475,160 @@ function wireProjectSearch(input, container, extraOk) {
 }
 
 /* ---------- SCREEN: Projects (all jobsites) ---------- */
+/* Dec 6, 2026: Client picker at the top. Pick a client and you see only the projects where that
+   client hired you; the ovals, counts, visits and Follow Up then cover that client only. */
+let pjClientPick = '';   // client key picked on Projects ('' = All Clients); kept while the app is open
+function allClients() {
+  const m = new Map();
+  inspections.forEach(i => { if (!i.projectId) return; const k = clientKey(i); const e = m.get(k) || { key: k, c: clientOf(i), pids: new Set() }; e.pids.add(i.projectId); m.set(k, e); });
+  return Array.from(m.values()).sort((a, b) => (a.c.name || '~').localeCompare(b.c.name || '~'));
+}
+// One project seen through one client: only that client's visits and hazards.
+function projectForClient(p, ck) {
+  if (!ck) return p;
+  const visits = p.visits.filter(v => clientKey(v) === ck);
+  if (!visits.length) return null;
+  let open = 0, closed = 0;
+  visits.forEach(v => (v.hazards || []).forEach(h => { if (h.status === 'corrected') closed++; else open++; }));
+  const last = visits[visits.length - 1];
+  return Object.assign({}, p, { visits, last, open, closed, lastDate: last.date || '' });
+}
+let pjView = 'projects';   // Dec 6, 2026: Projects screen shows 'projects' or 'clients' (button at the top)
+// One row per client: every company that hired you, GC or sub.
+function clientSummaries() {
+  const m = new Map();
+  inspections.forEach(i => {
+    if (!i.projectId) return;
+    const k = clientKey(i);
+    const e = m.get(k) || { key: k, c: clientOf(i), pids: new Set(), names: new Set(), open: 0, total: 0, lastDate: '' };
+    e.pids.add(i.projectId); e.names.add(i.company || '');
+    (i.hazards || []).forEach(h => { e.total++; if (h.status !== 'corrected') e.open++; });
+    if ((i.date || '') > e.lastDate) e.lastDate = i.date || '';
+    m.set(k, e);
+  });
+  return Array.from(m.values()).sort((x, y) => y.lastDate.localeCompare(x.lastDate));
+}
+function clientRow(e) {
+  const n = e.pids.size;
+  return '<button type="button" class="in-row pj-row" data-ck="' + esc(e.key) + '" data-search="' +
+      esc(projKey((e.c.name || '') + ' ' + Array.from(e.names).join(' '))) + '">' +
+    '<span class="pj-badge" aria-hidden="true"></span>' +
+    '<span class="in-txt"><span class="in-t">' + esc(e.c.name || 'No client set') + '</span>' +
+    '<span class="in-s row-meta">' + statusPill(e.open, e.total) + '<span>' + n + ' project' + (n === 1 ? '' : 's') +
+      (e.lastDate ? ' &middot; ' + esc(shortDate(e.lastDate)) : '') + '</span></span></span>' +
+    '<span class="row-chev" aria-hidden="true">&rsaquo;</span></button>';
+}
 function renderProjects() {
   setBar('Projects', '#/');
   const app = document.getElementById('app');
-  const list = projectList();
+  const clients = clientSummaries();
+  if (!clients.some(c => c.key === pjClientPick)) pjClientPick = '';
+  const byClient = pjView === 'projects' ? pjClientPick : '';
+  const list = projectList().map(p => projectForClient(p, byClient)).filter(Boolean);
+  const pickName = pjClientPick ? (clients.find(c => c.key === pjClientPick).c.name || 'No client set') : '';
   let html = '';
-  if (!list.length) {
+  if (!projectList().length) {
     html = '<div class="empty"><p><strong>No projects yet.</strong></p>' +
            '<p>Start one with the round <strong>+</strong> button on the home screen.</p></div>';
   } else {
     // Dec 3, 2026: count boxes. "Closed this month" = hazards marked Closed on visits dated this month.
     const month = new Date().toISOString().slice(0, 7);
     const openAll = list.reduce((n, p) => n + p.open, 0);
-    const closedMonth = inspections.filter(i => (i.date || '').slice(0, 7) === month)
+    const closedMonth = inspections.filter(i => (i.date || '').slice(0, 7) === month && (!byClient || clientKey(i) === byClient))
       .reduce((n, i) => n + (i.hazards || []).filter(h => h.status === 'corrected').length, 0);
-    html = '<input type="search" id="pjSearch" class="pj-search" placeholder="Search projects, GC or address" autocomplete="off">' +
-      '<div class="pj-filter" id="pjFilter">' +
-        ['All', 'Open', 'Closed'].map(t => '<button type="button" data-f="' + t.toLowerCase() + '" aria-pressed="' + (t === 'All') + '">' + t + '</button>').join('') +
-      '</div>' +
-      '<div class="pj-stats"><button type="button" class="op" id="pjStatOpen">Open hazards<b>' + openAll + '</b></button>' +
-        '<button type="button" class="ok" id="pjStatClosed">Closed this month<b>' + closedMonth + '</b></button></div>' +
-      '<div class="section-title">Projects (' + list.length + ')</div>' +
-      '<div class="card in-list" id="pjList">' + list.map(p => projectRow(p)).join('') +
-      '<div class="pj-none empty" hidden>No project matches that search.</div></div>';
+    const isC = pjView === 'clients';
+    // Dec 6, 2026 (option 3): filter chips with counts, colored like the status ovals.
+    const rowsNow = isC ? clients.map(c => ({ open: c.open, total: c.total })) : list.map(p => ({ open: p.open, total: p.open + p.closed }));
+    const nOpen = rowsNow.filter(r => r.open).length, nClosed = rowsNow.filter(r => !r.open && r.total).length, nNone = rowsNow.filter(r => !r.total).length;
+    const chip = (f, cls, label, n) => '<button type="button" class="fc ' + cls + '" data-f="' + f + '" aria-pressed="' + (f === 'all') + '">' + label + ' <b>' + n + '</b></button>';
+    html =
+      // Dec 6, 2026: find a visit by project or by client.
+      '<div class="pj-filter pj-view" id="pjView">' +
+        '<button type="button" data-v="projects" aria-pressed="' + !isC + '">Projects</button>' +
+        '<button type="button" data-v="clients" aria-pressed="' + isC + '">Clients</button></div>' +
+      '<input type="search" id="pjSearch" class="pj-search" placeholder="' + (isC ? 'Search client or project' : 'Search project, client or address') + '" autocomplete="off">' +
+      (!isC && byClient ? '<div class="pj-link pj-cl">Client: <strong>' + esc(pickName) + '</strong> &middot; ' +
+        '<button type="button" class="link-btn" id="pjClrCl">Show all clients</button></div>' : '') +
+      '<div class="fc-row" id="pjFilter">' + chip('all', 'all', 'All', rowsNow.length) + chip('open', 'op', 'Hazards Open', nOpen) +
+        chip('closed', 'ok', 'Hazards Closed', nClosed) + chip('none', 'nh', 'No Hazards', nNone) + '</div>' +
+      (isC
+        ? '<div class="section-title">Clients (' + clients.length + ')</div>' +
+          '<div class="card in-list" id="pjList">' + clients.map(clientRow).join('') +
+          '<div class="pj-none empty" hidden>No client matches that search.</div></div>'
+        : '<div class="section-title">Projects (' + list.length + ')</div>' +
+          '<div class="card in-list" id="pjList">' + list.map(p => projectRow(p)).join('') +
+          '<div class="pj-none empty" hidden>No project matches that search.</div></div>');
   }
   app.innerHTML = html;
+  document.querySelectorAll('#pjView button').forEach(b => { b.onclick = () => { pjView = b.dataset.v; renderProjects(); }; });
+  const clr = document.getElementById('pjClrCl');
+  if (clr) clr.onclick = () => { pjClientPick = ''; renderProjects(); };
   const box = document.getElementById('pjList');
   if (box) {
-    // All / Open / Closed switch: Open = projects with open hazards; Closed = no open hazards.
+    // All / Open / Closed switch: Open = rows with open hazards; Closed = no open hazards.
     let filter = 'all';
-    const openBy = {}; list.forEach(p => { openBy[p.id] = p.open; });
+    const cnt = {};
+    list.forEach(p => { cnt['p' + p.id] = { open: p.open, total: p.open + p.closed }; });
+    clients.forEach(c => { cnt['c' + c.key] = { open: c.open, total: c.total }; });
+    const of = r => cnt[r.dataset.pid ? 'p' + r.dataset.pid : 'c' + r.dataset.ck];
+    const ok = r => { const c = of(r); return filter === 'all' || (filter === 'open' ? c.open > 0 : filter === 'closed' ? !c.open && c.total > 0 : !c.total); };
     const search = document.getElementById('pjSearch');
-    wireProjectSearch(search, box, r => filter === 'all' || (filter === 'open' ? openBy[r.dataset.pid] > 0 : !openBy[r.dataset.pid]));
+    wireProjectSearch(search, box, ok);
     const setFilter = f => {
       filter = f;
       document.querySelectorAll('#pjFilter button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
       search.oninput();
     };
     document.querySelectorAll('#pjFilter button').forEach(b => { b.onclick = () => setFilter(b.dataset.f); });
-    document.getElementById('pjStatOpen').onclick = () => setFilter('open');
-    document.getElementById('pjStatClosed').onclick = () => setFilter('closed');
-    box.querySelectorAll('.pj-row').forEach(r => { r.onclick = () => go('#/project/' + r.dataset.pid); });
+    box.querySelectorAll('.pj-row[data-pid]').forEach(r => { r.onclick = () => go('#/project/' + r.dataset.pid); });
+    // Tap a client: back to the project list, showing only that client's projects.
+    box.querySelectorAll('.pj-row[data-ck]').forEach(r => { r.onclick = () => { pjClientPick = r.dataset.ck; pjView = 'projects'; renderProjects(); }; });
   }
   setActions([]);   // Dec 2, 2026: no bottom button here - new projects start from the round + on the home screen
 }
 
 /* ---------- SCREEN: one project with all its visits ---------- */
 function renderProject(pid) {
-  const p = projectList().find(x => x.id === pid);
-  if (!p) { showToast('That project was not found.', true); return location.replace('#/projects'); }
+  const full = projectList().find(x => x.id === pid);
+  if (!full) { showToast('That project was not found.', true); return location.replace('#/projects'); }
+  // Client picked on Projects: show only that client's visits here (if it has any on this project).
+  const ck = pjClientPick && projectForClient(full, pjClientPick) ? pjClientPick : '';
+  const p = ck ? projectForClient(full, ck) : full;
   setBar(p.name, '#/projects');
   const app = document.getElementById('app');
   const subs = (p.last.subcontractors || []).filter(Boolean);
   const subText = subs.length > 2 ? subs.slice(0, 2).join(', ') + ', +' + (subs.length - 2) : subs.join(', ');
   const tile = (n, label, cls) => '<div class="t3 pj-t"><b class="' + cls + '">' + n + '</b><span>' + label + '</span></div>';
   // Newest visit at the top, numbered in date order (Visit 1 = first visit).
-  const rows = p.visits.map((v, idx) => ({ v, n: idx + 1 })).reverse().map(({ v, n }) => {
+  const rows = p.visits.map(v => ({ v, n: full.visits.indexOf(v) + 1 })).reverse().map(({ v, n }) => {
     const hz = v.hazards || [];
     const op = hz.filter(h => h.status !== 'corrected').length;
     return '<button type="button" class="in-row" data-id="' + esc(v.id) + '">' +
       '<span class="in-txt"><span class="in-t">Visit ' + n + '</span>' +
       '<span class="in-s row-meta">' + statusPill(op, hz.length) + '<span>' + esc(shortDate(v.date)) +
-        (hz.length ? ' &middot; ' + hz.length + ' hazard' + (hz.length === 1 ? '' : 's') : '') + '</span></span></span>' +
+        (hz.length ? ' &middot; ' + hz.length + ' hazard' + (hz.length === 1 ? '' : 's') : '') + '</span>' +
+        '<span class="in-cl">Client: ' + esc(clientLabel(clientOf(v))) + '</span></span></span>' +
       '<span class="row-chev" aria-hidden="true">&rsaquo;</span></button>';
   }).join('');
   app.innerHTML =
     '<div class="card pj-info">' +
       (p.address ? '<div><span class="pj-k">Address</span>' + escLines(p.address) + '</div>' : '') +
       (p.gc ? '<div><span class="pj-k">GC</span>' + esc(p.gc) + '</div>' : '') +
+      (projectClients(pid).length ? '<div style="display:flex"><span class="pj-k">Clients</span><span>' + projectClients(pid).map(g => esc(clientLabel(g.client))).join('<br>') + '</span></div>' : '') +
       (subText ? '<div><span class="pj-k">Subs</span>' + esc(subText) + '</div>' : '') +
       (!p.address && !p.gc && !subText ? '<div class="hint" style="margin:0">No address or contractors saved yet.</div>' : '') +
     '</div>' +
+    (ck ? '<div class="pj-link pj-cl">Showing <strong>' + esc(clientOf(p.last).name) + '</strong> visits only &middot; ' +
+      '<button type="button" class="link-btn" id="pjAllCl">Show all clients</button></div>' : '') +
     '<div class="pj-tiles">' + tile(p.visits.length, 'Visits', '') + tile(p.open, 'Open', 'op') + tile(p.closed, 'Closed', 'ok') + '</div>' +
     '<div class="section-title">Visits</div><div class="card in-list">' + rows + '</div>';
   app.querySelectorAll('.in-row[data-id]').forEach(r => { r.onclick = () => go('#/insp/' + r.dataset.id); });
+  const allBtn = document.getElementById('pjAllCl');
+  if (allBtn) allBtn.onclick = () => { pjClientPick = ''; renderProject(pid); };
   // Two buttons (Dec 2, 2026): follow up on open hazards, or start a new inspection at this site.
-  const fu = makeButton(p.open ? 'Follow Up (' + p.open + ' open)' : 'Follow Up', 'btn-secondary', () => go('#/project/' + pid + '/followup'));
+  // With a client picked, Follow Up goes straight to that client's open hazards.
+  const fu = makeButton(p.open ? 'Follow Up (' + p.open + ' open)' : 'Follow Up', 'btn-secondary',
+    () => go('#/project/' + pid + '/followup' + (ck ? '/' + encodeURIComponent(ck) : '')));
   if (!p.open) { fu.disabled = true; fu.title = 'No open hazards'; }
   setActions([fu, makeButton('+ New Inspection', 'btn-primary', () => go('#/new/' + pid))]);
 }
@@ -4536,20 +4646,56 @@ function projectOpenHazards(pid) {
   }));
   return list;
 }
-function renderFollowUp(pid) {
+/* Dec 6, 2026: the clients on one project (a consultant can work for the GC and for a sub at the
+   same site). Each client's visits and open hazards are kept apart. */
+function projectClients(pid) {
+  const m = new Map();
+  projectVisits(pid).forEach(v => {
+    const k = clientKey(v);
+    const e = m.get(k) || { key: k, client: clientOf(v), open: 0, total: 0, visits: 0 };
+    e.client = clientOf(v); e.visits++;
+    (v.hazards || []).forEach(h => { e.total++; if (h.status !== 'corrected') e.open++; });
+    m.set(k, e);
+  });
+  return Array.from(m.values());
+}
+function renderFollowUp(pid, ck) {
   const p = projectList().find(x => x.id === pid);
   if (!p) { showToast('That project was not found.', true); return location.replace('#/projects'); }
-  setBar('Follow Up', '#/project/' + pid);
   const app = document.getElementById('app');
-  const items = projectOpenHazards(pid);
+  const groups = projectClients(pid);
+  // More than one client on this project: pick whose hazards to follow up on.
+  if (!ck && groups.length > 1) {
+    setBar('Follow Up', '#/project/' + pid);
+    app.innerHTML =
+      '<div class="pj-link" style="cursor:default">Project: <strong>' + esc(p.name) + '</strong></div>' +
+      '<div class="section-title">Pick The Client</div>' +
+      '<div class="hint" style="margin-top:0">Each client\'s hazards are kept separate.</div>' +
+      '<div class="card in-list">' + groups.map(g =>
+        '<button type="button" class="in-row pj-row" data-k="' + esc(g.key) + '">' +
+          '<span class="pj-badge" aria-hidden="true"></span>' +
+          '<span class="in-txt"><span class="in-t">' + esc(clientLabel(g.client)) + '</span>' +
+          '<span class="in-s row-meta">' + statusPill(g.open, g.total) + '<span>' + g.visits + ' visit' + (g.visits === 1 ? '' : 's') +
+            (g.open ? ' &middot; ' + g.open + ' open' : '') + '</span></span></span>' +
+          '<span class="row-chev" aria-hidden="true">&rsaquo;</span></button>').join('') + '</div>';
+    app.querySelectorAll('.pj-row[data-k]').forEach(r => { r.onclick = () => go('#/project/' + pid + '/followup/' + encodeURIComponent(r.dataset.k)); });
+    setActions([makeButton('Done', 'btn-primary', () => go('#/project/' + pid))]);
+    return;
+  }
+  if (!ck && groups.length === 1) ck = groups[0].key;
+  const grp = groups.find(g => g.key === ck);
+  const backTo = groups.length > 1 && !pjClientPick ? '#/project/' + pid + '/followup' : '#/project/' + pid;
+  setBar('Follow Up', backTo);
+  const items = projectOpenHazards(pid).filter(x => clientKey(x.v) === ck);
   const draw = () => {
     const openNow = items.filter(x => x.h.status !== 'corrected').length;
     if (!items.length) {
-      app.innerHTML = '<div class="empty"><p><strong>No open hazards on this project.</strong></p><p>Everything found so far is closed.</p></div>';
+      app.innerHTML = '<div class="empty"><p><strong>No open hazards' + (grp && groups.length > 1 ? ' for ' + esc(clientLabel(grp.client)) : ' on this project') + '.</strong></p><p>Everything found so far is closed.</p></div>';
       return;
     }
     app.innerHTML =
-      '<div class="pj-link" style="cursor:default">Project: <strong>' + esc(p.name) + '</strong> &middot; ' + openNow + ' open</div>' +
+      '<div class="pj-link" style="cursor:default">Project: <strong>' + esc(p.name) + '</strong> &middot; ' + openNow + ' open' +
+        (grp ? '<br>Client: <strong>' + esc(clientLabel(grp.client)) + '</strong>' : '') + '</div>' +
       '<div class="section-title" style="display:flex;justify-content:space-between">Open hazards <span style="font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted)">Tap &#10003; when fixed</span></div>' +
       '<div class="card fu-list">' + items.map(({ v, h, n }) => {
         const done = h.status === 'corrected';
@@ -4596,7 +4742,7 @@ function renderFollowUp(pid) {
     });
   };
   draw();
-  setActions([makeButton('Done', 'btn-primary', () => go('#/project/' + pid))]);
+  setActions([makeButton('Done', 'btn-primary', () => go(backTo))]);
 }
 
 /* Small link at the top of an inspection: "Lot 4 - Visit 3 of 6 >" back to its project. */
@@ -4782,6 +4928,7 @@ window.addEventListener('hashchange', closeStartSheet);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeStartSheet(); });
 
 /* ---------- My Inspections: list of saved inspections ---------- */
+let inClientPick = '';   // Dec 6, 2026: client picked on My Inspections (kept while the app is open)
 function renderInspectionList() {
   setBar('My Inspections', '#/');
   const app = document.getElementById('app');
@@ -4796,20 +4943,29 @@ function renderInspectionList() {
   } else {
     // Compact rows: letter badge, site name, date and GC, status on the right.
     // Dec 2, 2026: same look as the Projects screen - search box on top and blue letter badges.
-    html += '<input type="search" id="inSearch" class="pj-search" placeholder="Search name, GC, address or date" autocomplete="off">' +
-            '<div class="section-title">Inspections (' + sorted.length + ')</div><div class="card in-list" id="inList">';
+    // Dec 6, 2026: client picker - every company you've worked for, GC or sub.
+    const cmap = new Map();
+    sorted.forEach(i => { const k = clientKey(i); const e = cmap.get(k) || { c: clientOf(i), n: 0 }; e.n++; cmap.set(k, e); });
+    const clients = Array.from(cmap.entries()).sort((a, b) => (a[1].c.name || '~').localeCompare(b[1].c.name || '~'));
+    if (!cmap.has(inClientPick)) inClientPick = '';
+    html += '<label for="inClient" style="margin-top:0">Client</label>' +
+            '<select id="inClient" class="in-client"><option value="">All Clients (' + clients.length + ')</option>' +
+              clients.map(([k, e]) => '<option value="' + esc(k) + '"' + (k === inClientPick ? ' selected' : '') + '>' +
+                esc(e.c.name || 'No client set') + ' &middot; ' + e.n + '</option>').join('') + '</select>' +
+            '<input type="search" id="inSearch" class="pj-search" placeholder="Search client, project, address or date" autocomplete="off">' +
+            '<div class="section-title" id="inTitle">Inspections (' + sorted.length + ')</div><div class="card in-list" id="inList">';
     sorted.forEach(i => {
       const hz = i.hazards || [];
       const open = hz.filter(h => h.status !== 'corrected').length;
       const status = statusPill(open, hz.length);
       html +=
-        '<button type="button" class="in-row pj-row" data-id="' + esc(i.id) + '" data-search="' +
-            esc(projKey([i.company, i.generalContractor, i.address, (i.subcontractors || []).join(' '), prettyDate(i.date), i.date].join(' '))) + '">' +
+        '<button type="button" class="in-row pj-row" data-id="' + esc(i.id) + '" data-client="' + esc(clientKey(i)) + '" data-search="' +
+            esc(projKey([i.company, i.generalContractor, i.address, (i.subcontractors || []).join(' '), clientOf(i).name, prettyDate(i.date), i.date].join(' '))) + '">' +
           '<span class="pj-badge" aria-hidden="true">' + esc((i.company || '?').trim().charAt(0).toUpperCase() || '?') + '</span>' +
-          '<span class="in-txt"><span class="in-t">' + esc(i.company || 'Untitled') + '</span>' +
-          // Dec 6: same layout as Projects - status, then date and hazard count, on the line under the name
+          // Dec 6, 2026 (Aldo): client name in bold on top, the project underneath.
+          '<span class="in-txt"><span class="in-t">' + esc(clientOf(i).name || 'No client set') + '</span>' +
           '<span class="in-s row-meta">' + status + '<span>' + esc(shortDate(i.date)) +
-            '</span></span>' +
+            '</span><span class="in-cl">Project: ' + esc(i.company || 'Untitled') + '</span></span>' +
           '</span><span class="row-chev" aria-hidden="true">&rsaquo;</span>' +
         '</button>';
     });
@@ -4817,7 +4973,22 @@ function renderInspectionList() {
   }
   app.innerHTML = html;
   const inBox = document.getElementById('inList');
-  if (inBox) wireProjectSearch(document.getElementById('inSearch'), inBox);
+  if (inBox) {
+    const sel = document.getElementById('inClient');
+    const search = document.getElementById('inSearch');
+    wireProjectSearch(search, inBox, r => !sel.value || r.dataset.client === sel.value);
+    const base = search.oninput;
+    search.oninput = () => {
+      base();
+      const shown = Array.from(inBox.querySelectorAll('.pj-row')).filter(r => !r.hidden).length;
+      document.getElementById('inTitle').textContent = 'Inspections (' + shown + ')';
+    };
+    sel.onchange = () => {
+      inClientPick = sel.value;
+      search.oninput();
+    };
+    sel.onchange();
+  }
   app.querySelectorAll('button.in-row[data-id]').forEach(row => {
     row.onclick = () => go('#/insp/' + row.dataset.id);
   });
@@ -4984,7 +5155,10 @@ function renderForm(existing, projectId) {
   const isEdit = !!existing;
   // New visit for a project: copy the jobsite details from that project's newest visit.
   const prevVisits = (!isEdit && projectId) ? projectVisits(projectId) : [];
-  const prev = prevVisits[prevVisits.length - 1];
+  // Dec 6, 2026: with a client picked on Projects, copy from that client's newest visit
+  // (so a new ABC Mechanical visit starts with ABC as the client).
+  const pickedVisits = pjClientPick ? prevVisits.filter(v => clientKey(v) === pjClientPick) : [];
+  const prev = pickedVisits.length ? pickedVisits[pickedVisits.length - 1] : prevVisits[prevVisits.length - 1];
   if (!isEdit && projectId && !prev) { showToast('That project was not found.', true); return location.replace('#/projects'); }
   formProjectId = isEdit ? (existing.projectId || '') : (prev ? projectId : '');   // read by submitForm
   const d = existing || (prev ? {
@@ -4994,7 +5168,8 @@ function renderForm(existing, projectId) {
     // Only "other contacts" carry over. GC and sub contacts start blank - pick them from the chips.
     contacts: JSON.parse(JSON.stringify((prev.contacts || []).filter(c =>
       !(prev.subcontractors || []).concat([prev.generalContractor]).some(co => projKey(co) && projKey(co) === projKey(c.company))))),
-    reportNumber: nextReportNumber(todayISO()), preparedFor: prev.preparedFor || '', reportType: prev.reportType || 'gc'
+    reportNumber: nextReportNumber(todayISO()), preparedFor: prev.preparedFor || '', reportType: prev.reportType || 'gc',
+    client: clientOf(prev)
   } : {
     company: '', siteAddress: '', date: todayISO(), inspector: '',
     generalContractor: '', subcontractors: [], contacts: [],
@@ -5039,18 +5214,19 @@ function renderForm(existing, projectId) {
       '<input id="f-insp-certs" type="hidden" value="' + esc(me.inspectorCerts) + '">' +
       '<input id="f-insp-co" type="hidden" value="' + esc(me.inspectorCompany) + '">' +
 
-      '<div class="section-title">Employers on site</div>' +
-      '<div class="hint" style="margin-top:0">Enter each company, then its contact. Tap + Add subcontractor for the next one.</div>' +
+      // Dec 6, 2026: "Who is your client?" replaces the old Report type buttons.
+      '<div class="section-title">Client</div>' +
+      '<label style="margin-top:0">Who Is Your Client?</label>' +
+      '<div class="seg" id="f-client" role="group" aria-label="Who is your client">' +
+        '<button type="button" data-v="gc">General Contractor<small>Walk the whole site</small></button>' +
+        '<button type="button" data-v="sub">Subcontractor<small>Their work areas only</small></button>' +
+      '</div>' +
+      '<div class="hint" id="f-client-hint"></div>' +
+      '<div class="section-title" id="empTitle">Employers On Site</div>' +
+      '<div class="field-error" id="err-client" hidden>Enter the client\'s company name.</div>' +
       '<div id="gcCard"></div>' +
       '<div id="subList"></div>' +
       '<button type="button" class="btn btn-secondary" id="addSub">+ Add subcontractor</button>' +
-
-      '<label>Report type</label>' +
-      '<div class="seg" id="f-rtype" role="group" aria-label="Report type">' +
-        '<button type="button" data-v="gc">General contractor<small>All employers</small></button>' +
-        '<button type="button" data-v="single">Single employer<small>e.g. one subcontractor</small></button>' +
-      '</div>' +
-      '<div class="hint" id="f-rtype-hint"></div>' +
 
       '<div class="section-title">Other contacts</div>' +
       '<div class="hint" style="margin-top:0">Optional: owner\'s rep, architect, building inspector, etc.</div>' +
@@ -5062,7 +5238,7 @@ function renderForm(existing, projectId) {
       '<input id="f-repno" type="text" autocapitalize="off" value="' + esc(d.reportNumber) + '">' +
       '<div class="hint">Filled in automatically - change it if you use your own numbering.</div>' +
       '<label for="f-prepfor">Prepared for</label>' +
-      '<input id="f-prepfor" type="text" data-suggest="preparedFor" autocomplete="off" autocapitalize="words" placeholder="Leave blank to use the general contractor" value="' + esc(d.preparedFor) + '">' +
+      '<input id="f-prepfor" type="text" data-suggest="preparedFor" autocomplete="off" autocapitalize="words" placeholder="Leave blank to use the client" value="' + esc(d.preparedFor) + '">' +
       '<div class="hint">Shown on the report cover, e.g. "Jordan Lee, Summit Ridge Builders".</div>' +
     '</form>';
 
@@ -5077,6 +5253,15 @@ function renderForm(existing, projectId) {
   document.getElementById('gcCard').appendChild(employerCard('gc', d.generalContractor, takeFor(d.generalContractor)));
   const subList = document.getElementById('subList');
   (d.subcontractors || []).forEach(s => subList.appendChild(employerCard('sub', s, takeFor(s))));
+  const startType = isEdit ? clientOf(existing).type : (prev ? clientOf(prev).type : 'gc');
+  if (prev && startType === 'sub') {
+    // Sub was the client last time: start with that sub, contact picked from the chips.
+    const cname = clientOf(prev).name;
+    const card = employerCard('sub', cname, []);
+    subList.appendChild(card);
+    const r = projectRoster(prevVisits).subs.find(x => projKey(x.name) === projKey(cname));
+    if (r) addContactPicker(card, r.contacts);
+  }
   if (prev) setUpVisitPickers(prevVisits, subList);   // New Visit: pick subs and contacts from earlier visits
 
   const contactList = document.getElementById('contactList');
@@ -5093,18 +5278,52 @@ function renderForm(existing, projectId) {
     box.querySelector('.c-name').focus();
   };
 
-  // Report type buttons
-  let reportType = d.reportType === 'single' ? 'single' : 'gc';
-  const setType = v => {
-    reportType = v;
-    document.querySelectorAll('#f-rtype button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'));
-    document.getElementById('f-rtype-hint').textContent = v === 'single'
-      ? 'Report covers one employer. "Attributed To" is hidden on hazard items and the report.'
-      : 'Report covers all employers. Every hazard item must be attributed to an employer.';
+  // Who is your client? (Dec 6, 2026)
+  //   GC  -> GC card first ("General Contractor (Client)"), then every sub on site.
+  //   Sub -> that sub's card first ("Subcontractor (Client)"), then an optional GC name for reference.
+  //          Other sub cards are hidden (kept, so switching back loses nothing).
+  let clientType = startType;
+  const setClient = v => {
+    clientType = v;
+    document.querySelectorAll('#f-client button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+    document.getElementById('f-client-hint').textContent = v === 'sub'
+      ? 'Inspect only this subcontractor\'s work areas. Every hazard is attributed to them, and the report goes to them only.'
+      : 'Walk the whole site. Each hazard is attributed to the GC or the subcontractor whose employees were exposed.';
+    const gcWrap = document.getElementById('gcCard');
+    const gcCardEl = gcWrap.querySelector('.emp-card');
+    const pick = document.querySelector('.sub-pick');
+    const addSubBtn = document.getElementById('addSub');
+    if (v === 'sub') {
+      if (!subList.querySelector('.sub-card')) subList.appendChild(employerCard('sub', '', []));
+      gcWrap.parentNode.insertBefore(subList, pick || gcWrap);   // client card first
+      if (pick) pick.parentNode.insertBefore(gcWrap, addSubBtn);
+      else gcWrap.parentNode.insertBefore(gcWrap, addSubBtn);
+      subList.querySelectorAll('.sub-card').forEach((c, i) => {
+        c.hidden = i > 0;
+        c.querySelector('label').textContent = i === 0 ? 'Subcontractor (Client)' : 'Subcontractor';
+        const del = c.querySelector('.sub-del'); if (del) del.hidden = i === 0;
+      });
+      gcCardEl.querySelector('label').textContent = 'General Contractor On Site (Optional)';
+      gcCardEl.classList.add('gc-ref');
+      addSubBtn.hidden = true; if (pick) pick.hidden = true;
+      document.getElementById('empTitle').textContent = 'Client Details';
+    } else {
+      gcWrap.parentNode.insertBefore(gcWrap, pick || subList);
+      subList.querySelectorAll('.sub-card').forEach(c => {
+        c.hidden = false;
+        c.querySelector('label').textContent = 'Subcontractor';
+        const del = c.querySelector('.sub-del'); if (del) del.hidden = false;
+      });
+      gcCardEl.querySelector('label').textContent = 'General Contractor (Client)';
+      gcCardEl.classList.remove('gc-ref');
+      addSubBtn.hidden = false; if (pick) pick.hidden = false;
+      document.getElementById('empTitle').textContent = 'Employers On Site';
+    }
+    document.getElementById('err-client').hidden = true;
   };
-  document.querySelectorAll('#f-rtype button').forEach(b => { b.onclick = () => setType(b.dataset.v); });
-  setType(reportType);
-  formReportType = () => reportType;   // read by submitForm
+  document.querySelectorAll('#f-client button').forEach(b => { b.onclick = () => setClient(b.dataset.v); });
+  setClient(clientType);
+  formReportType = () => clientType === 'sub' ? 'single' : 'gc';   // read by submitForm
 
 
   setActions([
@@ -5129,18 +5348,26 @@ function submitForm(existing) {
     document.getElementById(errId).hidden = !bad;
     if (bad && !firstBad) firstBad = inputId;
   });
-  if (firstBad) {
-    document.getElementById(firstBad).focus();
+  // Client company name is required (Dec 6, 2026).
+  const subClient = formReportType() === 'single';
+  const clientCard = subClient ? document.querySelector('#subList .sub-card') : null;
+  const clientInput = subClient ? (clientCard && clientCard.querySelector('.sub-input')) : document.getElementById('f-gc');
+  const clientName = clientInput ? clientInput.value.trim() : '';
+  if (clientInput) clientInput.classList.toggle('invalid', !clientName);
+  document.getElementById('err-client').hidden = !!clientName;
+  if (firstBad || !clientName) {
+    (firstBad ? document.getElementById(firstBad) : clientInput).focus();
     showToast('Fill in the required fields.', true);
     return;
   }
 
   // Collect list fields, skipping blank rows
-  const subcontractors = Array.from(document.querySelectorAll('.sub-input'))
+  // Sub client: the client sub is the only subcontractor; the GC is a name only (no contacts).
+  const subcontractors = subClient ? [clientName] : Array.from(document.querySelectorAll('.sub-input'))
     .map(i => i.value.trim()).filter(Boolean);
   // Contacts: the GC's, each subcontractor's (company filled in from the card), then "other" contacts.
-  let contacts = readEmpContacts(document.querySelector('#gcCard .emp-card'), val('f-gc'));
-  document.querySelectorAll('.sub-card').forEach(card => {
+  let contacts = subClient ? [] : readEmpContacts(document.querySelector('#gcCard .emp-card'), val('f-gc'));
+  (subClient ? [clientCard] : Array.from(document.querySelectorAll('.sub-card'))).forEach(card => {
     contacts = contacts.concat(readEmpContacts(card, card.querySelector('.sub-input').value.trim()));
   });
   const others = Array.from(document.querySelectorAll('.contact-box')).map(box => ({
@@ -5165,6 +5392,7 @@ function submitForm(existing) {
     generalContractor: val('f-gc'),
     reportNumber: val('f-repno'),
     reportType: formReportType(),
+    client: { type: subClient ? 'sub' : 'gc', name: clientName },
     preparedFor: val('f-prepfor'),
     subcontractors,
     contacts,
@@ -5200,7 +5428,7 @@ function submitForm(existing) {
    6. SCREEN: INSPECTION DETAILS (with the list of hazard items)
    ===================================================================== */
 function renderDetail(insp) {
-  setBar(insp.company || 'Inspection', '#/inspections');
+  setBar(insp.company || 'Inspection', insp.projectId ? '#/project/' + insp.projectId : '#/projects');
   const app = document.getElementById('app');
 
   // Compact layout (Nov 30, 2026): site card, number tiles, one row per hazard with a
@@ -5222,8 +5450,8 @@ function renderDetail(insp) {
       '<div class="sd-main">' +
         row('Location', esc((insp.siteAddress || '').split('\n')[0])) +
         row('Date', esc(prettyDate(insp.date))) +
-        (isSingleEmployer(insp) ? '' : row('GC', esc(insp.generalContractor))) +
-        row('Subs', subs.length ? String(subs.length) : '') +
+        row('Client', esc(clientLabel(clientOf(insp)))) +
+        (isSingleEmployer(insp) ? row('GC', esc(insp.generalContractor)) : row('Subs', subs.length ? String(subs.length) : '')) +
       '</div>' +
       '<div class="sd-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V5l7-2v18M11 9h6l3 2v10M7 8h1M7 12h1M7 16h1M14 13h2M14 17h2M2 21h20"/></svg></div>' +
     '</div>' +
@@ -5242,8 +5470,8 @@ function renderDetail(insp) {
       row('Title', esc(insp.inspectorTitle)) +
       row('Company', esc(insp.inspectorCompany)) +
       row('Report #', esc(insp.reportNumber)) +
-      row('Type', isSingleEmployer(insp) ? 'Single employer' : 'General contractor') +
-      row('Subs', subs.map(esc).join('<br>')) +
+      row('Type', isSingleEmployer(insp) ? 'Subcontractor client (their work areas only)' : 'General contractor client (whole site)') +
+      (isSingleEmployer(insp) ? '' : row('Subs', subs.map(esc).join('<br>'))) +
     '</details>';
 
   // ---- Number tiles ----
@@ -5339,7 +5567,7 @@ function renderDetail(insp) {
         saveTrainings();
       }
       showToast('Inspection deleted');
-      location.replace('#/inspections');
+      location.replace(insp.projectId && projectVisits(insp.projectId).length ? '#/project/' + insp.projectId : '#/projects');
     }
   };
 
@@ -6052,7 +6280,9 @@ function renderHazardView(insp, h) {
   const condition =
     text(h.observation) +
     '<div class="wu-text" style="margin-top:6px">Location: ' + (h.location ? esc(h.location) : missing) + '</div>' +
-    (isSingleEmployer(insp) ? '' : '<div class="wu-text">Attributed To: ' + (h.attributedTo ? esc(h.attributedTo) : missing) + '</div>');
+    '<div class="wu-text">Attributed To: ' + (isSingleEmployer(insp)
+      ? (esc(clientOf(insp).name) || missing)                    // sub is the client: always that sub
+      : (h.attributedTo ? esc(h.attributedTo) : missing)) + '</div>';
 
   // Tappable photo grid (opens full screen).
   const photoGrid = (list, label) => (list || []).length
@@ -6235,7 +6465,7 @@ function renderReport(insp, forEmployer) {
     ? '<img src="' + VCORE_WORDMARK_SRC + '" alt="VCORE">'
     : ' <strong style="color:var(--navy)">VCORE</strong>');
   const preparedFor = forName ||
-    (insp.preparedFor || '').trim() || (insp.generalContractor || '').trim() || (insp.company || '').trim();
+    (insp.preparedFor || '').trim() || clientOf(insp).name || (insp.generalContractor || '').trim() || (insp.company || '').trim();
   // Report cover never shows the company name (Aldo, Nov 30, 2026). It appears in Inspection Information instead.
   const byLines = [inspectorLine(insp), insp.inspectorTitle, co.address, fmtPhone(co.phone), co.email, co.website]
     .map(v => (v || '').trim().replace(/\s*\n\s*/g, ', ')).filter(Boolean).map(esc);
@@ -6319,7 +6549,8 @@ function renderReport(insp, forEmployer) {
         '<div class="r-sec"><div class="r-label">Standard Text</div>' + txt(h.standardText) + '</div>' +
         '<div class="r-sec"><div class="r-label">Condition</div>' + txt(h.observation) +
           '<div style="margin-top:4px">Location: ' + (esc(h.location) || blank) + '</div>' +
-          (showAttr ? '<div>Attributed To: ' + (esc(h.attributedTo) || blank) + '</div>' : '') + '</div>' +
+          (showAttr ? '<div>Attributed To: ' + (esc(h.attributedTo) || blank) + '</div>'
+            : single ? '<div>Attributed To: ' + (esc(clientOf(insp).name) || blank) + '</div>' : '') + '</div>' +
         ((h.photos || []).length
           ? '<div class="r-sec"><div class="r-label">Hazardous Condition Photos</div><div class="r-photos">' +
               h.photos.map((id, k) => '<img data-photo="' + esc(id) + '" alt="Item ' + (i + 1) + ' hazardous condition photo ' + (k + 1) + '">').join('') +
@@ -7151,10 +7382,10 @@ function render() {
 
   if (view === 'new') return renderForm(null, id || '');   // "#/new/<projectId>" = new visit for that project
   if (view === 'projects') return renderProjects();
-  if (view === 'project') return parts[2] === 'followup' ? renderFollowUp(id) : renderProject(id);
+  if (view === 'project') return parts[2] === 'followup' ? renderFollowUp(id, parts[3] ? decodeURIComponent(parts[3]) : '') : renderProject(id);
   if (view === 'settings') return renderSettings();
   if (view === 'backup') return renderBackup();
-  if (view === 'inspections') return renderInspectionList();
+  if (view === 'inspections') return location.replace('#/projects');   // Dec 6, 2026: My Inspections folded into Projects
   if (view === 'trainings') return renderTrainingList();
 
   if (view === 'train') {
