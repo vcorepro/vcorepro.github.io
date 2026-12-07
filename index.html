@@ -1108,6 +1108,17 @@
   .in-t, .dr-rec .dr-lbl { font-weight: 700 !important; }
   .dr-rec .dr-lbl small { font-weight: 400 !important; }
   .row-chev { display: none !important; }
+
+  /* Dec 6, 2026 consistency pass (approved): hazard-row ovals match the lists, gray "to finish", outline ovals in the menu groups, one-line menu title */
+  .hz-badge { font-size: 15px !important; font-weight: 700 !important; padding: 0 10px !important; line-height: 22px !important; border-radius: 999px !important; background: transparent !important; }
+  .hz-badge.op { color: #c0261c !important; border: 1.5px solid #c0261c !important; }
+  .hz-badge.ok { color: #1f8a4c !important; border: 1.5px solid #1f8a4c !important; }
+  .hz-warn { color: var(--muted) !important; background: none !important; font-weight: 400 !important; }
+  .hz-t { font-weight: 700 !important; }
+  .dr-ov { display: flex !important; flex-direction: column; align-items: flex-end; gap: 4px; background: none !important; }
+  .dr-ov span { font-size: 15px !important; font-weight: 700 !important; padding: 0 10px !important; line-height: 22px; border-radius: 999px; background: transparent !important; }
+  .dr-ov .op { color: #c0261c !important; border: 1.5px solid #c0261c; } .dr-ov .ok { color: #1f8a4c !important; border: 1.5px solid #1f8a4c; }
+  .dr-head span { display: block !important; white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; -webkit-line-clamp: unset !important; }
 </style>
 </head>
 <body>
@@ -2494,8 +2505,8 @@ function openMenu() {
       '<div class="dr-sec">' + label + '</div>' + rows.map(r =>
         '<button type="button" class="dr-item dr-grp" data-ft="' + type + '" data-fv="' + esc(r[0]) + '">' +
         '<span class="dr-ini ' + type + '">' + esc(initials(r[0])) + '</span><span class="dr-lbl">' + esc(r[0]) + '</span>' +
-        '<span class="dr-cnt">' + (r[2] ? '<span class="op">' + r[2] + ' open</span>' : '') +
-        (r[2] && r[1] - r[2] ? ' ' : '') + (r[1] - r[2] ? '<span class="ok">' + (r[1] - r[2]) + ' closed</span>' : '') +
+        '<span class="dr-cnt dr-ov">' + (r[2] ? '<span class="op">' + r[2] + ' Open</span>' : '') +
+        (r[1] - r[2] ? '<span class="ok">' + (r[1] - r[2]) + ' Closed</span>' : '') +
         '</span></button>').join('');
     if (!isSingleEmployer(insp)) html += grp('emp', 'Hazards by employer', groupCounts(hz, 'attributedTo'));
     html += grp('cat', 'Hazards by category', groupCounts(hz, 'interimCategory'));
@@ -5168,7 +5179,7 @@ function renderDetail(insp) {
 
   // ---- Number tiles ----
   html += '<div class="tiles3">' +
-    '<div class="t3"><b>' + hazards.length + '</b><span>Hazards</span></div>' +
+    '<div class="t3"><b>' + hazards.length + '</b><span>Total</span></div>' +
     '<div class="t3"><b class="op">' + openCount + '</b><span>Open</span></div>' +
     '<div class="t3"><b class="ok">' + (hazards.length - openCount) + '</b><span>Closed</span></div>' +
   '</div>';
@@ -5195,7 +5206,7 @@ function renderDetail(insp) {
         (done ? ICON_OK : ICON_OPEN) +
         '<span class="hz-txt"><span class="hz-t">' + (idx + 1) + '. ' + esc(title) + '</span>' +
           (sub ? '<span class="hz-s">' + sub + '</span>' : '') +
-          '<span class="hz-meta"><span class="hz-badge ' + (done ? 'ok' : 'op') + '">' + (done ? 'Closed' : 'Open') + '</span>' +
+          '<span class="hz-meta"><span class="hz-badge ' + (done ? 'ok' : 'op') + '">' + (done ? 'Hazard Closed' : 'Hazard Open') + '</span>' +
           (missing ? '<span class="hz-warn">' + missing + ' to finish</span>' : '') + '</span></span>' +
         (first ? '<span class="hz-thw"><img class="hz-th" data-photo="' + esc(first) + '" alt="">' +
             ((h.photos || []).length > 1 ? '<span class="hz-phn" aria-label="' + h.photos.length + ' photos">' + h.photos.length + '</span>' : '') + '</span>'
@@ -5207,7 +5218,7 @@ function renderDetail(insp) {
   // ---- Report ----
   // Dec 3, 2026: the "Some hazard items still have fields to finish." line under this button was removed
   // (each hazard row still shows its own "N to finish" tag).
-  html += '<button type="button" class="btn btn-primary report-big" id="reportBtn" style="margin-top:20px">&#128196; View / Print Report</button>';
+  html += '<button type="button" class="btn btn-primary report-big" id="reportBtn" style="margin-top:20px">View / Print Report</button>';
 
 
   // ---- Training Record (optional) ---- (Dec 3, 2026: renamed, and placed after the report button)
@@ -5220,7 +5231,7 @@ function renderDetail(insp) {
         '<span class="hz-s">' + esc(prettyDate(t.date)) + ' &middot; ' + (t.attendees || []).length + ' signed</span></span></button>').join('') + '</div>'
     : '';
   // Dec 3, 2026: one clear button; it shows the steps first (unless turned off), then starts the record.
-  html += '<button type="button" class="btn btn-secondary train-big" id="trainBtn">&#128221; Hazard Training Record</button>' +
+  html += '<button type="button" class="btn btn-secondary train-big" id="trainBtn">Hazard Training Record</button>' +
     (loadCompany().trainHelpOff ? '<button type="button" class="link-btn train-how" id="trainHow">How it works</button>' : '');
 
   html += '<div style="margin-top:24px"><button type="button" class="btn btn-danger" id="delBtn">Delete Inspection</button></div>';
@@ -5264,7 +5275,7 @@ function renderDetail(insp) {
   };
 
   setActions([
-    makeButton('⚡ Quick Add', 'btn-secondary', () => go('#/insp/' + insp.id + '/hazard/quick')),
+    makeButton('Quick Add', 'btn-secondary', () => go('#/insp/' + insp.id + '/hazard/quick')),
     makeButton('+ Add Hazard', 'btn-primary', () => go('#/insp/' + insp.id + '/hazard/new'))
   ]);
 }
@@ -6482,7 +6493,7 @@ function renderTrainingForm(existing, fromInspId) {
     t.topics = topicsFromFindings(fromInsp);
   }
   const backTo = isEdit ? '#/train/' + existing.id : (fromInsp ? '#/insp/' + fromInsp.id : '#/trainings');
-  setBar(isEdit ? 'Edit Training Record' : 'New Training Record', backTo);
+  setBar(isEdit ? 'Edit Training' : 'New Training', backTo);
 
   const sorted = inspections.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const app = document.getElementById('app');
