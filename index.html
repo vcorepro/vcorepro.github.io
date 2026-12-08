@@ -1347,6 +1347,27 @@ html.dark .hb-st.ok { color: #4ad48a !important; border-color: #4ad48a; }
 .hv-hint { color: var(--muted); text-align: center; margin: -4px 0 10px; }
 /* Dec 7, 2026: photo count on board cards uses the same blue number badge as the hazard rows */
 .hb-more { background: var(--blue) !important; color: #fff !important; min-width: 28px; height: 28px; padding: 0 8px !important; border-radius: 14px !important; display: grid; place-items: center; font-size: 15px !important; font-weight: 700; box-shadow: 0 0 0 2px #fff; }
+/* Dec 7, 2026: menu "Open hazards to follow up" as Hazard Board style cards (no photos) */
+.dr-fu { display: flex; flex-direction: column; gap: 4px; width: 100%; margin: 0 0 10px; padding: 12px 14px 0; text-align: left; font: inherit; color: var(--text);
+  background: var(--card); border: 1px solid var(--border); border-left: 6px solid #c0261c; border-radius: var(--radius); cursor: pointer; overflow: hidden; }
+.dr-fu-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dr-fu-top small { font-size: 15px; color: var(--muted); }
+.dr-fu-t { font-size: 18px; font-weight: 700; line-height: 1.25; margin-top: 4px; }
+.dr-fu-cl { font-size: 15px; color: var(--muted); }
+.dr-fu-list { display: flex; flex-direction: column; gap: 2px; margin: 6px 0 2px; }
+.dr-fu-hz { font-size: 15px; padding-left: 12px; position: relative; }
+.dr-fu-hz::before { content: ''; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: #c0261c; }
+.dr-fu-hz small { color: var(--muted); font-size: 15px; }
+.dr-fu-more { font-size: 15px; color: var(--muted); padding-left: 12px; }
+.dr-fu-go { margin: 8px -14px 0; padding: 10px 14px; border-top: 1px solid var(--line, #dde3ee); text-align: center; font-size: 18px; font-weight: 700; color: var(--blue); }
+html.dark .dr-fu { background: #161b29; border-color: #2a3245; border-left-color: #ff6b5e; }
+html.dark .dr-fu-hz::before { background: #ff6b5e; }
+html.dark .dr-fu-go { color: #7fa2ff; border-color: #2a3245; }
+.dr-fu { width: calc(100% - 24px); margin: 0 12px 10px; box-sizing: border-box; padding-bottom: 12px; }
+.dr-fu .hb-st { position: static; display: inline-block; }
+html.dark .dr-sec { color: #e6e9f2 !important; }
+.dr-fu .hb-st { white-space: nowrap; flex: none; }
+.dr-fu-top small { text-align: right; }
 </style>
 </head>
 <body>
@@ -2757,13 +2778,24 @@ function openMenu() {
     if (!follow.length) {
       html += '<div class="dr-none">No open hazards. All caught up.</div>';
     } else {
-      html += follow.map(r => {
-        const op = (r.hazards || []).filter(h => h.status !== 'corrected').length;
-        const days = r.date ? Math.floor((Date.now() - new Date(r.date + 'T12:00:00')) / 86400000) : null;
-        const ago = days === null ? '' : days <= 0 ? ' \u00b7 today' : days === 1 ? ' \u00b7 1 day ago' : ' \u00b7 ' + days + ' days ago';
-        return '<button type="button" class="dr-item dr-rec" data-id="' + esc(r.id) + '">' + I.site +
-          '<span class="dr-lbl">' + esc(r.company || 'Inspection') +
-            '<span class="row-meta">' + statusPill(op, (r.hazards || []).length) + '<small>' + esc(shortDate(r.date) + ago) + '</small></span></span></button>';
+      // Dec 7, 2026: one card per project and client (Hazard Board style, no photos).
+      // Tap the card: that project's Hazard Board, showing that client's open hazards.
+      const groups = new Map();
+      follow.forEach(r => {
+        const key = (r.projectId || r.id) + '|' + clientKey(r);
+        if (!groups.has(key)) groups.set(key, { pid: r.projectId, ck: clientKey(r), insp: r, name: r.company, client: clientOf(r).name, open: 0, oldest: r.date });
+        const g = groups.get(key);
+        g.open += (r.hazards || []).filter(h => h.status !== 'corrected').length;
+        if ((r.date || '') < (g.oldest || '')) g.oldest = r.date;
+        g.name = r.company || g.name;   // newest visit's project name
+      });
+      html += Array.from(groups.values()).sort((x, y) => (x.oldest || '').localeCompare(y.oldest || '')).map(g => {
+        const days = g.oldest ? Math.floor((Date.now() - new Date(g.oldest + 'T12:00:00')) / 86400000) : null;
+        const ago = days === null ? '' : days <= 0 ? ' · today' : days === 1 ? ' · 1 day ago' : ' · ' + days + ' days ago';
+        return '<button type="button" class="dr-fu dr-rec" data-pid="' + esc(g.pid || '') + '" data-ck="' + esc(g.ck) + '" data-id="' + esc(g.insp.id) + '">' +
+          '<span class="dr-fu-top"><span class="hb-st op">&#9679; ' + g.open + ' Open</span><small>' + esc(shortDate(g.oldest) + ago) + '</small></span>' +
+          '<span class="dr-fu-t">' + esc(g.name || 'Inspection') + '</span>' +
+          '<span class="dr-fu-cl">Client: ' + esc(g.client || 'Not set') + '</span></button>';
       }).join('');
     }
   }
@@ -2810,7 +2842,12 @@ function openMenu() {
   });
   // Follow-up row: open that inspection showing only its open hazards.
   d.querySelectorAll('.dr-rec').forEach(b => b.onclick = () => {
-    closeMenu(); hazardFilter = { inspId: b.dataset.id, type: 'status', value: 'Open' }; pendingScroll = 'sec-hazards';
+    closeMenu();
+    if (b.dataset.pid) {   // Dec 7, 2026: open hazards for this project and client, on the Hazard Board
+      pjClientPick = ''; boardStatus = 'open'; boardEmp = ''; boardClient = b.dataset.ck;
+      return go('#/project/' + b.dataset.pid + '/board');
+    }
+    hazardFilter = { inspId: b.dataset.id, type: 'status', value: 'Open' }; pendingScroll = 'sec-hazards';
     go('#/insp/' + b.dataset.id);
   });
   const meBtn = d.querySelector('.dr-me');
