@@ -1437,6 +1437,13 @@ html.dark .in-list > .in-row:has(.in-st.ok) { border-left-color: #4ad48a !import
 html.dark .in-list > .in-row:has(.in-st.nh) { border-left-color: #FFD600 !important; }
 .hb-entry { border: 1px solid var(--border, #dde3ee) !important; border-left: 6px solid var(--navy) !important; }
 html.dark .hb-entry { border-color: #2a3245 !important; border-left-color: #2966ff !important; }
+/* Dec 7, 2026: Hazard Board cards swipe side to side, one at a time */
+.hb-swipe { flex-direction: row !important; gap: 14px !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  align-items: flex-start; margin-top: 10px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.hb-swipe::-webkit-scrollbar { display: none; }
+.hb-swipe > .hb-card { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
+.hb-nav { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.hb-count { flex: 1; text-align: center; font-size: 18px; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -2917,7 +2924,7 @@ function openMenu() {
   d.querySelectorAll('.dr-rec').forEach(b => b.onclick = () => {
     closeMenu();
     if (b.dataset.pid) {   // Dec 7, 2026: open hazards for this project and client, on the Hazard Board
-      pjClientPick = ''; boardStatus = 'open'; boardEmp = ''; boardClient = b.dataset.ck;
+      pjClientPick = ''; boardStatus = 'open'; boardEmp = ''; boardIdx = 0; boardClient = b.dataset.ck;
       return go('#/project/' + b.dataset.pid + '/board');
     }
     hazardFilter = { inspId: b.dataset.id, type: 'status', value: 'Open' }; pendingScroll = 'sec-hazards';
@@ -4885,11 +4892,11 @@ function renderProject(pid) {
   const allBtn = document.getElementById('pjAllCl');
   if (allBtn) allBtn.onclick = () => { pjClientPick = ''; renderProject(pid); };
   const boardBtn = document.getElementById('pjBoard');
-  if (boardBtn) boardBtn.onclick = () => { boardStatus = 'open'; boardEmp = ''; boardClient = ''; go('#/project/' + pid + '/board'); };
+  if (boardBtn) boardBtn.onclick = () => { boardStatus = 'open'; boardEmp = ''; boardIdx = 0; boardClient = ''; go('#/project/' + pid + '/board'); };
   // Two buttons (Dec 2, 2026): follow up on open hazards, or start a new inspection at this site.
   // With a client picked, Follow Up goes straight to that client's open hazards.
   const fu = makeButton(p.open ? 'Follow Up (' + p.open + ' open)' : 'Follow Up', 'btn-secondary',
-    () => { boardStatus = 'open'; boardEmp = ''; boardClient = ''; go('#/project/' + pid + '/board'); });   // Dec 7, 2026: Follow Up opens the Hazard Board
+    () => { boardStatus = 'open'; boardEmp = ''; boardIdx = 0; boardClient = ''; go('#/project/' + pid + '/board'); });   // Dec 7, 2026: Follow Up opens the Hazard Board
   if (!p.open) { fu.disabled = true; fu.title = 'No open hazards'; }
   setActions([fu, makeButton('+ New Inspection', 'btn-primary', () => go('#/new/' + pid))]);
 }
@@ -5019,7 +5026,7 @@ document.addEventListener('keydown', e => {
    Chips filter by status (Open / Closed / All) and by employer.
    If a client is picked on Projects, only that client's visits are shown.
    "Mark Closed" works the same as on the Follow Up screen (with Undo). */
-let boardStatus = 'open', boardEmp = '', boardClient = '';   // boardClient: client key when a project has more than one client
+let boardStatus = 'open', boardEmp = '', boardClient = '', boardIdx = 0;   // boardIdx: card showing in the swipe row   // boardClient: client key when a project has more than one client
 function renderBoard(pid) {
   const full = projectList().find(x => x.id === pid);
   if (!full) { showToast('That project was not found.', true); return location.replace('#/projects'); }
@@ -5109,13 +5116,32 @@ function renderBoard(pid) {
       (emps.size > 1 ? '<div class="fc-row hb-emps" id="hbEmp">' + eChip('', 'All Employers') +
         Array.from(emps.keys()).sort().map(e => eChip(e, e + (emps.get(e) ? ' (' + emps.get(e) + ')' : ''))).join('') + '</div>' : '') +
       (shown.length
-        ? '<div class="hb-list">' + shown.map(card).join('') + '</div>'
+        // Dec 7, 2026 (Aldo): one card at a time - swipe left/right (or tap ‹ ›) instead of scrolling down.
+        ? '<div class="hb-nav"><button type="button" class="hv-nav hb-prev" aria-label="Previous hazard">&lsaquo;</button>' +
+            '<span class="hb-count"></span><button type="button" class="hv-nav hb-next" aria-label="Next hazard">&rsaquo;</button></div>' +
+          '<div class="hb-list hb-swipe">' + shown.map(card).join('') + '</div>'
         : '<div class="empty"><p><strong>' + (boardStatus === 'open' ? 'No open hazards' : boardStatus === 'closed' ? 'No closed hazards' : 'No hazards') +
             (boardEmp ? ' for ' + esc(boardEmp) : '') + '.</strong></p></div>');
     showPhotos(app);
-    app.querySelectorAll('#hbStatus button').forEach(b => { b.onclick = () => { boardStatus = b.dataset.s; draw(); }; });
-    app.querySelectorAll('#hbEmp button').forEach(b => { b.onclick = () => { boardEmp = b.dataset.e; draw(); }; });
-    app.querySelectorAll('#hbCl button').forEach(b => { b.onclick = () => { boardClient = b.dataset.c; boardEmp = ''; renderBoard(pid); }; });
+    // Swipe row: native side-scroll with snap, one card per screen. Remember which card was showing,
+    // so Mark Closed / Undo don't jump back to the first card.
+    const sw = app.querySelector('.hb-swipe');
+    if (sw) {
+      const cards = sw.querySelectorAll('.hb-card');
+      const cnt = app.querySelector('.hb-count'), pv = app.querySelector('.hb-prev'), nx = app.querySelector('.hb-next');
+      const idx = () => Math.round(sw.scrollLeft / (sw.clientWidth || 1));
+      const show = () => { const i = Math.min(cards.length - 1, Math.max(0, idx())); boardIdx = i;
+        cnt.textContent = 'Hazard ' + (i + 1) + ' of ' + cards.length; pv.disabled = i === 0; nx.disabled = i === cards.length - 1; };
+      const goTo = i => sw.scrollTo({ left: i * sw.clientWidth, behavior: 'smooth' });
+      pv.onclick = () => goTo(Math.max(0, idx() - 1));
+      nx.onclick = () => goTo(Math.min(cards.length - 1, idx() + 1));
+      sw.addEventListener('scroll', () => requestAnimationFrame(show), { passive: true });
+      sw.scrollLeft = Math.min(boardIdx, cards.length - 1) * sw.clientWidth;
+      show();
+    }
+    app.querySelectorAll('#hbStatus button').forEach(b => { b.onclick = () => { boardStatus = b.dataset.s; boardIdx = 0; draw(); }; });
+    app.querySelectorAll('#hbEmp button').forEach(b => { b.onclick = () => { boardEmp = b.dataset.e; boardIdx = 0; draw(); }; });
+    app.querySelectorAll('#hbCl button').forEach(b => { b.onclick = () => { boardClient = b.dataset.c; boardEmp = ''; boardIdx = 0; renderBoard(pid); }; });
     app.querySelectorAll('.hb-card').forEach(el => {
       const x = all.find(y => y.h.id === el.dataset.h);
       el.querySelector('.hb-view').onclick = () => go(hazardHash(x.v.id, x.h.id));
@@ -8156,7 +8182,7 @@ function render() {
   if (view === 'new') return renderForm(null, id || '');   // "#/new/<projectId>" = new visit for that project
   if (view === 'projects') return renderProjects();
   if (view === 'project' && parts[2] === 'board') return renderBoard(id);
-  if (view === 'project' && parts[2] === 'followup') { boardStatus = 'open'; boardEmp = ''; boardClient = parts[3] ? decodeURIComponent(parts[3]) : ''; return location.replace('#/project/' + id + '/board'); }
+  if (view === 'project' && parts[2] === 'followup') { boardStatus = 'open'; boardEmp = ''; boardIdx = 0; boardClient = parts[3] ? decodeURIComponent(parts[3]) : ''; return location.replace('#/project/' + id + '/board'); }
   if (view === 'project') return parts[2] === 'followup' ? renderFollowUp(id, parts[3] ? decodeURIComponent(parts[3]) : '') : renderProject(id);
   if (view === 'settings') return renderSettings();
   if (view === 'backup') return renderBackup();
