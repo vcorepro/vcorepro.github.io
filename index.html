@@ -1455,6 +1455,10 @@ html.dark .sl-card.sl-ok { border-left-color: #4ad48a; } html.dark .sl-card.sl-n
 html.dark .hb-st.nh { color: #FFD600 !important; border-color: #FFD600 !important; }
 /* Dec 7, 2026 (Aldo): back arrow at the far left on screens after Home (no menu button there) */
 header.bar #backBtn { order: 0 !important; margin-left: -4px !important; margin-right: auto !important; }
+.hv-slide { display: flex; flex-direction: column; gap: 16px; padding-bottom: 40vh; }
+.hv-item.bump { animation: hvBump .25s ease; }
+.hv-item.in-r { animation: hvInR .22s ease-out; } .hv-item.in-l { animation: hvInL .22s ease-out; }
+.hv-stage { overflow-x: hidden; }
 </style>
 </head>
 <body>
@@ -4954,8 +4958,30 @@ function renderProject(pid) {
    (same style as the Hazard Board). Swipe left = next hazard, swipe right = previous.
    The arrows at the bottom do the same on a laptop (and the keyboard arrow keys).
    X, the phone's Back button, or Esc closes it and returns to the list. */
-let hvState = null;   // { insp, list, i, el } while the viewer is open
-function hvCardHtml(insp, h, n, total) {
+const ICON_OK = '<svg class="hz-ic ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>';
+const ICON_OPEN = '<svg class="hz-ic op" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L22 20H2z"/><path d="M12 10v4.5M12 17.2v.1"/></svg>';
+/* One hazard row (Dec 7, 2026: shared by the inspection screen and the Hazard Board so both lists look the same).
+   extra = optional small tag after the status (e.g. "Visit 2" on the board). Tap a row: the card viewer opens. */
+function hazardRowHtml(insp, h, n, extra) {
+  const done = h.status === 'corrected';
+  const missing = formatIssues(h, insp).length;
+  const title = interimHeading(h) || h.standard || 'Hazard item';
+  const sub = [isSingleEmployer(insp) ? '' : h.attributedTo, h.standard].filter(v => (v || '').trim()).map(esc).join(' &middot; ');
+  const first = (h.photos || [])[0];
+  return '<button type="button" class="hz-row" data-iid="' + esc(insp.id) + '" data-hid="' + esc(h.id) + '">' +
+    (done ? ICON_OK : ICON_OPEN) +
+    '<span class="hz-txt"><span class="hz-t">' + n + '. ' + esc(title) + '</span>' +
+      (sub ? '<span class="hz-s">' + sub + '</span>' : '') +
+      '<span class="hz-meta"><span class="hz-badge ' + (done ? 'ok' : 'op') + '">' + (done ? 'Hazard Closed' : 'Hazard Open') + '</span>' +
+      (extra ? '<span class="hz-warn">' + esc(extra) + '</span>' : '') +
+      (missing ? '<span class="hz-warn">' + missing + ' to finish</span>' : '') + '</span></span>' +
+    (first ? '<span class="hz-thw"><img class="hz-th" data-photo="' + esc(first) + '" alt="">' +
+        ((h.photos || []).length > 1 ? '<span class="hz-phn" aria-label="' + h.photos.length + ' photos">' + h.photos.length + '</span>' : '') + '</span>'
+      : '<span class="hz-th hz-noph" aria-hidden="true">No<br>photo</span>') +
+  '</button>';
+}
+let hvState = null;   // { items: [{insp, h, n}], i, el, changed } while the viewer is open
+function hvCardHtml(insp, h, n) {
   const done = h.status === 'corrected';
   const photos = h.photos || [];
   const title = (h.interimHazard || '').trim() || interimHeading(h) || h.standard || 'Hazard item';
@@ -4979,87 +5005,177 @@ function hvCardHtml(insp, h, n, total) {
         ? (fix ? '<div class="hb-now ok"><span class="hb-k">How It Was Fixed</span>' + escLines(fix) + '</div>' : '')
         : ((h.interimText || '').trim() ? '<div class="hb-now"><span class="hb-k">In Place Now</span>' + esc(h.interimText.trim()) + '</div>' : '')) +
       (missing ? '<div class="hz-card-warn">&#9888; ' + missing + ' to finish</div>' : '') +
-    '</div></div>';
+      '<div class="hb-found">Found ' + esc(prettyDate(insp.date)) + (done && h.closedOn ? ' &middot; Closed ' + esc(prettyDate(h.closedOn)) : '') + '</div>' +
+    '</div>' +
+    '<div class="hb-act">' + (!done ? '<button type="button" class="hb-close">&#10003; Mark Closed</button>'
+      : followUndo[h.id] ? '<button type="button" class="hb-undo">Undo Close</button>' : '') + '</div>' +
+  '</div>';
 }
+// Inspection screen: open the viewer on that inspection's hazards.
 function openHazardViewer(insp, hid) {
-  const list = insp.hazards || [];
-  const i = list.findIndex(h => h.id === hid);
-  if (i < 0) return;
+  const items = (insp.hazards || []).map((h, k) => ({ insp, h, n: k + 1 }));
+  openHazardViewerItems(items, items.findIndex(x => x.h.id === hid));
+}
+function openHazardViewerItems(items, i) {
+  if (i < 0 || !items.length) return;
   closeHazardViewer(true);
   const el = document.createElement('div');
   el.id = 'hzViewer';
   el.className = 'hv';
   el.innerHTML =
-    '<div class="hv-stage"><div class="hv-hint">Swipe left or right for the next hazard</div><div class="hv-slide"></div></div>' +
+    '<div class="hv-stage"><div class="hv-hint">Scroll up or down, or swipe left or right, for the next hazard</div><div class="hv-slide"></div></div>' +
     '<div class="hv-foot">' +
       '<button type="button" class="hv-nav hv-prev" aria-label="Previous hazard">&lsaquo;</button>' +
       '<button type="button" class="btn btn-primary hv-open">Open Write-Up</button>' +
       '<button type="button" class="hv-nav hv-next" aria-label="Next hazard">&rsaquo;</button></div>';
   document.body.appendChild(el);
   document.body.classList.add('hv-on');
-  hvState = { insp, list, i, el };
-  history.pushState({ hv: 1 }, '');   // so the phone's Back button closes the card, not the inspection
+  hvState = { items, i, el, changed: false, y: window.scrollY };
+  history.pushState({ hv: 1 }, '');   // so the phone's Back button closes the card, not the screen under it
   el.style.top = Math.round(document.getElementById('bar').getBoundingClientRect().bottom) + 'px';   // sits under the app's top bar
   el.querySelector('.hv-prev').onclick = () => hvMove(-1);
   el.querySelector('.hv-next').onclick = () => hvMove(1);
   el.querySelector('.hv-open').onclick = () => {
-    const h = hvState.list[hvState.i];
-    closeHazardViewer(true);
-    location.replace(hazardHash(insp.id, h.id));   // replaces the Back step added above
+    const x = hvState.items[hvState.i];
+    closeHazardViewer(true, true);
+    location.replace(hazardHash(x.insp.id, x.h.id));   // replaces the Back step added above
   };
-  // Swipe: a mostly-sideways finger move of 50px or more changes the card.
+  // Swipe (Dec 7, 2026): the card slides with your finger. Let go past about 60 px and it slides off,
+  // and the next (or previous) card slides in. Up/down finger moves still scroll through the cards.
   const stage = el.querySelector('.hv-stage');
-  let x0 = null, y0 = 0;
-  stage.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-  stage.addEventListener('touchend', e => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-    x0 = null;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) hvMove(dx < 0 ? 1 : -1);
+  let x0 = null, y0 = 0, dx = 0, mode = '', card = null;
+  stage.addEventListener('touchstart', e => {
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; mode = '';
+    card = stage.querySelector('.hv-item[data-k="' + hvState.i + '"]');
   }, { passive: true });
-  hvDraw(0);
+  stage.addEventListener('touchmove', e => {
+    if (x0 === null || !card) return;
+    const mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
+    if (!mode) { if (Math.abs(mx) < 10 && Math.abs(my) < 10) return; mode = Math.abs(mx) > Math.abs(my) * 1.2 ? 'side' : 'scroll'; }
+    if (mode !== 'side') return;
+    dx = mx;
+    const edge = (dx > 0 && hvState.i === 0) || (dx < 0 && hvState.i === hvState.items.length - 1);
+    const shown = edge ? dx / 4 : dx;                       // first/last card: only a little give
+    card.style.transition = 'none';
+    card.style.transform = 'translateX(' + shown + 'px) rotate(' + (shown / 40) + 'deg)';
+    card.style.opacity = String(Math.max(.4, 1 - Math.abs(shown) / 600));
+  }, { passive: true });
+  stage.addEventListener('touchend', () => {
+    if (x0 === null) return;
+    x0 = null;
+    if (mode !== 'side' || !card) return;
+    const step = dx < 0 ? 1 : -1, j = hvState.i + step;
+    const c = card;
+    if (Math.abs(dx) > 60 && j >= 0 && j < hvState.items.length) {
+      c.style.transition = 'transform .16s ease-out, opacity .16s';
+      c.style.transform = 'translateX(' + (dx < 0 ? -110 : 110) + '%) rotate(' + (dx < 0 ? -6 : 6) + 'deg)';
+      c.style.opacity = '0';
+      setTimeout(() => {
+        c.style.transition = 'none'; c.style.transform = ''; c.style.opacity = '';
+        hvScrollTo(j, false);
+        const n = stage.querySelector('.hv-item[data-k="' + j + '"]');
+        if (n) { n.classList.remove('in-r', 'in-l'); void n.offsetWidth; n.classList.add(step > 0 ? 'in-r' : 'in-l'); }
+      }, 160);
+    } else {                                                 // not far enough: spring back
+      c.style.transition = 'transform .2s ease, opacity .2s';
+      c.style.transform = ''; c.style.opacity = '';
+    }
+  }, { passive: true });
+  hvDraw();
 }
-function hvDraw(dir) {
-  const s = hvState; if (!s) return;
-  const h = s.list[s.i];
-  const slide = s.el.querySelector('.hv-slide');
-  slide.innerHTML = hvCardHtml(s.insp, h, s.i + 1, s.list.length);
-  slide.className = 'hv-slide' + (dir > 0 ? ' in-r' : dir < 0 ? ' in-l' : '');
-  s.el.querySelector('.hv-stage').scrollTop = 0;
-  setBar('Hazard ' + (s.i + 1) + ' of ' + s.list.length, 'x', () => history.back());   // same top bar as every screen
-  s.el.querySelector('.hv-prev').disabled = s.i === 0;
-  s.el.querySelector('.hv-next').disabled = s.i === s.list.length - 1;
-  showPhotos(slide);
-  // More than one photo: tap a small photo to show it big.
-  slide.querySelectorAll('.hv-thumbs img').forEach(t => {
+// Mark Closed from the card (with Undo). Closed on a later day than the visit = verified on follow-up.
+function hvClose(k) {
+  const x = hvState.items[k], h = x.h;
+  followUndo[h.id] = { status: h.status, abatementNote: h.abatementNote || '', closedOn: h.closedOn || '' };
+  const today = todayISO();
+  h.status = 'corrected'; h.closedOn = today;
+  if ((x.insp.date || '') < today) {
+    const stamp = 'Verified closed during follow-up on ' + prettyDate(today) + '.';
+    h.abatementNote = (h.abatementNote || '').trim() ? h.abatementNote.trim() + '\n' + stamp : stamp;
+  }
+  x.insp.updatedAt = new Date().toISOString();
+  if (saveInspections()) { hvState.changed = true; showToast('Marked closed'); hvDrawOne(k); }
+}
+function hvUndo(k) {
+  const x = hvState.items[k], h = x.h, was = followUndo[h.id]; if (!was) return;
+  h.status = was.status; h.abatementNote = was.abatementNote;
+  if (was.closedOn) h.closedOn = was.closedOn; else delete h.closedOn;
+  delete followUndo[h.id];
+  x.insp.updatedAt = new Date().toISOString();
+  if (saveInspections()) { hvState.changed = true; hvDrawOne(k); }
+}
+/* Dec 7, 2026 (Aldo): all the cards are stacked, so you can scroll up and down through the hazards,
+   and still swipe left/right (or tap ‹ ›) to jump to the next or previous one. */
+function hvWire(item, k) {
+  showPhotos(item);
+  item.querySelectorAll('.hv-thumbs img').forEach(t => {
     t.onclick = () => {
-      slide.querySelector('.hv-pic img').src = t.src;
-      slide.querySelectorAll('.hv-thumbs img').forEach(o => o.classList.toggle('on', o === t));
+      item.querySelector('.hv-pic img').src = t.src;
+      item.querySelectorAll('.hv-thumbs img').forEach(o => o.classList.toggle('on', o === t));
     };
   });
-  slide.querySelector('.hv-pic').onclick = e => { if (e.target.tagName === 'IMG') return; };
+  const c = item.querySelector('.hb-close'); if (c) c.onclick = () => hvClose(k);
+  const u = item.querySelector('.hb-undo'); if (u) u.onclick = () => hvUndo(k);
+}
+function hvDrawOne(k) {
+  const item = hvState.el.querySelector('.hv-item[data-k="' + k + '"]'); if (!item) return;
+  const x = hvState.items[k];
+  item.innerHTML = hvCardHtml(x.insp, x.h, x.n);
+  hvWire(item, k);
+}
+function hvDraw() {
+  const s = hvState; if (!s) return;
+  const slide = s.el.querySelector('.hv-slide');
+  slide.innerHTML = s.items.map((x, k) => '<div class="hv-item" data-k="' + k + '">' + hvCardHtml(x.insp, x.h, x.n) + '</div>').join('');
+  slide.querySelectorAll('.hv-item').forEach((item, k) => hvWire(item, k));
+  const stage = s.el.querySelector('.hv-stage');
+  stage.onscroll = () => requestAnimationFrame(hvTrack);
+  hvScrollTo(s.i, false);
+  hvShowCount();
+}
+// Which card is showing: the last one whose top has reached the upper third of the screen.
+function hvTrack() {
+  const s = hvState; if (!s) return;
+  const stage = s.el.querySelector('.hv-stage');
+  const items = stage.querySelectorAll('.hv-item');
+  let cur = 0;
+  items.forEach((it, k) => { if (it.offsetTop - stage.scrollTop <= stage.clientHeight * 0.35) cur = k; });
+  if (stage.scrollTop + stage.clientHeight >= stage.scrollHeight - 4) cur = items.length - 1;   // scrolled to the very end
+  if (cur !== s.i) { s.i = cur; hvShowCount(); }
+}
+function hvShowCount() {
+  const s = hvState;
+  setBar('Hazard ' + (s.i + 1) + ' of ' + s.items.length, 'x', () => history.back());   // same top bar as every screen
+  s.el.querySelector('.hv-prev').disabled = s.i === 0;
+  s.el.querySelector('.hv-next').disabled = s.i === s.items.length - 1;
+}
+function hvScrollTo(k, smooth) {
+  const stage = hvState.el.querySelector('.hv-stage');
+  const it = stage.querySelector('.hv-item[data-k="' + k + '"]'); if (!it) return;
+  stage.scrollTo({ top: Math.max(0, it.offsetTop - 10), behavior: smooth ? 'smooth' : 'auto' });
+  hvState.i = k; hvShowCount();
 }
 function hvMove(step) {
   const s = hvState; if (!s) return;
   const j = s.i + step;
-  if (j < 0 || j >= s.list.length) {   // first or last card: a small bump instead
-    const sl = s.el.querySelector('.hv-slide');
-    sl.classList.remove('bump'); void sl.offsetWidth; sl.classList.add('bump');
+  if (j < 0 || j >= s.items.length) {   // first or last card: a small bump instead
+    const it = s.el.querySelector('.hv-item[data-k="' + s.i + '"]');
+    if (it) { it.classList.remove('bump'); void it.offsetWidth; it.classList.add('bump'); }
     return;
   }
-  s.i = j;
-  hvDraw(step);
+  hvScrollTo(j, true);
 }
-function closeHazardViewer(keepHistory) {
+// Close the card and redraw the screen under it (so a hazard closed on the card shows Closed in the list).
+function closeHazardViewer(keepHistory, leaving) {
   if (!hvState) return;
-  const insp = hvState.insp;
+  const y = hvState.y;
   hvState.el.remove();
   document.body.classList.remove('hv-on');
   hvState = null;
-  setBar(insp.company || 'Inspection', insp.projectId ? '#/project/' + insp.projectId : '#/projects');   // back to the inspection's own bar
+  if (!leaving) { render(); window.scrollTo(0, y); }
 }
 window.addEventListener('popstate', () => { if (hvState) closeHazardViewer(true); });
-window.addEventListener('hashchange', () => { if (hvState) closeHazardViewer(true); });
+window.addEventListener('hashchange', () => { if (hvState) closeHazardViewer(true, true); });
 document.addEventListener('keydown', e => {
   if (!hvState) return;
   if (e.key === 'ArrowRight') hvMove(1);
@@ -5145,10 +5261,11 @@ function renderBoard(pid) {
   const all = [];
   full.visits.map((v, i) => ({ v, n: i + 1 })).reverse().forEach(({ v, n }) => {
     if (ck && clientKey(v) !== ck) return;
-    (v.hazards || []).forEach(h => all.push({ v, h, n }));
+    (v.hazards || []).forEach((h, k) => all.push({ v, h, n, k: k + 1 }));   // n = visit number, k = item number in that visit
   });
   const empOf = x => (isSingleEmployer(x.v) ? clientOf(x.v).name : (x.h.attributedTo || '')).trim() || 'Not attributed';
-  const isOpen = x => x.h.status !== 'corrected' || !!followUndo[x.h.id];   // just closed here: keep it showing (with Undo)
+  const isOpen = x => x.h.status !== 'corrected';
+  const multi = new Set(all.map(x => x.v.id)).size > 1;   // hazards from more than one visit: tag each row with its visit
   const closeIt = x => {
     const h = x.h;
     followUndo[h.id] = { status: h.status, abatementNote: h.abatementNote || '', closedOn: h.closedOn || '' };
@@ -5221,39 +5338,16 @@ function renderBoard(pid) {
       (emps.size > 1 ? '<div class="fc-row hb-emps" id="hbEmp">' + eChip('', 'All Employers') +
         Array.from(emps.keys()).sort().map(e => eChip(e, e + (emps.get(e) ? ' (' + emps.get(e) + ')' : ''))).join('') + '</div>' : '') +
       (shown.length
-        // Dec 7, 2026 (Aldo): one card at a time - swipe left/right (or tap ‹ ›) instead of scrolling down.
-        ? '<div class="hb-nav"><button type="button" class="hv-nav hb-prev" aria-label="Previous hazard">&lsaquo;</button>' +
-            '<span class="hb-count"></span><button type="button" class="hv-nav hb-next" aria-label="Next hazard">&rsaquo;</button></div>' +
-          '<div class="hb-list hb-swipe">' + shown.map(card).join('') + '</div>'
+        // Dec 7, 2026 (Aldo): same compact list as the inspection screen; tap a hazard for its card, then swipe.
+        ? '<div class="card hz-list">' + shown.map(x => hazardRowHtml(x.v, x.h, x.k, multi ? 'Visit ' + x.n : '')).join('') + '</div>'
         : '<div class="empty"><p><strong>' + (boardStatus === 'open' ? 'No open hazards' : boardStatus === 'closed' ? 'No closed hazards' : 'No hazards') +
             (boardEmp ? ' for ' + esc(boardEmp) : '') + '.</strong></p></div>');
     showPhotos(app);
-    // Swipe row: native side-scroll with snap, one card per screen. Remember which card was showing,
-    // so Mark Closed / Undo don't jump back to the first card.
-    const sw = app.querySelector('.hb-swipe');
-    if (sw) {
-      const cards = sw.querySelectorAll('.hb-card');
-      const cnt = app.querySelector('.hb-count'), pv = app.querySelector('.hb-prev'), nx = app.querySelector('.hb-next');
-      const idx = () => Math.round(sw.scrollLeft / (sw.clientWidth || 1));
-      const show = () => { const i = Math.min(cards.length - 1, Math.max(0, idx())); boardIdx = i;
-        cnt.textContent = 'Hazard ' + (i + 1) + ' of ' + cards.length; pv.disabled = i === 0; nx.disabled = i === cards.length - 1; };
-      const goTo = i => sw.scrollTo({ left: i * sw.clientWidth, behavior: 'smooth' });
-      pv.onclick = () => goTo(Math.max(0, idx() - 1));
-      nx.onclick = () => goTo(Math.min(cards.length - 1, idx() + 1));
-      sw.addEventListener('scroll', () => requestAnimationFrame(show), { passive: true });
-      sw.scrollLeft = Math.min(boardIdx, cards.length - 1) * sw.clientWidth;
-      show();
-    }
-    app.querySelectorAll('#hbStatus button').forEach(b => { b.onclick = () => { boardStatus = b.dataset.s; boardIdx = 0; draw(); }; });
-    app.querySelectorAll('#hbEmp button').forEach(b => { b.onclick = () => { boardEmp = b.dataset.e; boardIdx = 0; draw(); }; });
-    app.querySelectorAll('#hbCl button').forEach(b => { b.onclick = () => { boardClient = b.dataset.c; boardEmp = ''; boardIdx = 0; renderBoard(pid); }; });
-    app.querySelectorAll('.hb-card').forEach(el => {
-      const x = all.find(y => y.h.id === el.dataset.h);
-      el.querySelector('.hb-view').onclick = () => go(hazardHash(x.v.id, x.h.id));
-      el.querySelector('.hb-pic').onclick = () => go(hazardHash(x.v.id, x.h.id));
-      const c = el.querySelector('.hb-close'); if (c) c.onclick = () => closeIt(x);
-      const u = el.querySelector('.hb-undo'); if (u) u.onclick = () => undoIt(x);
-    });
+    app.querySelectorAll('#hbStatus button').forEach(b => { b.onclick = () => { boardStatus = b.dataset.s; draw(); }; });
+    app.querySelectorAll('#hbEmp button').forEach(b => { b.onclick = () => { boardEmp = b.dataset.e; draw(); }; });
+    app.querySelectorAll('#hbCl button').forEach(b => { b.onclick = () => { boardClient = b.dataset.c; boardEmp = ''; renderBoard(pid); }; });
+    const items = shown.map(x => ({ insp: x.v, h: x.h, n: x.k }));
+    app.querySelectorAll('.hz-row[data-hid]').forEach((r, k) => { r.onclick = () => openHazardViewerItems(items, k); });
   };
   draw();
   setActions([makeButton('Done', 'btn-primary', () => go('#/project/' + pid))]);
@@ -6076,8 +6170,6 @@ function renderDetail(insp) {
   const secHead = (title, linkId, linkText) =>
     '<div class="sec-head"><span>' + title + '</span>' +
     (linkId ? '<button type="button" class="link-btn" id="' + linkId + '">' + linkText + '</button>' : '') + '</div>';
-  const ICON_OK = '<svg class="hz-ic ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>';
-  const ICON_OPEN = '<svg class="hz-ic op" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L22 20H2z"/><path d="M12 10v4.5M12 17.2v.1"/></svg>';
 
   // ---- Site details ----
   let html = secHead('Site details', 'editInspBtn', 'Edit') +
@@ -6129,21 +6221,7 @@ function renderDetail(insp) {
   } else {
     html += '<div class="card hz-list">' + hazards.map((h, idx) => {
       if (filt && !hazardMatches(h, filt)) return '';   // filtered out (numbers stay the same as the report)
-      const done = h.status === 'corrected';
-      const missing = formatIssues(h, insp).length;
-      const title = interimHeading(h) || h.standard || 'Hazard item';
-      const sub = [isSingleEmployer(insp) ? '' : h.attributedTo, h.standard].filter(v => (v || '').trim()).map(esc).join(' &middot; ');
-      const first = (h.photos || [])[0];
-      return '<button type="button" class="hz-row" data-hid="' + esc(h.id) + '">' +
-        (done ? ICON_OK : ICON_OPEN) +
-        '<span class="hz-txt"><span class="hz-t">' + (idx + 1) + '. ' + esc(title) + '</span>' +
-          (sub ? '<span class="hz-s">' + sub + '</span>' : '') +
-          '<span class="hz-meta"><span class="hz-badge ' + (done ? 'ok' : 'op') + '">' + (done ? 'Hazard Closed' : 'Hazard Open') + '</span>' +
-          (missing ? '<span class="hz-warn">' + missing + ' to finish</span>' : '') + '</span></span>' +
-        (first ? '<span class="hz-thw"><img class="hz-th" data-photo="' + esc(first) + '" alt="">' +
-            ((h.photos || []).length > 1 ? '<span class="hz-phn" aria-label="' + h.photos.length + ' photos">' + h.photos.length + '</span>' : '') + '</span>'
-          : '<span class="hz-th hz-noph" aria-hidden="true">No<br>photo</span>') +
-      '</button>';
+      return hazardRowHtml(insp, h, idx + 1, '');
     }).join('') + '</div>';
   }
 
