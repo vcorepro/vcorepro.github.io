@@ -1422,6 +1422,21 @@ html.dark .dr-srow.op { border-left-color: #ff6b5e; } html.dark .dr-srow.op b { 
 html.dark .dr-srow.ok { border-left-color: #4ad48a; } html.dark .dr-srow.ok b { color: #4ad48a; }
 .dr-sumb .dr-sum-t { font-size: 20px !important; font-weight: 800 !important; letter-spacing: -.2px; color: #111 !important; margin: 18px 0 8px 2px !important; }
 html.dark .dr-sumb .dr-sum-t { color: #e6e9f2 !important; }
+/* Dec 7, 2026: list rows (Projects, Clients, Visits, Toolbox Talks, Training) as Hazard Board style cards:
+   each row its own rounded card with a stripe - red Hazards Open, green Hazards Closed, yellow No Hazards, navy otherwise. */
+.card.in-list, html.dark .card.in-list, :is(body.bg-site, body.bg-insp) .card.in-list { background: transparent !important; border: 0 !important; box-shadow: none !important; overflow: visible !important; padding: 0 !important; }
+.in-list > .in-row, .in-list > .in-row.alt, .in-list > .in-row:nth-of-type(even) { background: var(--card, #fff) !important; border: 1px solid var(--border, #dde3ee) !important;
+  border-left: 6px solid var(--navy) !important; border-radius: var(--radius, 14px) !important; margin: 0 0 10px; }
+.in-list > .in-row + .in-row { border-top: 1px solid var(--border, #dde3ee) !important; }
+.in-list > .in-row:has(.in-st.op) { border-left-color: #c0261c !important; }
+.in-list > .in-row:has(.in-st.ok) { border-left-color: #1f8a4c !important; }
+.in-list > .in-row:has(.in-st.nh) { border-left-color: #F2C200 !important; }
+html.dark .in-list > .in-row, html.dark .in-list > .in-row.alt, html.dark .in-list > .in-row:nth-of-type(even) { background: #161b29 !important; border-color: #2a3245 !important; border-left-color: #2966ff !important; }
+html.dark .in-list > .in-row:has(.in-st.op) { border-left-color: #ff6b5e !important; }
+html.dark .in-list > .in-row:has(.in-st.ok) { border-left-color: #4ad48a !important; }
+html.dark .in-list > .in-row:has(.in-st.nh) { border-left-color: #FFD600 !important; }
+.hb-entry { border: 1px solid var(--border, #dde3ee) !important; border-left: 6px solid var(--navy) !important; }
+html.dark .hb-entry { border-color: #2a3245 !important; border-left-color: #2966ff !important; }
 </style>
 </head>
 <body>
