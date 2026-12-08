@@ -1368,6 +1368,60 @@ html.dark .dr-fu-go { color: #7fa2ff; border-color: #2a3245; }
 html.dark .dr-sec { color: #e6e9f2 !important; }
 .dr-fu .hb-st { white-space: nowrap; flex: none; }
 .dr-fu-top small { text-align: right; }
+/* Dec 7, 2026: whole menu in Hazard Board style - each row its own rounded card with a colored stripe on the left.
+   Navy = places to go, red = has open hazards, green = closed/clean. */
+.dr-card { background: transparent !important; border: 0 !important; overflow: visible !important; }
+.dr-card .dr-item, .dr-card .dr-item.alt { background: var(--card, #fff) !important; border: 1px solid var(--border, #dde3ee) !important;
+  border-left: 6px solid var(--navy) !important; border-radius: var(--radius, 14px) !important; margin: 0 0 8px; }
+.dr-card .dr-item.dr-grp { border-left-color: #1f8a4c !important; }
+.dr-card .dr-item.dr-grp.has-op { border-left-color: #c0261c !important; }
+.dr-me { border-left: 6px solid var(--navy) !important; }
+.dr-stat { border-left-width: 6px !important; border-left-color: var(--navy) !important; }
+.dr-stat:has(b.op) { border-left-color: #c0261c !important; }
+.dr-stat:has(b.ok) { border-left-color: #1f8a4c !important; }
+html.dark .dr-card .dr-item, html.dark .dr-card .dr-item.alt { background: #161b29 !important; border-color: #2a3245 !important; border-left-color: #2966ff !important; }
+html.dark .dr-card .dr-item.dr-grp { border-left-color: #4ad48a !important; }
+html.dark .dr-card .dr-item.dr-grp.has-op { border-left-color: #ff6b5e !important; }
+html.dark .dr-me, html.dark .dr-stat { border-left-color: #2966ff !important; }
+html.dark .dr-stat:has(b.op) { border-left-color: #ff6b5e !important; }
+html.dark .dr-stat:has(b.ok) { border-left-color: #4ad48a !important; }
+html.dark .dr-me, html.dark .dr-stat, html.dark button.dr-stat { background: #161b29 !important; border-color: #2a3245 !important; }
+html.dark .dr-me-n, html.dark .dr-stat b { color: #e6e9f2 !important; }
+html.dark .dr-me-s, html.dark .dr-stat span { color: #9aa3b8 !important; }
+html.dark .dr-stat b.op { color: #ff6b5e !important; } html.dark .dr-stat b.ok { color: #4ad48a !important; }
+html.dark .dr-me, html.dark .dr-stat { border-left-color: #2966ff !important; }
+html.dark .dr-stat:has(b.op) { border-left-color: #ff6b5e !important; }
+html.dark .dr-stat:has(b.ok) { border-left-color: #4ad48a !important; }
+html.dark .dr-me .dr-ini:not(.dr-logo) { background: #2966ff !important; color: #fff !important; }
+/* Dec 7, 2026 (Aldo): no colored stripe on the Summary boxes - plain boxes as before */
+.dr-stat, html.dark .dr-stat { border-left-width: 1.5px !important; border-left-color: var(--line, #dde3ee) !important; }
+.dr-stat:has(b.op), .dr-stat:has(b.ok) { border-left-color: var(--line, #dde3ee) !important; }
+html.dark .dr-stat, html.dark .dr-stat:has(b.op), html.dark .dr-stat:has(b.ok) { border-left-color: #2a3245 !important; }
+.dr-sum { display: flex !important; gap: 10px !important; align-items: flex-end; }
+.dr-sum-col { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.dr-sum-hz { flex: 2; }
+.dr-sum-row { display: flex; gap: 10px; }
+.dr-sum-row .dr-stat { flex: 1; }
+.dr-sum-t { font-size: 15px; font-weight: 700; color: var(--muted); padding-left: 2px; }
+.dr-sum .dr-stat { text-align: center !important; display: flex !important; flex-direction: column-reverse; align-items: center; justify-content: center; padding: 10px 4px !important; }
+.dr-sum .dr-stat b { margin: 0 !important; }
+html.dark .dr-sum-t { color: #9aa3b8; }
+.dr-sum-col { flex: none !important; width: calc((100% - 20px) / 3); }
+.dr-sum-col.dr-sum-hz { width: calc((100% - 20px) * 2 / 3 + 10px); }
+/* Summary rows (board style, same as the App list) */
+.dr-sumb { margin: 0 12px; }
+.dr-srow { display: flex; align-items: center; justify-content: space-between; min-height: 54px; padding: 8px 16px; margin-bottom: 8px;
+  background: var(--card, #fff); border: 1px solid var(--border, #dde3ee); border-left: 6px solid var(--navy); border-radius: var(--radius, 14px); font-size: 18px; }
+.dr-srow b { font-size: 22px; font-weight: 800; color: var(--navy); }
+.dr-srow.op { border-left-color: #c0261c; } .dr-srow.op b { color: #c0261c; }
+.dr-srow.ok { border-left-color: #1f8a4c; } .dr-srow.ok b { color: #1f8a4c; }
+.dr-sumb .dr-sum-t { display: block; font-size: 15px; font-weight: 700; color: var(--muted); margin: 6px 0 6px 2px; }
+html.dark .dr-srow { background: #161b29; border-color: #2a3245; border-left-color: #2966ff; color: #e6e9f2; }
+html.dark .dr-srow b { color: #e6e9f2; }
+html.dark .dr-srow.op { border-left-color: #ff6b5e; } html.dark .dr-srow.op b { color: #ff6b5e; }
+html.dark .dr-srow.ok { border-left-color: #4ad48a; } html.dark .dr-srow.ok b { color: #4ad48a; }
+.dr-sumb .dr-sum-t { font-size: 20px !important; font-weight: 800 !important; letter-spacing: -.2px; color: #111 !important; margin: 18px 0 8px 2px !important; }
+html.dark .dr-sumb .dr-sum-t { color: #e6e9f2 !important; }
 </style>
 </head>
 <body>
@@ -2755,7 +2809,7 @@ function openMenu() {
     // Hazards grouped by employer and by category; tap one to show only those items.
     const grp = (type, label, rows) => rows.length < 1 ? '' :
       '<div class="dr-sec">' + label + '</div>' + rows.map(r =>
-        '<button type="button" class="dr-item dr-grp" data-ft="' + type + '" data-fv="' + esc(r[0]) + '">' +
+        '<button type="button" class="dr-item dr-grp' + (r[2] ? ' has-op' : '') + '" data-ft="' + type + '" data-fv="' + esc(r[0]) + '">' +
         '<span class="dr-ini ' + type + '">' + esc(initials(r[0])) + '</span><span class="dr-lbl">' + esc(r[0]) + '</span>' +
         '<span class="dr-cnt dr-ov">' + (r[2] ? '<span class="op">' + r[2] + ' Open</span>' : '') +
         (r[1] - r[2] ? '<span class="ok">' + (r[1] - r[2]) + ' Closed</span>' : '') +
@@ -2767,10 +2821,14 @@ function openMenu() {
     // Outside an inspection: totals across every inspection, plus the follow-up list below.
     const allHz = [].concat(...inspections.map(i => i.hazards || []));
     const openAll = allHz.filter(h => h.status !== 'corrected').length;
-    html += '<div class="dr-sec">At a glance</div><div class="dr-stats">' +
-      '<div class="dr-stat"><b>' + inspections.length + '</b><span>Inspections</span></div>' +
-      '<div class="dr-stat"><b' + (openAll ? ' class="op"' : '') + '>' + openAll + '</b><span>Open hazards</span></div>' +
-      '<div class="dr-stat"><b class="ok">' + (allHz.length - openAll) + '</b><span>Closed</span></div></div>';
+    // Dec 7, 2026 (Aldo): "Hazards" title over the Open and Closed boxes; numbers centered and lined up.
+    // Dec 7, 2026 (Aldo): Summary as board-style rows (like the App list); "Hazards" title over Open and Closed.
+    const sumRow = (cls, label, n) => '<div class="dr-srow ' + cls + '"><span>' + label + '</span><b>' + n + '</b></div>';
+    html += '<div class="dr-sec">Summary</div><div class="dr-sumb">' +
+      sumRow('nv', 'Inspections', inspections.length) +
+      '<div class="dr-sum-t">Hazards</div>' +
+      sumRow('op', 'Open', openAll) +
+      sumRow('ok', 'Closed', allHz.length - openAll) + '</div>';
     // Follow-up list: every inspection that still has open hazards, oldest visit first.
     const follow = inspections.filter(r => (r.hazards || []).some(h => h.status !== 'corrected'))
       .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
