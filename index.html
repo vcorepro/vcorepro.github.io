@@ -1444,6 +1444,15 @@ html.dark .hb-entry { border-color: #2a3245 !important; border-left-color: #2966
 .hb-swipe > .hb-card { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
 .hb-nav { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
 .hb-count { flex: 1; text-align: center; font-size: 18px; font-weight: 700; }
+button.dr-srow { width: 100%; font: inherit; color: var(--text); text-align: left; cursor: pointer; }
+.dr-sr-r { display: flex; align-items: center; gap: 10px; }
+.dr-srow .row-chev { font-size: 24px; color: var(--muted); line-height: 1; }
+/* Summary list screen: same board cards as the old menu follow-up list */
+.sl-list .dr-fu { width: 100%; margin: 0 0 12px; }
+.sl-card.sl-ok { border-left-color: #1f8a4c; } .sl-card.sl-nh { border-left-color: #F2C200; }
+.hb-st.nh { color: #E0B000 !important; border: 1.5px solid #F2C200 !important; background: transparent !important; }
+html.dark .sl-card.sl-ok { border-left-color: #4ad48a; } html.dark .sl-card.sl-nh { border-left-color: #FFD600; }
+html.dark .hb-st.nh { color: #FFD600 !important; border-color: #FFD600 !important; }
 </style>
 </head>
 <body>
@@ -2845,17 +2854,20 @@ function openMenu() {
     const openAll = allHz.filter(h => h.status !== 'corrected').length;
     // Dec 7, 2026 (Aldo): "Hazards" title over the Open and Closed boxes; numbers centered and lined up.
     // Dec 7, 2026 (Aldo): Summary as board-style rows (like the App list); "Hazards" title over Open and Closed.
-    const sumRow = (cls, label, n) => '<div class="dr-srow ' + cls + '"><span>' + label + '</span><b>' + n + '</b></div>';
+    // Dec 7, 2026 (preview): each Summary row is a button - opens Projects with the matching filter chip on.
+    const sumRow = (cls, label, n, f) => '<button type="button" class="dr-srow dr-sgo ' + cls + '" data-f="' + f + '"><span>' + label + '</span>' +
+      '<span class="dr-sr-r"><b>' + n + '</b><span class="row-chev" aria-hidden="true">&rsaquo;</span></span></button>';
     html += '<div class="dr-sec">Summary</div><div class="dr-sumb">' +
-      sumRow('nv', 'Inspections', inspections.length) +
+      sumRow('nv', 'Inspections', inspections.length, 'all') +
       '<div class="dr-sum-t">Hazards</div>' +
-      sumRow('op', 'Open', openAll) +
-      sumRow('ok', 'Closed', allHz.length - openAll) + '</div>';
+      sumRow('op', 'Open', openAll, 'open') +
+      sumRow('ok', 'Closed', allHz.length - openAll, 'hasclosed') + '</div>';
     // Follow-up list: every inspection that still has open hazards, oldest visit first.
     const follow = inspections.filter(r => (r.hazards || []).some(h => h.status !== 'corrected'))
       .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-    html += '<div class="dr-sec">Open hazards to follow up</div>';
-    if (!follow.length) {
+    if (SHOW_FOLLOW_CARDS) html += '<div class="dr-sec">Open hazards to follow up</div>';
+    if (!SHOW_FOLLOW_CARDS) { /* Dec 7, 2026: replaced by tapping Hazards > Open */ }
+    else if (!follow.length) {
       html += '<div class="dr-none">No open hazards. All caught up.</div>';
     } else {
       // Dec 7, 2026: one card per project and client (Hazard Board style, no photos).
@@ -2921,6 +2933,12 @@ function openMenu() {
     if (location.hash === base) render(); else go(base);
   });
   // Follow-up row: open that inspection showing only its open hazards.
+  d.querySelectorAll('.dr-sgo').forEach(b => b.onclick = () => {
+    // Dec 7, 2026 (Aldo): Summary rows open a list of board cards (one per project and client).
+    closeMenu();
+    const mode = b.dataset.f === 'open' ? 'open' : b.dataset.f === 'hasclosed' ? 'closed' : 'all';
+    if (location.hash === '#/summary/' + mode) renderSummaryList(mode); else go('#/summary/' + mode);
+  });
   d.querySelectorAll('.dr-rec').forEach(b => b.onclick = () => {
     closeMenu();
     if (b.dataset.pid) {   // Dec 7, 2026: open hazards for this project and client, on the Hazard Board
@@ -4755,6 +4773,8 @@ function projectForClient(p, ck) {
   const last = visits[visits.length - 1];
   return Object.assign({}, p, { visits, last, open, closed, lastDate: last.date || '' });
 }
+const SHOW_FOLLOW_CARDS = false;   // Dec 7, 2026: menu follow-up cards off; Summary > Open opens Projects with Hazards Open
+let pjStartFilter = '';   // filter chip to turn on when Projects opens (set from the menu Summary)
 let pjView = 'projects';   // Dec 6, 2026: Projects screen shows 'projects' or 'clients' (button at the top)
 // One row per client: every company that hired you, GC or sub.
 function clientSummaries() {
@@ -4811,6 +4831,7 @@ function renderProjects() {
       '<input type="search" id="pjSearch" class="pj-search" placeholder="' + (isC ? 'Search client or project' : 'Search project, client or address') + '" autocomplete="off">' +
       (!isC && byClient ? '<div class="pj-link pj-cl">Client: <strong>' + esc(pickName) + '</strong> &middot; ' +
         '<button type="button" class="link-btn" id="pjClrCl">Show all clients</button></div>' : '') +
+      '<div class="pj-link pj-cl" id="pjHasCl" hidden>Showing projects with closed hazards &middot; <button type="button" class="link-btn" id="pjHasClAll">Show all</button></div>' +
       '<div class="fc-row" id="pjFilter">' + chip('all', 'all', 'All', rowsNow.length) + chip('open', 'op', 'Hazards Open', nOpen) +
         chip('closed', 'ok', 'Hazards Closed', nClosed) + chip('none', 'nh', 'No Hazards', nNone) + '</div>' +
       (isC
@@ -4830,18 +4851,23 @@ function renderProjects() {
     // All / Open / Closed switch: Open = rows with open hazards; Closed = no open hazards.
     let filter = 'all';
     const cnt = {};
-    list.forEach(p => { cnt['p' + p.id] = { open: p.open, total: p.open + p.closed }; });
-    clients.forEach(c => { cnt['c' + c.key] = { open: c.open, total: c.total }; });
+    list.forEach(p => { cnt['p' + p.id] = { open: p.open, total: p.open + p.closed, closed: p.closed }; });
+    clients.forEach(c => { cnt['c' + c.key] = { open: c.open, total: c.total, closed: c.total - c.open }; });
     const of = r => cnt[r.dataset.pid ? 'p' + r.dataset.pid : 'c' + r.dataset.ck];
-    const ok = r => { const c = of(r); return filter === 'all' || (filter === 'open' ? c.open > 0 : filter === 'closed' ? !c.open && c.total > 0 : !c.total); };
+    // 'hasclosed' (from the menu's Hazards > Closed): every project with at least one closed hazard, open ones or not.
+    const ok = r => { const c = of(r); return filter === 'all' || (filter === 'hasclosed' ? c.closed > 0 : filter === 'open' ? c.open > 0 : filter === 'closed' ? !c.open && c.total > 0 : !c.total); };
     const search = document.getElementById('pjSearch');
     wireProjectSearch(search, box, ok);
     const setFilter = f => {
       filter = f;
       document.querySelectorAll('#pjFilter button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+      const note = document.getElementById('pjHasCl');
+      if (note) note.hidden = f !== 'hasclosed';
       search.oninput();
     };
     document.querySelectorAll('#pjFilter button').forEach(b => { b.onclick = () => setFilter(b.dataset.f); });
+    const hcAll = document.getElementById('pjHasClAll'); if (hcAll) hcAll.onclick = () => setFilter('all');
+    if (pjStartFilter) { setFilter(pjStartFilter); pjStartFilter = ''; }
     box.querySelectorAll('.pj-row[data-pid]').forEach(r => { r.onclick = () => go('#/project/' + r.dataset.pid); });
     // Tap a client: back to the project list, showing only that client's projects.
     box.querySelectorAll('.pj-row[data-ck]').forEach(r => { r.onclick = () => { pjClientPick = r.dataset.ck; pjView = 'projects'; renderProjects(); }; });
@@ -5018,6 +5044,63 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft') hvMove(-1);
   else if (e.key === 'Escape') history.back();
 });
+
+/* ---------- SCREEN: Summary list (Dec 7, 2026) ----------
+   Opened from the menu's Summary rows. One board card per project and client:
+     open   = projects with open hazards, oldest open visit first  -> tap: Hazard Board (Open)
+     closed = projects with closed hazards, newest first             -> tap: Hazard Board (Closed)
+     all    = every project, newest visit first                      -> tap: the project screen for that client */
+function summaryGroups() {
+  const groups = new Map();
+  inspections.forEach(r => {
+    const key = (r.projectId || r.id) + '|' + clientKey(r);
+    if (!groups.has(key)) groups.set(key, { pid: r.projectId, ck: clientKey(r), name: r.company, client: clientOf(r).name,
+      open: 0, closed: 0, visits: 0, newest: r.date || '', oldestOpen: '' });
+    const g = groups.get(key);
+    const hz = r.hazards || [];
+    const op = hz.filter(h => h.status !== 'corrected').length;
+    g.open += op; g.closed += hz.length - op; g.visits++;
+    if ((r.date || '') >= g.newest) { g.newest = r.date || ''; g.name = r.company || g.name; }
+    if (op && (!g.oldestOpen || (r.date || '') < g.oldestOpen)) g.oldestOpen = r.date || '';
+  });
+  return Array.from(groups.values());
+}
+function renderSummaryList(mode) {
+  const T = { open: 'Open Hazards', closed: 'Closed Hazards', all: 'Inspections' };
+  if (!T[mode]) mode = 'open';
+  setBar(T[mode], '#/');
+  const app = document.getElementById('app');
+  let gs = summaryGroups();
+  if (mode === 'open') gs = gs.filter(g => g.open).sort((a, b) => a.oldestOpen.localeCompare(b.oldestOpen));
+  else if (mode === 'closed') gs = gs.filter(g => g.closed).sort((a, b) => b.newest.localeCompare(a.newest));
+  else gs.sort((a, b) => b.newest.localeCompare(a.newest));
+  const agoTxt = d => {
+    if (!d) return '';
+    const days = Math.floor((Date.now() - new Date(d + 'T12:00:00')) / 86400000);
+    return shortDate(d) + (days <= 0 ? ' · today' : days === 1 ? ' · 1 day ago' : ' · ' + days + ' days ago');
+  };
+  const card = g => {
+    let st, tag, date;
+    if (mode === 'closed') { st = 'ok'; tag = '&#10003; ' + g.closed + ' Closed'; date = agoTxt(g.newest); }
+    else if (mode === 'open' || g.open) { st = 'op'; tag = '&#9679; ' + g.open + ' Open'; date = agoTxt(mode === 'open' ? g.oldestOpen : g.newest); }
+    else if (g.closed) { st = 'ok'; tag = '&#10003; All Closed'; date = agoTxt(g.newest); }
+    else { st = 'nh'; tag = 'No Hazards'; date = agoTxt(g.newest); }
+    return '<button type="button" class="dr-fu sl-card sl-' + st + '" data-pid="' + esc(g.pid || '') + '" data-ck="' + esc(g.ck) + '">' +
+      '<span class="dr-fu-top"><span class="hb-st ' + st + '">' + tag + '</span><small>' + esc(date) + '</small></span>' +
+      '<span class="dr-fu-t">' + esc(g.name || 'Inspection') + '</span>' +
+      '<span class="dr-fu-cl">Client: ' + esc(g.client || 'Not set') + (mode === 'all' ? ' &middot; ' + g.visits + ' visit' + (g.visits === 1 ? '' : 's') : '') + '</span></button>';
+  };
+  app.innerHTML = gs.length
+    ? '<div class="sl-list">' + gs.map(card).join('') + '</div>'
+    : '<div class="empty"><p><strong>' + (mode === 'open' ? 'No open hazards. All caught up.' : mode === 'closed' ? 'No closed hazards yet.' : 'No inspections yet.') + '</strong></p></div>';
+  app.querySelectorAll('.sl-card').forEach(b => b.onclick = () => {
+    const pid = b.dataset.pid; if (!pid) return;
+    if (mode === 'all') { pjClientPick = b.dataset.ck; return go('#/project/' + pid); }
+    pjClientPick = ''; boardStatus = mode === 'closed' ? 'closed' : 'open'; boardEmp = ''; boardIdx = 0; boardClient = b.dataset.ck;
+    go('#/project/' + pid + '/board');
+  });
+  setActions([]);
+}
 
 /* ---------- SCREEN: Hazard Board (Dec 7, 2026) ----------
    Every hazard on one project as a big card, for the consultant on the phone:
@@ -8181,6 +8264,7 @@ function render() {
 
   if (view === 'new') return renderForm(null, id || '');   // "#/new/<projectId>" = new visit for that project
   if (view === 'projects') return renderProjects();
+  if (view === 'summary') return renderSummaryList(id || 'open');
   if (view === 'project' && parts[2] === 'board') return renderBoard(id);
   if (view === 'project' && parts[2] === 'followup') { boardStatus = 'open'; boardEmp = ''; boardIdx = 0; boardClient = parts[3] ? decodeURIComponent(parts[3]) : ''; return location.replace('#/project/' + id + '/board'); }
   if (view === 'project') return parts[2] === 'followup' ? renderFollowUp(id, parts[3] ? decodeURIComponent(parts[3]) : '') : renderProject(id);
