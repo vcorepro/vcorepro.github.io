@@ -1453,6 +1453,8 @@ button.dr-srow { width: 100%; font: inherit; color: var(--text); text-align: lef
 .hb-st.nh { color: #E0B000 !important; border: 1.5px solid #F2C200 !important; background: transparent !important; }
 html.dark .sl-card.sl-ok { border-left-color: #4ad48a; } html.dark .sl-card.sl-nh { border-left-color: #FFD600; }
 html.dark .hb-st.nh { color: #FFD600 !important; border-color: #FFD600 !important; }
+/* Dec 7, 2026 (Aldo): back arrow at the far left on screens after Home (no menu button there) */
+header.bar #backBtn { order: 0 !important; margin-left: -4px !important; margin-right: auto !important; }
 </style>
 </head>
 <body>
@@ -2735,18 +2737,40 @@ const reportAnim = (() => {
 
 function go(hash) { location.hash = hash; }
 
+/* Dec 7, 2026: how many app screens deep we are in the phone's history, so the back arrow can
+   return to the previous screen (and never leave the app). Each history entry remembers its depth. */
+let navDepth = 0;
+let navLen = history.length;
+try { if (!history.state || typeof history.state.vd !== 'number') history.replaceState({ vd: 0 }, ''); else navDepth = history.state.vd; } catch (e) {}
+window.addEventListener('hashchange', () => {
+  try {
+    const st = history.state;
+    if (st && typeof st.vd === 'number') navDepth = st.vd;              // went back/forward to a screen we know
+    else {
+      if (history.length > navLen) navDepth++;                          // a new screen was opened
+      history.replaceState({ vd: navDepth }, '');                       // (same length = screen replaced: same depth)
+    }
+    navLen = history.length;
+  } catch (e) {}
+});
+
 /* Set the top bar. If backTo is given, show a Back button that goes there.
    onBack (optional) runs instead, e.g. to warn about unsaved changes. */
 function setBar(title, backTo, onBack) {
   const bar = document.getElementById('bar');
   // Layout (Aldo, Dec 4, 2026): menu at the far left, back arrow at the far right (set with CSS order),
   // screen title centered across the bar.
+  // Dec 7, 2026 (Aldo): screens after Home show only the back arrow at the far LEFT (no ☰ menu);
+  // the ☰ menu is on Home only. The arrow goes back to the screen you came from.
   bar.innerHTML =
     (backTo ? '<button type="button" id="backBtn" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>' : '') +
-    (setupComplete() ? '<button type="button" id="menuBtn" class="menu-btn" aria-label="Menu">' +
+    (!backTo && setupComplete() ? '<button type="button" id="menuBtn" class="menu-btn" aria-label="Menu">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>' : '') +
     '<h1>' + esc(title) + '</h1>';
-  if (backTo) document.getElementById('backBtn').onclick = onBack || (() => go(backTo));
+  if (backTo) document.getElementById('backBtn').onclick = onBack || (() => {
+    // Previous screen in this app if there is one; otherwise the screen this one belongs under.
+    if (navDepth > 0) history.back(); else go(backTo);
+  });
   const mb = document.getElementById('menuBtn');
   if (mb) mb.onclick = openMenu;
 }
