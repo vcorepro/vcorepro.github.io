@@ -5747,9 +5747,10 @@ function loadOcr() {
     .catch(e => { ocrWorkerP = null; throw e; });
   return ocrWorkerP;
 }
-// Photo -> canvas, shrunk to 1600 px on the long side and turned by deg (0, 90 or 270).
+// Photo -> canvas, at most 2400 px on the long side (a card is often small in the photo), turned by deg,
+// then made gray with stretched contrast so the letters stand out.
 function cardCanvas(img, deg) {
-  const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+  const k = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight));
   const w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
   const cv = document.createElement('canvas');
   const side = deg % 180 !== 0;
@@ -5757,6 +5758,14 @@ function cardCanvas(img, deg) {
   const g = cv.getContext('2d');
   g.translate(cv.width / 2, cv.height / 2); g.rotate(deg * Math.PI / 180);
   g.drawImage(img, -w / 2, -h / 2, w, h);
+  try {
+    const px = g.getImageData(0, 0, cv.width, cv.height), d = px.data;
+    let lo = 255, hi = 0;
+    for (let i = 0; i < d.length; i += 4) { const v = (d[i] * 3 + d[i + 1] * 6 + d[i + 2]) / 10; d[i] = v; if (v < lo) lo = v; if (v > hi) hi = v; }
+    const span = Math.max(1, hi - lo);
+    for (let i = 0; i < d.length; i += 4) { const v = (d[i] - lo) * 255 / span; d[i] = d[i + 1] = d[i + 2] = v; }
+    g.putImageData(px, 0, 0);
+  } catch (e) {}
   return cv;
 }
 const CARD_TITLES = /\b(owner|president|vice president|ceo|cfo|coo|manager|superintendent|super|foreman|forman|supervisor|director|estimator|engineer|coordinator|safety|project|lead|principal|partner|administrator|consultant|specialist|technician|inspector)\b/i;
@@ -5765,7 +5774,8 @@ const CARD_CO = /\b(llc|l\.l\.c|inc|corp|corporation|co\.|company|group|construc
 function parseCard(lines) {
   const out = { name: '', company: '', role: '', phone: '', email: '', note: '' };
   const all = lines.map(l => l.text).join('\n');
-  const em = all.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i); if (em) out.email = em[0].toLowerCase();
+  const em = all.match(/([A-Z0-9._%+-]+(?: [A-Z0-9._%+-]+)?) ?@ ?([A-Z0-9-]+(?:\.[A-Z0-9-]+)*\.[A-Z]{2,})/i);
+  if (em) out.email = (em[1].replace(/^(e-?mail:?|e:)\s+/i, '').replace(/ /g, '') + '@' + em[2]).toLowerCase();
   const fixDigits = t => t.replace(/[0-9OoIlSB|][0-9OoIlSB|().\s-]{8,}[0-9OoIlSB|]/g, m => m.replace(/[Oo]/g, '0').replace(/[Il|]/g, '1').replace(/S/g, '5').replace(/B/g, '8'));
   const ph = fixDigits(all).match(/(?:\+?1[\s.-]?)?\(?(\d{3})\)?[\s.-]*(\d{3})[\s.-]*(\d{4})/); if (ph) out.phone = '(' + ph[1] + ') ' + ph[2] + '-' + ph[3];
   const cand = lines.map(l => ({ t: l.text.replace(/[|_~*=]+/g, ' ').replace(/\s+/g, ' ').trim(), h: l.h }))
