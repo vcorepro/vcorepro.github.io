@@ -1455,6 +1455,18 @@ html.dark .sl-card.sl-ok { border-left-color: #4ad48a; } html.dark .sl-card.sl-n
 html.dark .hb-st.nh { color: #FFD600 !important; border-color: #FFD600 !important; }
 /* Dec 7, 2026 (Aldo): back arrow at the far left on screens after Home (no menu button there) */
 header.bar #backBtn { order: 0 !important; margin-left: -4px !important; margin-right: auto !important; }
+/* Dec 7, 2026: Scan Business Card */
+.scan-btn { display: block; width: 100%; min-height: 48px; margin: 4px 0 6px; border: 1.5px dashed var(--blue); border-radius: 12px;
+  background: transparent; color: var(--blue); font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+.scan-msg { font-size: 15px; color: var(--muted); margin: 0 0 6px; }
+.scan-msg.ok { color: #12603a; } .scan-msg.bad { color: #c0261c; }
+input.scan-filled { background: #fff8d6 !important; }
+html.dark .scan-btn { border-color: #7fa2ff; color: #7fa2ff; }
+html.dark .scan-msg.ok { color: #4ad48a; } html.dark .scan-msg.bad { color: #ff6b5e; }
+html.dark input.scan-filled { background: #3a3215 !important; }
+.scan-btn { width: calc(100% - 56px) !important; display: flex !important; align-items: center; justify-content: center; gap: 8px; }
+.scan-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+input.scan-filled { box-shadow: inset 0 0 0 2px #F2C200 !important; }
 </style>
 </head>
 <body>
@@ -4934,9 +4946,7 @@ function renderProject(pid) {
       '<button type="button" class="link-btn" id="pjAllCl">Show all clients</button></div>' : '') +
     '<div class="pj-tiles">' + tile(p.visits.length, 'Visits', '') + tile(p.open, 'Open', 'op') + tile(p.closed, 'Closed', 'ok') + '</div>' +
     // Dec 7, 2026: Hazard Board - every hazard on this project as a big card.
-    ((p.open + p.closed) ? '<button type="button" class="hb-entry" id="pjBoard"><span class="hb-entry-ic" aria-hidden="true">&#9638;</span>' +
-      '<span class="hb-entry-t">Hazard Board<small>' + (p.open ? p.open + ' open' : 'All closed') + ' &middot; ' + (p.open + p.closed) + ' total</small></span>' +
-      '<span class="row-chev" aria-hidden="true">&rsaquo;</span></button>' : '') +
+    // Dec 7, 2026 (Aldo): Hazard Board button removed here - Follow Up opens the board.
     '<div class="section-title">Visits</div><div class="card in-list">' + rows + '</div>';
   app.querySelectorAll('.in-row[data-id]').forEach(r => { r.onclick = () => go('#/insp/' + r.dataset.id); });
   const allBtn = document.getElementById('pjAllCl');
@@ -5699,6 +5709,7 @@ function empContactBox(c) {
   box.className = 'emp-contact';
   box.innerHTML =
     '<button type="button" class="icon-btn" aria-label="Remove this contact">&times;</button>' +
+    '<button type="button" class="scan-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan Business Card</button><div class="scan-msg" hidden></div>' +
     '<label>Contact name</label><input type="text" class="ec-name" data-suggest="contactName" autocomplete="off" autocapitalize="words" value="' + esc(c.name) + '">' +
     '<label>Job title</label><select class="t-sel"></select>' +
     '<input type="text" class="t-other" data-suggest="role" autocomplete="off" autocapitalize="words" placeholder="Type the job title" style="margin-top:8px" hidden>' +
@@ -5706,7 +5717,118 @@ function empContactBox(c) {
     '<label>Email</label><input type="email" class="ec-email" inputmode="email" autocapitalize="off" value="' + esc(c.email) + '">';
   box.querySelector('.icon-btn').onclick = () => box.remove();
   setUpTitlePicker(box, c.role);
+  box.querySelector('.scan-btn').onclick = () => scanCardInto(box, {
+    name: '.ec-name', phone: '.ec-phone', email: '.ec-email',
+    company: () => { const card = box.closest('.emp-card'); return card && card.querySelector('#f-gc, .sub-input'); } });
   return box;
+}
+
+/* ---------- Scan a business card (Dec 7, 2026) ----------
+   Take a photo of a card; the free, open-source Tesseract text reader runs inside the phone's
+   browser (nothing is sent to a server), and the name, company, job title, phone and email are
+   filled in for the user to check before saving. The reader (about 6 MB) downloads the first
+   time it is used, so that first scan needs signal; after that the phone keeps a copy.
+   Phone numbers and emails are found by their pattern; name, company and title are best guesses. */
+const OCR = {
+  lib: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
+  worker: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',
+  core: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',
+  lang: 'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng/4.0.0_best_int'
+};
+let ocrWorkerP = null;
+function loadOcr() {
+  if (ocrWorkerP) return ocrWorkerP;
+  ocrWorkerP = new Promise((ok, fail) => {
+    if (window.Tesseract) return ok();
+    const sc = document.createElement('script');
+    sc.src = OCR.lib; sc.onload = ok; sc.onerror = () => fail(new Error('no-net'));
+    document.head.appendChild(sc);
+  }).then(() => Tesseract.createWorker('eng', 1, { workerPath: OCR.worker, corePath: OCR.core, langPath: OCR.lang }))
+    .catch(e => { ocrWorkerP = null; throw e; });
+  return ocrWorkerP;
+}
+// Photo -> canvas, shrunk to 1600 px on the long side and turned by deg (0, 90 or 270).
+function cardCanvas(img, deg) {
+  const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+  const w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+  const cv = document.createElement('canvas');
+  const side = deg % 180 !== 0;
+  cv.width = side ? h : w; cv.height = side ? w : h;
+  const g = cv.getContext('2d');
+  g.translate(cv.width / 2, cv.height / 2); g.rotate(deg * Math.PI / 180);
+  g.drawImage(img, -w / 2, -h / 2, w, h);
+  return cv;
+}
+const CARD_TITLES = /\b(owner|president|vice president|ceo|cfo|coo|manager|superintendent|super|foreman|forman|supervisor|director|estimator|engineer|coordinator|safety|project|lead|principal|partner|administrator|consultant|specialist|technician|inspector)\b/i;
+const CARD_CO = /\b(llc|l\.l\.c|inc|corp|corporation|co\.|company|group|construction|contracting|contractors?|builders?|building|electric(al)?|plumbing|mechanical|painting|roofing|concrete|framing|drywall|steel|excavation|landscaping|services|solutions|enterprises|industries|hvac|fire|glass|flooring|masonry|paving|demolition)\b/i;
+// Pick name, company, title, phone, email out of the lines the reader found.
+function parseCard(lines) {
+  const out = { name: '', company: '', role: '', phone: '', email: '', note: '' };
+  const all = lines.map(l => l.text).join('\n');
+  const em = all.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i); if (em) out.email = em[0].toLowerCase();
+  const ph = all.match(/(?:\+?1[\s.-]?)?\(?(\d{3})\)?[\s.-]*(\d{3})[\s.-]*(\d{4})/); if (ph) out.phone = '(' + ph[1] + ') ' + ph[2] + '-' + ph[3];
+  const cand = lines.map(l => ({ t: l.text.replace(/[|_~*=]+/g, ' ').replace(/\s+/g, ' ').trim(), h: l.h }))
+    .filter(l => l.t.length > 1 && !/@|www\.|https?:|\.com\b/i.test(l.t) && !/\d{3}.?\d{3}.?\d{4}/.test(l.t));
+  const roleL = cand.find(l => CARD_TITLES.test(l.t) && l.t.split(' ').length <= 5);
+  if (roleL) out.role = roleL.t;
+  const coL = cand.find(l => CARD_CO.test(l.t) && l !== roleL) ||
+              cand.filter(l => l !== roleL).sort((a, b) => b.h - a.h)[0];   // else: the biggest text
+  if (coL) out.company = coL.t;
+  const nameL = cand.find(l => l !== coL && l !== roleL && /^[A-Z][a-zA-Z'.-]+(\s+[A-Z][a-zA-Z'.-]*){1,3}$/.test(l.t) && !CARD_CO.test(l.t) && !/\d/.test(l.t));
+  if (nameL) {
+    // Drop stray letters the reader adds at the end (e.g. "Marcelo Acosta AL TY" -> "Marcelo Acosta").
+    const w = nameL.t.split(' ');
+    while (w.length > 2 && /^[A-Z]{1,3}\.?$/.test(w[w.length - 1])) w.pop();
+    out.name = w.join(' ');
+  }
+  const rest = cand.filter(l => l !== coL && l !== roleL && l !== nameL && /[a-z]{3}/i.test(l.t)).map(l => l.t);
+  out.note = rest.join(' · ');
+  return out;
+}
+function setTitleValue(box, title) {
+  const sel = box.querySelector('.t-sel'), other = box.querySelector('.t-other');
+  if (!sel || !title) return;
+  const hit = Array.from(sel.options).find(o => o.value && o.value.toLowerCase() === title.toLowerCase());
+  if (hit) { sel.value = hit.value; other.hidden = true; }
+  else { sel.value = '__other'; other.hidden = false; other.value = title; }
+}
+function scanCardInto(box, f) {
+  const msg = box.querySelector('.scan-msg');
+  const say = (t, cls) => { msg.hidden = false; msg.className = 'scan-msg' + (cls ? ' ' + cls : ''); msg.textContent = t; };
+  const pick = document.createElement('input');
+  pick.type = 'file'; pick.accept = 'image/*'; pick.setAttribute('capture', 'environment');
+  pick.onchange = async () => {
+    const file = pick.files && pick.files[0]; if (!file) return;
+    say('Reading the card… (the first scan downloads the reader, about 6 MB)');
+    try {
+      const img = new Image();
+      await new Promise((ok, fail) => { img.onload = ok; img.onerror = fail; img.src = URL.createObjectURL(file); });
+      const worker = await loadOcr();
+      // Try the card upright, then turned both ways; keep the reading the reader is most sure of.
+      let best = null;
+      for (const deg of [0, 90, 270]) {
+        const r = await worker.recognize(cardCanvas(img, deg));
+        const d = r.data;
+        if (!best || d.confidence > best.confidence) best = d;
+        if (d.confidence >= 70) break;
+      }
+      URL.revokeObjectURL(img.src);
+      const lines = (best.lines || []).map(l => ({ text: l.text.trim(), h: l.bbox ? l.bbox.y1 - l.bbox.y0 : 0 })).filter(l => l.text);
+      const c = parseCard(lines);
+      const put = (el, v) => { if (el && v) { el.value = v; el.classList.add('scan-filled'); el.dispatchEvent(new Event('input', { bubbles: true })); } };
+      put(box.querySelector(f.name), c.name);
+      put(box.querySelector(f.phone), c.phone);
+      put(box.querySelector(f.email), c.email);
+      setTitleValue(box, c.role);
+      const coBox = f.company(); if (coBox && c.company && !coBox.value.trim()) put(coBox, c.company);
+      const got = [c.name && 'name', c.company && 'company', c.role && 'job title', c.phone && 'phone', c.email && 'email'].filter(Boolean);
+      if (got.length) say('Filled in: ' + got.join(', ') + '. Please check each box before saving.' + (c.note ? ' Also on the card: ' + c.note : ''), 'ok');
+      else say('Could not read the card. Try again flat, in good light, without glare.', 'bad');
+    } catch (e) {
+      say(e && e.message === 'no-net' ? 'The card reader needs signal the first time. Try again when you have signal.' : 'Could not read the card. Try again flat, in good light, without glare.', 'bad');
+    }
+  };
+  pick.click();
 }
 
 /* True if any box inside el has something typed in it. */
@@ -5762,6 +5884,7 @@ function contactBox(c) {
   box.className = 'card contact-box';
   box.innerHTML =
     '<button type="button" class="icon-btn" aria-label="Remove contact">&times;</button>' +
+    '<button type="button" class="scan-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan Business Card</button><div class="scan-msg" hidden></div>' +
     '<label>Name</label><input type="text" class="c-name" data-suggest="contactName" autocomplete="off" autocapitalize="words" value="' + esc(c.name) + '">' +
     '<label>Job title</label><select class="t-sel"></select>' +
     '<input type="text" class="t-other" data-suggest="role" autocomplete="off" autocapitalize="words" placeholder="Type the job title" style="margin-top:8px" hidden>' +
@@ -5785,6 +5908,9 @@ function contactBox(c) {
   sel.addEventListener('pointerdown', refill);
   sel.onchange = () => { other.hidden = sel.value !== '__other'; if (!other.hidden) other.focus(); };
   setTimeout(refill, 0);   // after the form (GC and subs) is on the screen
+  box.querySelector('.scan-btn').onclick = () => scanCardInto(box, {
+    name: '.c-name', phone: '.c-phone', email: '.c-email',
+    company: () => { sel.value = '__other'; other.hidden = false; return other; } });
   return box;
 }
 
