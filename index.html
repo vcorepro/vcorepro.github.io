@@ -1225,6 +1225,128 @@ html.dark .tk-card .tk-pt + .tk-pt { border-top-color: #2a3243; }
 .tp-chips .chip[aria-pressed="true"]::before { content: "\2713  "; }
 .tp-chips .chip-other { border-style: dashed; color: var(--blue); }
 #t-ptitle[hidden] { display: none !important; }
+/* Dec 7, 2026: Insights */
+.ins-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 4px; }
+.ins-t { background: var(--card, #fff); border: 1px solid #e3e6ef; border-radius: 12px; padding: 10px 8px; text-align: center; }
+.ins-t b { display: block; font-size: 26px; font-weight: 800; color: #000232; }
+.ins-t span { font-size: 13px; color: #5b6478; font-weight: 600; }
+.ins-t.op b { color: #c0261c; } .ins-t.ok b { color: #1f8a4c; }
+.ins-card { padding: 14px 14px 10px; }
+.ib-row { margin-bottom: 10px; }
+.ib-lbl { font-size: 15px; font-weight: 600; margin-bottom: 3px; overflow-wrap: anywhere; }
+.ib-line { display: flex; align-items: center; gap: 8px; }
+.ib-track { flex: 1; display: flex; height: 14px; background: #eef0f5; border-radius: 7px; overflow: hidden; }
+.ib-line b { min-width: 24px; text-align: right; font-size: 15px; }
+.ib-op { background: #c0261c; display: block; } .ib-ok { background: #1f8a4c; display: block; }
+.im-wrap { display: flex; align-items: flex-end; gap: 6px; height: 170px; padding-top: 4px; }
+.im-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; min-width: 0; }
+.im-col b { font-size: 13px; height: 18px; }
+.im-bar { flex: 1; width: 70%; max-width: 36px; display: flex; flex-direction: column; justify-content: flex-end; background: #f4f5f9; border-radius: 6px 6px 0 0; overflow: hidden; }
+.im-bar span { width: 100%; }
+.im-col small { font-size: 12px; color: #5b6478; margin-top: 4px; }
+.ins-leg { display: flex; gap: 16px; font-size: 13px; color: #5b6478; margin-top: 8px; }
+.ins-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.ins-none { color: #5b6478; font-size: 15px; padding: 6px 0; }
+html.dark .ins-t { background: #161b26; border-color: #2a3243; } html.dark .ins-t b { color: #eef1f7; }
+html.dark .ins-t.op b { color: #ff6b5e; } html.dark .ins-t.ok b { color: #4ad48a; }
+html.dark .ib-track, html.dark .im-bar { background: #222a3a; } html.dark .ins-t span, html.dark .ins-leg, html.dark .im-col small { color: #a9b3c7; }
+.ins-print .ins-h1 { font-size: 20pt; margin: 0 0 10px; }
+.ins-print .section-title { font-size: 13pt; margin: 14px 0 6px; }
+.ins-print .card { border: 1px solid #ccc; box-shadow: none; page-break-inside: avoid; }
+.ins-print .ins-t b { color: #000; } .ins-print .ins-t.op b { color: #c0261c; } .ins-print .ins-t.ok b { color: #1f8a4c; }
+.ins-print .ins-note { font-size: 9.5pt; color: #444; margin-top: 12px; }
+.ins-print, .ins-print * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* Dec 7, 2026: Hazard Board (project screen) */
+.hb-entry { display: flex; align-items: center; gap: 12px; width: 100%; margin: 14px 0 4px; padding: 14px; border-radius: var(--radius);
+  border: 2px solid var(--navy); background: var(--card); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.hb-entry-ic { width: 42px; height: 42px; flex: none; border-radius: 10px; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: 22px; }
+.hb-entry-t { flex: 1; font-size: 19px; font-weight: 800; display: flex; flex-direction: column; }
+.hb-entry-t small { font-size: 15px; font-weight: 500; color: var(--muted); }
+.hb-emps .fc { font-size: 14px; font-weight: 600; }
+.hb-list { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+.hb-card { background: var(--card); border: 1px solid var(--border); border-left: 6px solid #c0261c; border-radius: var(--radius); overflow: hidden; }
+.hb-card.closed { border-left-color: #1f8a4c; }
+.hb-pic { position: relative; height: 190px; background: #dfe6f3; cursor: pointer; }
+.hb-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hb-nopic { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 16px; }
+.hb-card:not(:has(img)) .hb-pic { height: 56px; }
+.hb-st { position: absolute; top: 10px; left: 10px; padding: 4px 12px; border-radius: 999px; font-size: 15px; font-weight: 800; color: #fff; background: #c0261c; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+.hb-st.ok { background: #1f8a4c; }
+.hb-more { position: absolute; bottom: 10px; right: 10px; padding: 2px 10px; border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; font-size: 14px; font-weight: 700; }
+.hb-body { padding: 12px 14px 4px; }
+.hb-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.hb-cat { padding: 3px 10px; border-radius: 999px; background: #e8eeff; color: #000232; font-size: 14px; font-weight: 700; }
+.hb-std { font-size: 14px; color: var(--muted); font-weight: 600; }
+.hb-t { font-size: 22px; font-weight: 800; line-height: 1.25; margin: 8px 0 8px; }
+.hb-line { display: flex; gap: 8px; font-size: 17px; margin: 2px 0; }
+.hb-k { display: block; min-width: 82px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); padding-top: 3px; }
+.hb-line .hb-k { display: inline-block; }
+.hb-now { margin: 10px 0 4px; padding: 10px 12px; border-radius: 10px; background: #fff4e5; font-size: 16px; }
+.hb-now.ok { background: #e7f6ec; }
+.hb-now .hb-k { margin-bottom: 2px; color: #7a4100; }
+.hb-now.ok .hb-k { color: #12603a; }
+.hb-found { font-size: 14px; color: var(--muted); margin: 8px 0 6px; }
+.hb-act { display: flex; border-top: 1px solid var(--line, #dde3ee); }
+.hb-act button { flex: 1; min-height: 52px; font: inherit; font-size: 17px; font-weight: 700; border: 0; background: transparent; color: var(--blue); cursor: pointer; }
+.hb-act button + button { border-left: 1px solid var(--line, #dde3ee); }
+.hb-act .hb-close { color: #1f8a4c; }
+.hb-act .hb-undo { color: var(--muted); }
+html.dark .hb-entry { background: #161b29 !important; border-color: #2966ff !important; }
+html.dark .hb-entry-ic { background: #2966ff !important; }
+html.dark .hb-card { background: #161b29 !important; border-color: #2a3245 !important; border-left-color: #ff6b5e !important; }
+html.dark .hb-card.closed { border-left-color: #4ad48a !important; }
+html.dark .hb-pic { background: #232a3d; }
+html.dark .hb-cat { background: #1f2a4a; color: #dfe6ff; }
+html.dark .hb-now { background: #2b2214; } html.dark .hb-now .hb-k { color: #ffb35c; }
+html.dark .hb-now.ok { background: #13281c; } html.dark .hb-now.ok .hb-k { color: #4ad48a; }
+html.dark .hb-act button { color: #7fa2ff; } html.dark .hb-act .hb-close { color: #4ad48a; }
+/* Dec 7, 2026: hazard card viewer (tap a hazard row; swipe for next/previous) */
+body.hv-on { overflow: hidden; }
+.hv { position: fixed; inset: 0; z-index: 900; background: var(--bg); display: flex; flex-direction: column; }
+.hv-head { display: flex; align-items: center; gap: 12px; padding: 10px 14px; padding-top: calc(10px + env(safe-area-inset-top)); background: var(--navy); color: #fff; }
+.hv-x { width: 44px; height: 44px; border: 0; border-radius: 10px; background: rgba(255,255,255,.12); color: #fff; font-size: 20px; cursor: pointer; }
+.hv-count { flex: 1; font-size: 19px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; }
+.hv-hint { font-size: 14px; opacity: .75; }
+.hv-stage { flex: 1; overflow-y: auto; padding: 14px; touch-action: pan-y; }
+.hv-slide.in-r { animation: hvInR .22s ease-out; } .hv-slide.in-l { animation: hvInL .22s ease-out; }
+.hv-slide.bump { animation: hvBump .25s ease; }
+@keyframes hvInR { from { transform: translateX(40%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes hvInL { from { transform: translateX(-40%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes hvBump { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+.hv-pic { height: 44vh; max-height: 420px; cursor: default; }
+.hv-card:not(:has(.hv-pic img)) .hv-pic { height: 56px; }
+.hv-thumbs { display: flex; gap: 8px; padding: 8px 12px 0; }
+.hv-thumbs img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 3px solid transparent; cursor: pointer; }
+.hv-thumbs img.on { border-color: var(--blue); }
+.hv-obs { margin: 10px 0 4px; font-size: 17px; }
+.hv-obs .hb-k { margin-bottom: 2px; }
+.hv .hb-body { padding-bottom: 12px; }
+.hv-foot { display: flex; gap: 10px; padding: 10px 14px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line, #dde3ee); }
+.hv-foot .hv-open { flex: 1; margin: 0; }
+.hv-nav { width: 60px; min-height: 52px; border-radius: 12px; border: 2px solid var(--navy); background: var(--card); color: var(--navy); font-size: 32px; line-height: 1; cursor: pointer; }
+.hv-nav:disabled { opacity: .3; }
+html.dark .hv { background: #0b0f1a; } html.dark .hv-head { background: #000232; }
+html.dark .hv-foot { background: #161b29; border-color: #2a3245; }
+html.dark .hv-nav { background: #161b29; border-color: #7fa2ff; color: #7fa2ff; }
+/* Dec 7, 2026: Hazard Board + hazard card viewer matched to the app's approved sizes:
+   20 bold headings, 18 for reading and buttons, 15 small gray; Title Case labels; open/closed ovals are outlines. */
+.hb-t { font-size: 20px !important; font-weight: 700 !important; }
+.hb-line, .hb-now, .hv-obs { font-size: 18px !important; }
+.hb-k { font-size: 15px !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: 0 !important; }
+.hb-cat, .hb-std, .hb-found, .hb-more, .hz-card-warn, .hv-hint { font-size: 15px !important; }
+.hb-cat { font-weight: 600 !important; }
+.hb-st { font-size: 15px !important; font-weight: 700 !important; background: #fff !important; color: #c0261c !important; border: 1.5px solid #c0261c; box-shadow: none !important; }
+.hb-st.ok { color: #1f8a4c !important; border-color: #1f8a4c; }
+html.dark .hb-st { background: #161b29 !important; color: #ff6b5e !important; border-color: #ff6b5e; }
+html.dark .hb-st.ok { color: #4ad48a !important; border-color: #4ad48a; }
+.hb-act button, .hv-foot .hv-open { font-size: 18px !important; }
+.hb-entry-t { font-size: 18px !important; font-weight: 700 !important; }
+.hb-entry-t small { font-size: 15px !important; }
+.hv { top: 60px; bottom: 0; z-index: 20; }
+.hv-hint { color: var(--muted); text-align: center; margin: -4px 0 10px; }
+/* Dec 7, 2026: photo count on board cards uses the same blue number badge as the hazard rows */
+.hb-more { background: var(--blue) !important; color: #fff !important; min-width: 28px; height: 28px; padding: 0 8px !important; border-radius: 14px !important; display: grid; place-items: center; font-size: 15px !important; font-weight: 700; box-shadow: 0 0 0 2px #fff; }
 </style>
 </head>
 <body>
@@ -2564,6 +2686,7 @@ function openMenu() {
     photo: ic('<rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l2-3h4l2 3"/>'),
     ppl:   ic('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3.2-6 6.5-6s6 2 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 1.8 5.5 5"/>'),
     sign:  ic('<path d="M4 18c3-6 5-9 7-9s-2 7 1 7 3-4 5-4 2 3 3 3"/><path d="M3 21h18"/>'),
+    chart: ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
     talk:  ic('<path d="M4 5h16v10H10l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/>'),
     cap:   ic('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'),
     rep:   ic('<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>'),
@@ -2648,6 +2771,7 @@ function openMenu() {
     item('home', I.home, 'Home', '') +
     item('new', I.plus, 'New inspection', '') +
     item('projects', I.site, 'Projects', projectList().length) +
+    item('insights', I.chart, 'Insights', '') +
     item('talks', I.talk, 'Toolbox Talks', sheetsOf('talk').length) +
     item('trainings', I.cap, 'Training', sheetsOf('training').length) +
     item('settings', I.gear, 'Settings and backup', '') +
@@ -2697,7 +2821,7 @@ function openMenu() {
     closeMenu();
     if (k === 'haz' || k === 'site') hazardFilter = null;   // full list again
     const routes = { site: base, photos: base + '/photos', people: base + '/people', report: base + '/report',
-                     home: '#/', new: '#/new', projects: '#/projects', list: '#/inspections', trainings: '#/trainings', talks: '#/talks', settings: '#/settings' };
+                     home: '#/', new: '#/new', projects: '#/projects', list: '#/inspections', trainings: '#/trainings', talks: '#/talks', insights: '#/insights', settings: '#/settings' };
     // Dec 2, 2026: the menu's New inspection goes straight to the blank New Inspection form.
     // (The home + button still opens the project picker. If the name and address match an
     // existing project, the form asks to add it to that project when saved.)
@@ -4642,19 +4766,261 @@ function renderProject(pid) {
     (ck ? '<div class="pj-link pj-cl">Showing <strong>' + esc(clientOf(p.last).name) + '</strong> visits only &middot; ' +
       '<button type="button" class="link-btn" id="pjAllCl">Show all clients</button></div>' : '') +
     '<div class="pj-tiles">' + tile(p.visits.length, 'Visits', '') + tile(p.open, 'Open', 'op') + tile(p.closed, 'Closed', 'ok') + '</div>' +
+    // Dec 7, 2026: Hazard Board - every hazard on this project as a big card.
+    ((p.open + p.closed) ? '<button type="button" class="hb-entry" id="pjBoard"><span class="hb-entry-ic" aria-hidden="true">&#9638;</span>' +
+      '<span class="hb-entry-t">Hazard Board<small>' + (p.open ? p.open + ' open' : 'All closed') + ' &middot; ' + (p.open + p.closed) + ' total</small></span>' +
+      '<span class="row-chev" aria-hidden="true">&rsaquo;</span></button>' : '') +
     '<div class="section-title">Visits</div><div class="card in-list">' + rows + '</div>';
   app.querySelectorAll('.in-row[data-id]').forEach(r => { r.onclick = () => go('#/insp/' + r.dataset.id); });
   const allBtn = document.getElementById('pjAllCl');
   if (allBtn) allBtn.onclick = () => { pjClientPick = ''; renderProject(pid); };
+  const boardBtn = document.getElementById('pjBoard');
+  if (boardBtn) boardBtn.onclick = () => { boardStatus = 'open'; boardEmp = ''; boardClient = ''; go('#/project/' + pid + '/board'); };
   // Two buttons (Dec 2, 2026): follow up on open hazards, or start a new inspection at this site.
   // With a client picked, Follow Up goes straight to that client's open hazards.
   const fu = makeButton(p.open ? 'Follow Up (' + p.open + ' open)' : 'Follow Up', 'btn-secondary',
-    () => go('#/project/' + pid + '/followup' + (ck ? '/' + encodeURIComponent(ck) : '')));
+    () => { boardStatus = 'open'; boardEmp = ''; boardClient = ''; go('#/project/' + pid + '/board'); });   // Dec 7, 2026: Follow Up opens the Hazard Board
   if (!p.open) { fu.disabled = true; fu.title = 'No open hazards'; }
   setActions([fu, makeButton('+ New Inspection', 'btn-primary', () => go('#/new/' + pid))]);
 }
 
+/* ---------- Hazard card viewer (Dec 7, 2026) ----------
+   Tap a hazard row on the inspection screen: the hazard pops up as a big card
+   (same style as the Hazard Board). Swipe left = next hazard, swipe right = previous.
+   The arrows at the bottom do the same on a laptop (and the keyboard arrow keys).
+   X, the phone's Back button, or Esc closes it and returns to the list. */
+let hvState = null;   // { insp, list, i, el } while the viewer is open
+function hvCardHtml(insp, h, n, total) {
+  const done = h.status === 'corrected';
+  const photos = h.photos || [];
+  const title = (h.interimHazard || '').trim() || interimHeading(h) || h.standard || 'Hazard item';
+  const line = (k, v) => (v || '').trim() ? '<div class="hb-line"><span class="hb-k">' + k + '</span><span>' + esc(v) + '</span></div>' : '';
+  const missing = formatIssues(h, insp).length;
+  const fix = (h.abatementNote || '').trim();
+  return '<div class="hb-card hv-card' + (done ? ' closed' : '') + '">' +
+    '<div class="hb-pic hv-pic">' +
+      (photos[0] ? '<img data-photo="' + esc(photos[0]) + '" alt="Hazard photo">' : '<span class="hb-nopic">No photo</span>') +
+      '<span class="hb-st ' + (done ? 'ok' : 'op') + '">' + (done ? '&#10003; Closed' : '&#9679; Open') + '</span>' +
+    '</div>' +
+    (photos.length > 1 ? '<div class="hv-thumbs">' + photos.map((id, k) =>
+      '<img data-photo="' + esc(id) + '" data-k="' + k + '" class="' + (k ? '' : 'on') + '" alt="Photo ' + (k + 1) + '">').join('') + '</div>' : '') +
+    '<div class="hb-body">' +
+      '<div class="hb-top">' + (h.interimCategory ? '<span class="hb-cat">' + esc(h.interimCategory) + '</span>' : '<span></span>') +
+        (h.standard ? '<span class="hb-std">' + esc(h.standard) + '</span>' : '') + '</div>' +
+      '<div class="hb-t">' + n + '. ' + esc(title) + '</div>' +
+      (isSingleEmployer(insp) ? '' : line('Employer', h.attributedTo)) + line('Location', h.location) +
+      ((h.observation || '').trim() ? '<div class="hv-obs"><span class="hb-k">What Was Seen</span>' + esc(h.observation.trim()) + '</div>' : '') +
+      (done
+        ? (fix ? '<div class="hb-now ok"><span class="hb-k">How It Was Fixed</span>' + escLines(fix) + '</div>' : '')
+        : ((h.interimText || '').trim() ? '<div class="hb-now"><span class="hb-k">In Place Now</span>' + esc(h.interimText.trim()) + '</div>' : '')) +
+      (missing ? '<div class="hz-card-warn">&#9888; ' + missing + ' to finish</div>' : '') +
+    '</div></div>';
+}
+function openHazardViewer(insp, hid) {
+  const list = insp.hazards || [];
+  const i = list.findIndex(h => h.id === hid);
+  if (i < 0) return;
+  closeHazardViewer(true);
+  const el = document.createElement('div');
+  el.id = 'hzViewer';
+  el.className = 'hv';
+  el.innerHTML =
+    '<div class="hv-stage"><div class="hv-hint">Swipe left or right for the next hazard</div><div class="hv-slide"></div></div>' +
+    '<div class="hv-foot">' +
+      '<button type="button" class="hv-nav hv-prev" aria-label="Previous hazard">&lsaquo;</button>' +
+      '<button type="button" class="btn btn-primary hv-open">Open Write-Up</button>' +
+      '<button type="button" class="hv-nav hv-next" aria-label="Next hazard">&rsaquo;</button></div>';
+  document.body.appendChild(el);
+  document.body.classList.add('hv-on');
+  hvState = { insp, list, i, el };
+  history.pushState({ hv: 1 }, '');   // so the phone's Back button closes the card, not the inspection
+  el.style.top = Math.round(document.getElementById('bar').getBoundingClientRect().bottom) + 'px';   // sits under the app's top bar
+  el.querySelector('.hv-prev').onclick = () => hvMove(-1);
+  el.querySelector('.hv-next').onclick = () => hvMove(1);
+  el.querySelector('.hv-open').onclick = () => {
+    const h = hvState.list[hvState.i];
+    closeHazardViewer(true);
+    location.replace(hazardHash(insp.id, h.id));   // replaces the Back step added above
+  };
+  // Swipe: a mostly-sideways finger move of 50px or more changes the card.
+  const stage = el.querySelector('.hv-stage');
+  let x0 = null, y0 = 0;
+  stage.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) hvMove(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  hvDraw(0);
+}
+function hvDraw(dir) {
+  const s = hvState; if (!s) return;
+  const h = s.list[s.i];
+  const slide = s.el.querySelector('.hv-slide');
+  slide.innerHTML = hvCardHtml(s.insp, h, s.i + 1, s.list.length);
+  slide.className = 'hv-slide' + (dir > 0 ? ' in-r' : dir < 0 ? ' in-l' : '');
+  s.el.querySelector('.hv-stage').scrollTop = 0;
+  setBar('Hazard ' + (s.i + 1) + ' of ' + s.list.length, 'x', () => history.back());   // same top bar as every screen
+  s.el.querySelector('.hv-prev').disabled = s.i === 0;
+  s.el.querySelector('.hv-next').disabled = s.i === s.list.length - 1;
+  showPhotos(slide);
+  // More than one photo: tap a small photo to show it big.
+  slide.querySelectorAll('.hv-thumbs img').forEach(t => {
+    t.onclick = () => {
+      slide.querySelector('.hv-pic img').src = t.src;
+      slide.querySelectorAll('.hv-thumbs img').forEach(o => o.classList.toggle('on', o === t));
+    };
+  });
+  slide.querySelector('.hv-pic').onclick = e => { if (e.target.tagName === 'IMG') return; };
+}
+function hvMove(step) {
+  const s = hvState; if (!s) return;
+  const j = s.i + step;
+  if (j < 0 || j >= s.list.length) {   // first or last card: a small bump instead
+    const sl = s.el.querySelector('.hv-slide');
+    sl.classList.remove('bump'); void sl.offsetWidth; sl.classList.add('bump');
+    return;
+  }
+  s.i = j;
+  hvDraw(step);
+}
+function closeHazardViewer(keepHistory) {
+  if (!hvState) return;
+  const insp = hvState.insp;
+  hvState.el.remove();
+  document.body.classList.remove('hv-on');
+  hvState = null;
+  setBar(insp.company || 'Inspection', insp.projectId ? '#/project/' + insp.projectId : '#/projects');   // back to the inspection's own bar
+}
+window.addEventListener('popstate', () => { if (hvState) closeHazardViewer(true); });
+window.addEventListener('hashchange', () => { if (hvState) closeHazardViewer(true); });
+document.addEventListener('keydown', e => {
+  if (!hvState) return;
+  if (e.key === 'ArrowRight') hvMove(1);
+  else if (e.key === 'ArrowLeft') hvMove(-1);
+  else if (e.key === 'Escape') history.back();
+});
+
+/* ---------- SCREEN: Hazard Board (Dec 7, 2026) ----------
+   Every hazard on one project as a big card, for the consultant on the phone:
+   photo, status, category, hazard, employer, location, and what is in place right now
+   (interim protection) - or how it was fixed, once closed.
+   Chips filter by status (Open / Closed / All) and by employer.
+   If a client is picked on Projects, only that client's visits are shown.
+   "Mark Closed" works the same as on the Follow Up screen (with Undo). */
+let boardStatus = 'open', boardEmp = '', boardClient = '';   // boardClient: client key when a project has more than one client
+function renderBoard(pid) {
+  const full = projectList().find(x => x.id === pid);
+  if (!full) { showToast('That project was not found.', true); return location.replace('#/projects'); }
+  const picked = pjClientPick && projectForClient(full, pjClientPick) ? pjClientPick : '';
+  const clients = projectClients(pid);
+  if (boardClient && !clients.some(c => c.key === boardClient)) boardClient = '';
+  const ck = picked || boardClient;   // client picked on Projects wins; otherwise the client chip on this screen
+  setBar('Hazard Board', '#/project/' + pid);
+  const app = document.getElementById('app');
+  // Newest visit first; inside a visit, item order (1, 2, 3...).
+  const all = [];
+  full.visits.map((v, i) => ({ v, n: i + 1 })).reverse().forEach(({ v, n }) => {
+    if (ck && clientKey(v) !== ck) return;
+    (v.hazards || []).forEach(h => all.push({ v, h, n }));
+  });
+  const empOf = x => (isSingleEmployer(x.v) ? clientOf(x.v).name : (x.h.attributedTo || '')).trim() || 'Not attributed';
+  const isOpen = x => x.h.status !== 'corrected' || !!followUndo[x.h.id];   // just closed here: keep it showing (with Undo)
+  const closeIt = x => {
+    const h = x.h;
+    followUndo[h.id] = { status: h.status, abatementNote: h.abatementNote || '', closedOn: h.closedOn || '' };
+    const today = todayISO();
+    h.status = 'corrected';
+    h.closedOn = today;
+    const stamp = 'Verified closed during follow-up on ' + prettyDate(today) + '.';
+    h.abatementNote = (h.abatementNote || '').trim() ? h.abatementNote.trim() + '\n' + stamp : stamp;
+    x.v.updatedAt = new Date().toISOString();
+    if (saveInspections()) { showToast('Marked closed'); draw(); }
+  };
+  const undoIt = x => {
+    const h = x.h, was = followUndo[h.id];
+    if (!was) return;
+    h.status = was.status; h.abatementNote = was.abatementNote;
+    if (was.closedOn) h.closedOn = was.closedOn; else delete h.closedOn;
+    delete followUndo[h.id];
+    x.v.updatedAt = new Date().toISOString();
+    if (saveInspections()) draw();
+  };
+  const card = x => {
+    const { v, h, n } = x;
+    const closed = h.status === 'corrected';
+    const pic = (h.photos || [])[0];
+    const more = Math.max(0, (h.photos || []).length - 1);
+    const title = (h.interimHazard || '').trim() || interimHeading(h) || h.standard || 'Hazard item';
+    const line = (k, val) => val ? '<div class="hb-line"><span class="hb-k">' + k + '</span><span>' + esc(val) + '</span></div>' : '';
+    const fix = (h.abatementNote || '').trim();
+    return '<div class="hb-card' + (closed ? ' closed' : '') + '" data-h="' + esc(h.id) + '">' +
+      '<div class="hb-pic">' +
+        (pic ? '<img data-photo="' + esc(pic) + '" alt="Hazard photo">' : '<span class="hb-nopic">No photo</span>') +
+        '<span class="hb-st ' + (closed ? 'ok' : 'op') + '">' + (closed ? '&#10003; Closed' : '&#9679; Open') + '</span>' +
+        (more ? '<span class="hb-more" aria-label="' + (more + 1) + ' photos">' + (more + 1) + '</span>' : '') +
+      '</div>' +
+      '<div class="hb-body">' +
+        '<div class="hb-top">' + (h.interimCategory ? '<span class="hb-cat">' + esc(h.interimCategory) + '</span>' : '') +
+          (h.standard ? '<span class="hb-std">' + esc(h.standard) + '</span>' : '') + '</div>' +
+        '<div class="hb-t">' + esc(title) + '</div>' +
+        line('Employer', empOf(x)) + line('Location', h.location) +
+        (closed
+          ? (fix ? '<div class="hb-now ok"><span class="hb-k">How It Was Fixed</span>' + escLines(fix) + '</div>' : '')
+          : ((h.interimText || '').trim() ? '<div class="hb-now"><span class="hb-k">In Place Now</span>' + esc(h.interimText.trim()) + '</div>' : '')) +
+        '<div class="hb-found">Found ' + esc(prettyDate(v.date)) + ' &middot; Visit ' + n +
+          (closed && h.closedOn ? ' &middot; Closed ' + esc(prettyDate(h.closedOn)) : '') + '</div>' +
+      '</div>' +
+      '<div class="hb-act">' +
+        '<button type="button" class="hb-view">Open Write-Up</button>' +
+        (!closed ? '<button type="button" class="hb-close">&#10003; Mark Closed</button>'
+          : followUndo[h.id] ? '<button type="button" class="hb-undo">Undo</button>' : '') +
+      '</div></div>';
+  };
+  const draw = () => {
+    const inEmp = all.filter(x => !boardEmp || empOf(x) === boardEmp);
+    const nOpen = inEmp.filter(isOpen).length, nClosed = inEmp.filter(x => !isOpen(x)).length;
+    const shown = inEmp.filter(x => boardStatus === 'all' || (boardStatus === 'open' ? isOpen(x) : !isOpen(x)));
+    // Employer chips: one per company with hazards on this board (open count in each).
+    const emps = new Map();
+    all.forEach(x => { const e = empOf(x); emps.set(e, (emps.get(e) || 0) + (isOpen(x) ? 1 : 0)); });
+    const sChip = (f, cls, label, cnt) => '<button type="button" class="fc ' + cls + '" data-s="' + f + '" aria-pressed="' + (boardStatus === f) + '">' + label + ' <b>' + cnt + '</b></button>';
+    const eChip = (e, label) => '<button type="button" class="fc all hb-emp" data-e="' + esc(e) + '" aria-pressed="' + (boardEmp === e) + '">' + esc(label) + '</button>';
+    app.innerHTML =
+      '<div class="pj-link" style="cursor:default">Project: <strong>' + esc(full.name) + '</strong>' +
+        (picked ? '<br>Client: <strong>' + esc((clients.find(c => c.key === picked) || { client: clientOf(full.last) }).client.name) + '</strong>' : '') + '</div>' +
+      '<div class="fc-row" id="hbStatus">' + sChip('open', 'op', 'Open', nOpen) + sChip('closed', 'ok', 'Closed', nClosed) + sChip('all', 'all', 'All', nOpen + nClosed) + '</div>' +
+      // Dec 7, 2026: a project with more than one client - pick whose hazards to see (each client's are kept apart).
+      (!picked && clients.length > 1 ? '<div class="fc-row hb-emps" id="hbCl">' +
+        '<button type="button" class="fc all hb-emp" data-c="" aria-pressed="' + !boardClient + '">All Clients</button>' +
+        clients.map(c => '<button type="button" class="fc all hb-emp" data-c="' + esc(c.key) + '" aria-pressed="' + (boardClient === c.key) + '">' +
+          esc(c.client.name) + (c.open ? ' (' + c.open + ')' : '') + '</button>').join('') + '</div>' : '') +
+      (emps.size > 1 ? '<div class="fc-row hb-emps" id="hbEmp">' + eChip('', 'All Employers') +
+        Array.from(emps.keys()).sort().map(e => eChip(e, e + (emps.get(e) ? ' (' + emps.get(e) + ')' : ''))).join('') + '</div>' : '') +
+      (shown.length
+        ? '<div class="hb-list">' + shown.map(card).join('') + '</div>'
+        : '<div class="empty"><p><strong>' + (boardStatus === 'open' ? 'No open hazards' : boardStatus === 'closed' ? 'No closed hazards' : 'No hazards') +
+            (boardEmp ? ' for ' + esc(boardEmp) : '') + '.</strong></p></div>');
+    showPhotos(app);
+    app.querySelectorAll('#hbStatus button').forEach(b => { b.onclick = () => { boardStatus = b.dataset.s; draw(); }; });
+    app.querySelectorAll('#hbEmp button').forEach(b => { b.onclick = () => { boardEmp = b.dataset.e; draw(); }; });
+    app.querySelectorAll('#hbCl button').forEach(b => { b.onclick = () => { boardClient = b.dataset.c; boardEmp = ''; renderBoard(pid); }; });
+    app.querySelectorAll('.hb-card').forEach(el => {
+      const x = all.find(y => y.h.id === el.dataset.h);
+      el.querySelector('.hb-view').onclick = () => go(hazardHash(x.v.id, x.h.id));
+      el.querySelector('.hb-pic').onclick = () => go(hazardHash(x.v.id, x.h.id));
+      const c = el.querySelector('.hb-close'); if (c) c.onclick = () => closeIt(x);
+      const u = el.querySelector('.hb-undo'); if (u) u.onclick = () => undoIt(x);
+    });
+  };
+  draw();
+  setActions([makeButton('Done', 'btn-primary', () => go('#/project/' + pid))]);
+}
+
 /* ---------- SCREEN: Follow Up - close open hazards from earlier visits (Dec 2, 2026) ----------
+   Dec 7, 2026: no longer opened - the Follow Up button and old #/project/.../followup links now open the Hazard Board.
+   Kept for now in case we go back.
    Reached from a project's "Follow Up" button. Lists every open hazard on the project (all visits),
    newest visit first. One tap on "Mark closed" sets the hazard to Closed on the visit where it was
    found and stamps today's date in its abatement note. Undo puts it back as it was. */
@@ -4731,7 +5097,7 @@ function renderFollowUp(pid, ck) {
             '<span class="fu-s">Found ' + esc(prettyDate(v.date)) + ' &middot; Visit ' + n + '</span></button>' +
           (done
             ? '<span class="fu-done">&#10003; Closed<button type="button" class="link-btn fu-undo">Undo</button></span>'
-            : '<button type="button" class="fu-close">&#10003; Mark closed</button>') +
+            : '<button type="button" class="fu-close">&#10003; Mark Closed</button>') +
         '</div>';
       }).join('') + '</div>';
     showPhotos(app);
@@ -5563,8 +5929,9 @@ function renderDetail(insp) {
   html += '<div style="margin-top:24px"><button type="button" class="btn btn-danger" id="delBtn">Delete Inspection</button></div>';
   app.innerHTML = html;
 
+  // Dec 7, 2026: tap a hazard row - its card pops up; swipe left/right for the next/previous hazard.
   app.querySelectorAll('.hz-row[data-hid]').forEach(r => {
-    r.onclick = () => go(hazardHash(insp.id, r.dataset.hid));
+    r.onclick = () => openHazardViewer(insp, r.dataset.hid);
   });
   showPhotos(app);   // fill in the hazard thumbnails
   if (pendingScroll) {   // opened from the menu: jump to that section
@@ -7234,6 +7601,151 @@ function signInSheetHtml(t) {
   '</div>';
 }
 
+
+/* =====================================================================
+   INSIGHTS (Dec 7, 2026)
+   One screen of fixed, simple charts from data already in the app - no setup,
+   no scores. Filters: date range chips and client. Print/PDF gives a 1-2 page
+   summary to hand a client. Counts only; the inspector decides what they mean.
+   ===================================================================== */
+let insRange = '3m';    // 'month' | '3m' | 'year' | 'all'
+let insClient = '';     // client key ('' = all clients)
+const INS_RANGES = [['month', 'This Month'], ['3m', '3 Months'], ['year', 'This Year'], ['all', 'All']];
+
+function insYmd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function insFromDate() {
+  const now = new Date();
+  if (insRange === 'month') return insYmd(new Date(now.getFullYear(), now.getMonth(), 1));
+  if (insRange === '3m') return insYmd(new Date(now.getFullYear(), now.getMonth() - 2, 1));
+  if (insRange === 'year') return now.getFullYear() + '-01-01';
+  return '';
+}
+// Who the hazard is attributed to (a sub client's visits: always that sub).
+function insEmployer(insp, h) {
+  return isSingleEmployer(insp) ? (clientOf(insp).name || 'Not attributed') : ((h.attributedTo || '').trim() || 'Not attributed');
+}
+// Everything the screen and the printout need, for the current filters.
+function insightsData() {
+  const from = insFromDate();
+  const inRange = d => !from || (d || '') >= from;
+  const visits = inspections.filter(i => inRange(i.date) && (!insClient || clientKey(i) === insClient));
+  const bump = (m, k, closed) => { const e = m.get(k) || { k, open: 0, closed: 0 }; if (closed) e.closed++; else e.open++; m.set(k, e); };
+  const byCat = new Map(), byEmp = new Map(), byStd = new Map(), byMonth = new Map();
+  let open = 0, closed = 0;
+  visits.forEach(i => (i.hazards || []).forEach(h => {
+    const c = h.status === 'corrected';
+    if (c) closed++; else open++;
+    bump(byCat, (h.interimCategory || '').trim() || 'Uncategorized', c);
+    bump(byEmp, insEmployer(i, h), c);
+    if ((h.standard || '').trim()) bump(byStd, h.standard.trim(), c);
+    bump(byMonth, (i.date || '').slice(0, 7), c);
+  }));
+  const sortDesc = m => Array.from(m.values()).sort((a, b) => (b.open + b.closed) - (a.open + a.closed) || a.k.localeCompare(b.k));
+  // Months to show: every month in the range (All: the months that have data, last 12).
+  let months = [];
+  if (from) {
+    const d = new Date(from + 'T00:00:00'), end = new Date();
+    while (d <= end) { months.push(insYmd(d).slice(0, 7)); d.setMonth(d.getMonth() + 1); }
+  } else months = Array.from(byMonth.keys()).filter(Boolean).sort().slice(-12);
+  // Toolbox talks: from site walks for this client. Training has no client, so it shows only for All Clients.
+  const talks = sheetsOf('talk').filter(t => inRange(t.date) && (!insClient || (t.inspectionId && findInspection(t.inspectionId) && clientKey(findInspection(t.inspectionId)) === insClient)));
+  const trains = insClient ? null : sheetsOf('training').filter(t => inRange(t.date));
+  return {
+    visits, open, closed, total: open + closed,
+    cats: sortDesc(byCat), emps: sortDesc(byEmp), stds: sortDesc(byStd).slice(0, 5),
+    months: months.map(m => byMonth.get(m) || { k: m, open: 0, closed: 0 }).map(e => Object.assign({}, e, { k: e.k })),
+    talks: talks.length, talkPeople: talks.reduce((n, t) => n + (t.attendees || []).length, 0),
+    trained: trains ? trains.reduce((n, t) => n + (t.attendees || []).length, 0) : null
+  };
+}
+function insRangeText() {
+  const from = insFromDate();
+  return from ? prettyDate(from) + ' – ' + prettyDate(todayISO()) : 'All dates';
+}
+function insClientName() {
+  const c = clientSummaries().find(x => x.key === insClient);
+  return c ? (c.c.name || 'No client set') : 'All Clients';
+}
+// Horizontal bars, red = open and green = closed, longest first.
+function insBars(rows) {
+  if (!rows.length) return '<div class="ins-none">Nothing found in this period.</div>';
+  const max = Math.max.apply(null, rows.map(r => r.open + r.closed)) || 1;
+  return rows.map(r => {
+    const n = r.open + r.closed;
+    return '<div class="ib-row"><div class="ib-lbl">' + esc(r.k) + '</div><div class="ib-line"><div class="ib-track">' +
+      (r.open ? '<span class="ib-op" style="width:' + (r.open / max * 100) + '%"></span>' : '') +
+      (r.closed ? '<span class="ib-ok" style="width:' + (r.closed / max * 100) + '%"></span>' : '') +
+      '</div><b>' + n + '</b></div></div>';
+  }).join('');
+}
+// Columns by month (stacked open on closed).
+function insMonths(rows) {
+  if (!rows.length) return '<div class="ins-none">Nothing found in this period.</div>';
+  const max = Math.max.apply(null, rows.map(r => r.open + r.closed)) || 1;
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return '<div class="im-wrap">' + rows.map(r => {
+    const n = r.open + r.closed;
+    return '<div class="im-col"><b>' + (n || '') + '</b><div class="im-bar">' +
+      (r.open ? '<span class="ib-op" style="height:' + (r.open / max * 100) + '%"></span>' : '') +
+      (r.closed ? '<span class="ib-ok" style="height:' + (r.closed / max * 100) + '%"></span>' : '') +
+      '</div><small>' + (r.k ? MON[+r.k.slice(5, 7) - 1] : '') + '</small></div>';
+  }).join('') + '</div>';
+}
+const INS_LEGEND = '<div class="ins-leg"><span><i class="ib-op"></i>Open</span><span><i class="ib-ok"></i>Closed</span></div>';
+function insTiles(d) {
+  const t = (n, l, cls) => '<div class="ins-t ' + (cls || '') + '"><b>' + n + '</b><span>' + l + '</span></div>';
+  return '<div class="ins-tiles">' + t(d.visits.length, 'Inspections') + t(d.total, 'Hazards Found') + t(d.open, 'Open', 'op') +
+    t(d.closed, 'Closed', 'ok') + t(d.talks, 'Toolbox Talks') + (d.trained === null ? t(d.talkPeople, 'Talk Sign-Ins') : t(d.trained, 'People Trained')) + '</div>';
+}
+function insSections(d) {
+  return '<div class="section-title">Open And Closed By Month</div><div class="card ins-card">' + insMonths(d.months) + INS_LEGEND + '</div>' +
+    '<div class="section-title">Hazards By Category</div><div class="card ins-card">' + insBars(d.cats) + INS_LEGEND + '</div>' +
+    '<div class="section-title">Hazards By Employer</div><div class="card ins-card">' + insBars(d.emps) + INS_LEGEND + '</div>' +
+    '<div class="section-title">Top 5 Standards Cited</div><div class="card ins-card">' + insBars(d.stds) + INS_LEGEND + '</div>';
+}
+
+function renderInsights() {
+  setBar('Insights', '#/');
+  const app = document.getElementById('app');
+  const clients = clientSummaries().slice().sort((a, b) => (a.c.name || '~').localeCompare(b.c.name || '~'));
+  if (!clients.some(c => c.key === insClient)) insClient = '';
+  const d = insightsData();
+  app.innerHTML =
+    '<div class="fc-row" id="insRange" style="margin-top:0">' + INS_RANGES.map(([v, l]) =>
+      '<button type="button" class="fc all" data-v="' + v + '" aria-pressed="' + (v === insRange) + '">' + l + '</button>').join('') + '</div>' +
+    '<label for="insClient">Client</label>' +
+    '<select id="insClient" class="in-client"><option value="">All Clients</option>' +
+      clients.map(c => '<option value="' + esc(c.key) + '"' + (c.key === insClient ? ' selected' : '') + '>' + esc(c.c.name || 'No client set') + '</option>').join('') + '</select>' +
+    '<div class="hint" style="margin-top:0">' + esc(insRangeText()) + '</div>' +
+    insTiles(d) +
+    (d.total ? insSections(d) : '<div class="empty"><p><strong>No hazards in this period.</strong></p><p>Try a longer range or All Clients.</p></div>');
+  document.querySelectorAll('#insRange button').forEach(b => { b.onclick = () => { insRange = b.dataset.v; renderInsights(); }; });
+  document.getElementById('insClient').onchange = e => { insClient = e.target.value; renderInsights(); };
+  setActions([makeButton('Print Summary', 'btn-primary', () => go('#/insights/print'))]);
+}
+
+function renderInsightsPrint() {
+  setBar('Print Summary', '#/insights');
+  const d = insightsData();
+  const co = loadCompany();
+  const app = document.getElementById('app');
+  app.innerHTML = '<div class="report ins-print" style="font-family:' + reportFontCss() + '">' +
+    '<h1 class="ins-h1">Safety Inspection Summary</h1>' +
+    '<table class="r-info"><tbody>' +
+      '<tr><td>Client</td><td>' + esc(insClientName()) + '</td></tr>' +
+      '<tr><td>Period</td><td>' + esc(insRangeText()) + '</td></tr>' +
+      '<tr><td>Prepared by</td><td>' + esc([co.consultantName, co.firmName].filter(Boolean).join(', ')) + '</td></tr>' +
+    '</tbody></table>' +
+    insTiles(d) + (d.total ? insSections(d) : '<p>No hazards were recorded in this period.</p>') +
+    '<p class="ins-note">Counts reflect conditions observed during inspections in this period only.</p>' +
+    '<div class="r-foot">Powered by' + (VCORE_WORDMARK_SRC.indexOf('data:image') === 0
+      ? '<img src="' + VCORE_WORDMARK_SRC + '" alt="VCORE">' : ' <strong>VCORE</strong>') + '</div></div>';
+  setActions([
+    makeButton('Back', 'btn-secondary', () => go('#/insights')),
+    makeButton('Print / Save PDF', 'btn-primary', () => window.print())
+  ]);
+}
+
 function renderTrainingPrint(t) {
   setBar('Print Sign-In Sheet', '#/train/' + t.id);
   const app = document.getElementById('app');
@@ -7533,10 +8045,13 @@ function render() {
 
   if (view === 'new') return renderForm(null, id || '');   // "#/new/<projectId>" = new visit for that project
   if (view === 'projects') return renderProjects();
+  if (view === 'project' && parts[2] === 'board') return renderBoard(id);
+  if (view === 'project' && parts[2] === 'followup') { boardStatus = 'open'; boardEmp = ''; boardClient = parts[3] ? decodeURIComponent(parts[3]) : ''; return location.replace('#/project/' + id + '/board'); }
   if (view === 'project') return parts[2] === 'followup' ? renderFollowUp(id, parts[3] ? decodeURIComponent(parts[3]) : '') : renderProject(id);
   if (view === 'settings') return renderSettings();
   if (view === 'backup') return renderBackup();
   if (view === 'inspections') return location.replace('#/projects');   // Dec 6, 2026: My Inspections folded into Projects
+  if (view === 'insights') return id === 'print' ? renderInsightsPrint() : renderInsights();
   if (view === 'trainings') return renderTrainingList('training');
   if (view === 'talks') return renderTrainingList('talk');
   if (view === 'talk' && id === 'new') return renderTrainingForm(null, parts[2] || '', 'talk');   // #/talk/new[/<inspId>]
