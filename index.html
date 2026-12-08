@@ -5766,21 +5766,26 @@ function parseCard(lines) {
   const out = { name: '', company: '', role: '', phone: '', email: '', note: '' };
   const all = lines.map(l => l.text).join('\n');
   const em = all.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i); if (em) out.email = em[0].toLowerCase();
-  const ph = all.match(/(?:\+?1[\s.-]?)?\(?(\d{3})\)?[\s.-]*(\d{3})[\s.-]*(\d{4})/); if (ph) out.phone = '(' + ph[1] + ') ' + ph[2] + '-' + ph[3];
+  const fixDigits = t => t.replace(/[0-9OoIlSB|][0-9OoIlSB|().\s-]{8,}[0-9OoIlSB|]/g, m => m.replace(/[Oo]/g, '0').replace(/[Il|]/g, '1').replace(/S/g, '5').replace(/B/g, '8'));
+  const ph = fixDigits(all).match(/(?:\+?1[\s.-]?)?\(?(\d{3})\)?[\s.-]*(\d{3})[\s.-]*(\d{4})/); if (ph) out.phone = '(' + ph[1] + ') ' + ph[2] + '-' + ph[3];
   const cand = lines.map(l => ({ t: l.text.replace(/[|_~*=]+/g, ' ').replace(/\s+/g, ' ').trim(), h: l.h }))
-    .filter(l => l.t.length > 1 && !/@|www\.|https?:|\.com\b/i.test(l.t) && !/\d{3}.?\d{3}.?\d{4}/.test(l.t));
+    .filter(l => l.t.length > 1 && !/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|www\.|https?:|\.com\b/i.test(l.t) && !/\d{3}.?\d{3}.?\d{4}/.test(l.t));
   const roleL = cand.find(l => CARD_TITLES.test(l.t) && l.t.split(' ').length <= 5);
   if (roleL) out.role = roleL.t;
   const coL = cand.find(l => CARD_CO.test(l.t) && l !== roleL) ||
               cand.filter(l => l !== roleL).sort((a, b) => b.h - a.h)[0];   // else: the biggest text
   if (coL) out.company = coL.t;
-  const nameL = cand.find(l => l !== coL && l !== roleL && /^[A-Z][a-zA-Z'.-]+(\s+[A-Z][a-zA-Z'.-]*){1,3}$/.test(l.t) && !CARD_CO.test(l.t) && !/\d/.test(l.t));
-  if (nameL) {
-    // Drop stray letters the reader adds at the end (e.g. "Marcelo Acosta AL TY" -> "Marcelo Acosta").
-    const w = nameL.t.split(' ');
-    while (w.length > 2 && /^[A-Z]{1,3}\.?$/.test(w[w.length - 1])) w.pop();
-    out.name = w.join(' ');
-  }
+  // Name: the first line that starts with 2-3 capitalized words ("Marcelo Acosta"), ignoring stray
+  // marks the reader picks up after it (e.g. "Marcelo Acosta THERA ® A"). An all-caps name works too.
+  const nameOf = t => {
+    const w = t.split(' ');
+    if (w.length >= 2 && w.length <= 3 && w.every(x => /^[A-Z][A-Z'.-]+$/.test(x))) return w.map(x => x[0] + x.slice(1).toLowerCase()).join(' ');
+    const lead = [];
+    for (const x of w) { if (/^[A-Z][a-z'.-]+$/.test(x) && lead.length < 3 && !(lead.length >= 2 && x.length <= 2)) lead.push(x); else break; }
+    return lead.length >= 2 ? lead.join(' ') : '';
+  };
+  const nameL = cand.find(l => l !== coL && l !== roleL && !CARD_CO.test(l.t) && nameOf(l.t));
+  if (nameL) out.name = nameOf(nameL.t);
   const rest = cand.filter(l => l !== coL && l !== roleL && l !== nameL && /[a-z]{3}/i.test(l.t)).map(l => l.t);
   out.note = rest.join(' · ');
   return out;
@@ -5804,17 +5809,19 @@ function scanCardInto(box, f) {
       const img = new Image();
       await new Promise((ok, fail) => { img.onload = ok; img.onerror = fail; img.src = URL.createObjectURL(file); });
       const worker = await loadOcr();
-      // Try the card upright, then turned both ways; keep the reading the reader is most sure of.
-      let best = null;
-      for (const deg of [0, 90, 270]) {
-        const r = await worker.recognize(cardCanvas(img, deg));
-        const d = r.data;
-        if (!best || d.confidence > best.confidence) best = d;
-        if (d.confidence >= 70) break;
+      // Try the card all four ways round (phones save photos sideways or upside down) and keep the
+      // reading that finds the most contact details; the reader's own confidence breaks ties.
+      const linesOf = d => (d.lines || []).map(l => ({ text: l.text.trim(), h: l.bbox ? l.bbox.y1 - l.bbox.y0 : 0 })).filter(l => l.text);
+      const score = c => (c.email ? 3 : 0) + (c.phone ? 3 : 0) + (c.name ? 2 : 0) + (c.company ? 1 : 0);
+      let c = null, best = -1;
+      for (const deg of [0, 90, 270, 180]) {
+        const d = (await worker.recognize(cardCanvas(img, deg))).data;
+        const got = parseCard(linesOf(d));
+        const sc = score(got) + (d.confidence || 0) / 1000;
+        if (sc > best) { best = sc; c = got; }
+        if (got.email && got.phone && got.name) break;   // good enough - stop early
       }
       URL.revokeObjectURL(img.src);
-      const lines = (best.lines || []).map(l => ({ text: l.text.trim(), h: l.bbox ? l.bbox.y1 - l.bbox.y0 : 0 })).filter(l => l.text);
-      const c = parseCard(lines);
       const put = (el, v) => { if (el && v) { el.value = v; el.classList.add('scan-filled'); el.dispatchEvent(new Event('input', { bubbles: true })); } };
       put(box.querySelector(f.name), c.name);
       put(box.querySelector(f.phone), c.phone);
