@@ -1314,7 +1314,7 @@ body.hv-on { overflow: hidden; }
 @keyframes hvInR { from { transform: translateX(40%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes hvInL { from { transform: translateX(-40%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes hvBump { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
-.hv-pic { height: 33vh; max-height: 315px; cursor: default; }   /* Dec 8, 2026: 25% shorter (was 44vh, max 420px) */
+.hv-pic { height: 44vh; max-height: 420px; cursor: default; }   /* Dec 8, 2026 (Aldo): back to the full-size wide photo */
 .hv-card:not(:has(.hv-pic img)) .hv-pic { height: 56px; }
 .hv-thumbs { display: flex; gap: 8px; padding: 8px 12px 0; }
 .hv-thumbs img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 3px solid transparent; cursor: pointer; }
@@ -1530,9 +1530,11 @@ html body .dr-panel .dr-srow[data-f="all"], html body .dr-panel .dr-srow[data-f=
 html.dark body .dr-panel .dr-srow[data-f="all"], html.dark body .dr-panel .dr-srow[data-f="open"] { border-top-color: #2a3245 !important; }
 html body .dr-panel .dr-item.dr-item.dr-item[data-k="home"] { border-top: 1px solid var(--border, #dde3ee) !important; }
 html.dark body .dr-panel .dr-item.dr-item.dr-item[data-k="home"] { border-top-color: #2a3245 !important; }
-/* Dec 8, 2026 (Aldo): show the whole photo on the hazard card (no cutting off); empty sides stay a soft gray */
-.hv-pic img { object-fit: contain !important; background: #e9edf5; }
-html.dark .hv-pic img { background: #1c2333; }
+html body .hv-card:not(:has(.hv-pic img)) .hv-pic { height: 56px !important; display: block; }
+#lightbox { z-index: 2000 !important; overflow: hidden; touch-action: none; background: #000 !important; }
+#lightbox img { transform-origin: center center; will-change: transform; user-select: none; -webkit-user-select: none; }
+#lightbox .lb-tip { position: absolute; left: 0; right: 0; bottom: calc(18px + env(safe-area-inset-bottom)); text-align: center; color: #ccd3e0; font-size: 15px; pointer-events: none; }
+.hv-pic img { cursor: zoom-in; }
 </style>
 </head>
 <body>
@@ -2680,18 +2682,70 @@ function cleanUpPhotos() {
   allPhotoIds().then(ids => deletePhotos(ids.filter(id => !used.has(id)))).catch(() => {});
 }
 
-/* Full-screen view of one photo. */
+/* Full-screen view of one photo (Dec 8, 2026: pinch with two fingers to zoom in and out,
+   drag with one finger to move around a zoomed photo, double-tap to zoom in or back out).
+   Close with the Close button or the phone's Back button. */
 function openLightbox(id) {
-  photoUrl(id).then(url => {
-    if (!url) return;
-    const box = document.createElement('div');
-    box.id = 'lightbox';
-    box.innerHTML = '<img alt="Photo"><button type="button">Close</button>';
-    box.querySelector('img').src = url;
-    box.onclick = () => box.remove();
-    document.body.appendChild(box);
-  });
+  photoUrl(id).then(url => { if (url) openLightboxSrc(url); });
 }
+function openLightboxSrc(url) {
+  closeLightbox(true);
+  const box = document.createElement('div');
+  box.id = 'lightbox';
+  box.innerHTML = '<img alt="Photo" draggable="false"><button type="button">Close</button><div class="lb-tip">Pinch to zoom &middot; double-tap to zoom in or out</div>';
+  const img = box.querySelector('img');
+  img.src = url;
+  document.body.appendChild(box);
+  history.pushState({ lb: 1 }, '');   // phone Back closes the photo, not the screen under it
+  let sc = 1, tx = 0, ty = 0;           // zoom and position
+  const draw = () => { img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + sc + ')'; };
+  const clamp = () => {
+    sc = Math.min(5, Math.max(1, sc));
+    if (sc === 1) { tx = 0; ty = 0; return; }
+    const r = img.getBoundingClientRect(), w = r.width / sc, h = r.height / sc;   // unzoomed size
+    const mx = Math.max(0, (w * sc - window.innerWidth) / 2), my = Math.max(0, (h * sc - window.innerHeight) / 2);
+    tx = Math.min(mx, Math.max(-mx, tx)); ty = Math.min(my, Math.max(-my, ty));
+  };
+  let start = null, lastTap = 0;
+  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  box.addEventListener('touchstart', e => {
+    if (e.target.tagName === 'BUTTON') return;
+    const t = e.touches;
+    if (t.length === 2) start = { d: dist(t), sc, tx, ty, cx: (t[0].clientX + t[1].clientX) / 2, cy: (t[0].clientY + t[1].clientY) / 2 };
+    else if (t.length === 1) {
+      const now = Date.now();
+      if (now - lastTap < 300) {   // double-tap
+        if (sc > 1) { sc = 1; tx = 0; ty = 0; }
+        else { sc = 2.5; tx = (window.innerWidth / 2 - t[0].clientX) * 1.5; ty = (window.innerHeight / 2 - t[0].clientY) * 1.5; clamp(); }
+        img.style.transition = 'transform .2s'; draw(); setTimeout(() => img.style.transition = '', 220);
+        lastTap = 0; start = null; return;
+      }
+      lastTap = now;
+      start = { x: t[0].clientX, y: t[0].clientY, tx, ty };
+    }
+  }, { passive: true });
+  box.addEventListener('touchmove', e => {
+    if (!start) return;
+    e.preventDefault();
+    const t = e.touches;
+    if (t.length === 2 && start.d) {
+      const cx = (t[0].clientX + t[1].clientX) / 2, cy = (t[0].clientY + t[1].clientY) / 2;
+      sc = start.sc * dist(t) / start.d;
+      tx = start.tx + (cx - start.cx); ty = start.ty + (cy - start.cy);
+    } else if (t.length === 1 && start.x !== undefined && sc > 1) {
+      tx = start.tx + t[0].clientX - start.x; ty = start.ty + t[0].clientY - start.y;
+    } else return;
+    clamp(); draw();
+  }, { passive: false });
+  box.addEventListener('touchend', e => { if (!e.touches.length) start = null; else if (e.touches.length === 1) start = { x: e.touches[0].clientX, y: e.touches[0].clientY, tx, ty }; });
+  box.addEventListener('wheel', e => { e.preventDefault(); sc *= e.deltaY < 0 ? 1.15 : 1 / 1.15; clamp(); draw(); }, { passive: false });   // computer mouse
+  box.querySelector('button').onclick = () => history.back();
+}
+function closeLightbox(silent) {
+  const b = document.getElementById('lightbox');
+  if (b) b.remove();
+}
+window.addEventListener('popstate', () => { if (document.getElementById('lightbox')) closeLightbox(); });
 
 /* =====================================================================
    2. SMALL HELPERS
@@ -5257,6 +5311,8 @@ function hvWire(item, k) {
       item.querySelectorAll('.hv-thumbs img').forEach(o => o.classList.toggle('on', o === t));
     };
   });
+  const big = item.querySelector('.hv-pic img');
+  if (big) big.onclick = () => openLightboxSrc(big.src);   // Dec 8, 2026: tap the photo to open it full screen and zoom
   const c = item.querySelector('.hb-close'); if (c) c.onclick = () => hvClose(k);
   const w = item.querySelector('.hb-view');
   if (w) w.onclick = () => {   // open this hazard's full write-up
@@ -5321,7 +5377,7 @@ function closeHazardViewer(keepHistory, leaving) {
   hvState = null;
   if (!leaving) { render(); window.scrollTo(0, y); }
 }
-window.addEventListener('popstate', () => { if (hvState) closeHazardViewer(true); });
+window.addEventListener('popstate', () => { if (hvState && !(history.state && history.state.hv)) closeHazardViewer(true); });   // Back from a full-screen photo keeps the cards open
 window.addEventListener('hashchange', () => { if (hvState) closeHazardViewer(true, true); });
 document.addEventListener('keydown', e => {
   if (!hvState) return;
