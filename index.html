@@ -1535,6 +1535,15 @@ html body .hv-card:not(:has(.hv-pic img)) .hv-pic { height: 56px !important; dis
 #lightbox img { transform-origin: center center; will-change: transform; user-select: none; -webkit-user-select: none; }
 #lightbox .lb-tip { position: absolute; left: 0; right: 0; bottom: calc(18px + env(safe-area-inset-bottom)); text-align: center; color: #ccd3e0; font-size: 15px; pointer-events: none; }
 .hv-pic img { cursor: zoom-in; }
+/* Dec 8, 2026: plain hazard rows and plain board header */
+.hb-proj { margin: 4px 2px 0; } .hb-proj b { display: block; font-size: 20px; } .hb-proj span { display: block; font-size: 15px; color: var(--muted); margin-top: 2px; }
+html body .card.hz-list, html.dark body .card.hz-list.hz-list { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+html body .hz-list > .hz-row.hz-plain, html.dark body .hz-list > .hz-row.hz-plain, html body .hz-list > .hz-row.hz-plain:nth-of-type(n) {
+  background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--border, #dde3ee) !important; border-radius: 0 !important;
+  box-shadow: none !important; margin: 0 !important; padding: 16px 2px !important; gap: 12px; }
+html.dark body .hz-list > .hz-row.hz-plain { border-bottom-color: #2a3245 !important; }
+.hz-plain .hz-t { font-size: 20px !important; font-weight: 700 !important; }
+.hz-plain .hz-warn { display: inline-block; margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -5174,13 +5183,12 @@ function hazardRowHtml(insp, h, n, extra) {
   const title = interimHeading(h) || h.standard || 'Hazard item';
   const sub = [isSingleEmployer(insp) ? '' : h.attributedTo, h.standard].filter(v => (v || '').trim()).map(esc).join(' &middot; ');
   const first = (h.photos || [])[0];
-  return '<button type="button" class="hz-row" data-iid="' + esc(insp.id) + '" data-hid="' + esc(h.id) + '">' +
-    (done ? ICON_OK : ICON_OPEN) +
+  // Dec 8, 2026 (Aldo): plain row like the Projects list - bold title, colored dot with Open/Closed, employer and standard.
+  return '<button type="button" class="hz-row hz-plain" data-iid="' + esc(insp.id) + '" data-hid="' + esc(h.id) + '">' +
     '<span class="hz-txt"><span class="hz-t">' + n + '. ' + esc(title) + '</span>' +
-      (sub ? '<span class="hz-s">' + sub + '</span>' : '') +
-      '<span class="hz-meta"><span class="hz-badge ' + (done ? 'ok' : 'op') + '">' + (done ? 'Hazard Closed' : 'Hazard Open') + '</span>' +
-      (extra ? '<span class="hz-warn">' + esc(extra) + '</span>' : '') +
-      (missing ? '<span class="hz-warn">' + missing + ' to finish</span>' : '') + '</span></span>' +
+      '<span class="dl"><span class="dl-dot ' + (done ? 'ok' : 'op') + '"></span>' + (done ? 'Closed' : 'Open') + (extra ? ' &middot; ' + esc(extra) : '') + '</span>' +
+      (sub ? '<span class="pp-c">' + sub + '</span>' : '') +
+      (missing ? '<span class="hz-warn">' + missing + ' to finish</span>' : '') + '</span>' +
     (first ? '<span class="hz-thw"><img class="hz-th" data-photo="' + esc(first) + '" alt="">' +
         ((h.photos || []).length > 1 ? '<span class="hz-phn" aria-label="' + h.photos.length + ' photos">' + h.photos.length + '</span>' : '') + '</span>'
       : '<span class="hz-th hz-noph" aria-hidden="true">No<br>photo</span>') +
@@ -5531,31 +5539,38 @@ function renderBoard(pid) {
     all.forEach(x => { const e = empOf(x); emps.set(e, (emps.get(e) || 0) + (isOpen(x) ? 1 : 0)); });
     const sChip = (f, cls, label, cnt) => '<button type="button" class="fc ' + cls + '" data-s="' + f + '" aria-pressed="' + (boardStatus === f) + '">' + label + ' <b>' + cnt + '</b></button>';
     const eChip = (e, label) => '<button type="button" class="fc all hb-emp" data-e="' + esc(e) + '" aria-pressed="' + (boardEmp === e) + '">' + esc(label) + '</button>';
+    // Dec 8, 2026 (Aldo): plain style like Projects - project name, drop-down chips, count line, plain rows.
+    const STAT = { open: 'Open', closed: 'Closed', all: 'All' };
+    const clName = boardClient ? (clients.find(c => c.key === boardClient) || { client: {} }).client.name : '';
+    const pickedName = picked ? (clients.find(c => c.key === picked) || { client: clientOf(full.last) }).client.name : '';
+    const dd = (id, label, active) => '<button type="button" class="fc dd-chip' + (active ? ' act' : '') + '" id="' + id + '">' + esc(label) + ' <small>&#9662;</small></button>';
     app.innerHTML =
-      '<div class="pj-link" style="cursor:default">Project: <strong>' + esc(full.name) + '</strong>' +
-        (picked ? '<br>Client: <strong>' + esc((clients.find(c => c.key === picked) || { client: clientOf(full.last) }).client.name) + '</strong>' : '') + '</div>' +
-      '<div class="fc-row" id="hbStatus">' + sChip('open', 'op', 'Open', nOpen) + sChip('closed', 'ok', 'Closed', nClosed) + sChip('all', 'all', 'All', nOpen + nClosed) + '</div>' +
-      // Dec 7, 2026: a project with more than one client - pick whose hazards to see (each client's are kept apart).
-      (!picked && clients.length > 1 ? '<div class="fc-row hb-emps" id="hbCl">' +
-        '<button type="button" class="fc all hb-emp" data-c="" aria-pressed="' + !boardClient + '">All Clients</button>' +
-        clients.map(c => '<button type="button" class="fc all hb-emp" data-c="' + esc(c.key) + '" aria-pressed="' + (boardClient === c.key) + '">' +
-          esc(c.client.name) + (c.open ? ' (' + c.open + ')' : '') + '</button>').join('') + '</div>' : '') +
-      (emps.size > 1 ? '<div class="fc-row hb-emps" id="hbEmp">' + eChip('', 'All Employers') +
-        Array.from(emps.keys()).sort().map(e => eChip(e, e + (emps.get(e) ? ' (' + emps.get(e) + ')' : ''))).join('') + '</div>' : '') +
+      '<div class="hb-proj"><b>' + esc(full.name) + '</b>' + (pickedName ? '<span>Client: ' + esc(pickedName) + '</span>' : '') + '</div>' +
+      '<div class="fc-row dd-row">' +
+        dd('hbStatus', 'Status: ' + STAT[boardStatus], boardStatus !== 'all') +
+        (emps.size > 1 ? dd('hbEmp', boardEmp || 'Employer', !!boardEmp) : '') +
+        (!picked && clients.length > 1 ? dd('hbCl', clName || 'Client', !!boardClient) : '') + '</div>' +
+      '<div class="pj-count"><b>' + shown.length + ' hazard' + (shown.length === 1 ? '' : 's') + '</b></div>' +
       (shown.length
         // Dec 7, 2026 (Aldo): same compact list as the inspection screen; tap a hazard for its card, then swipe.
         ? '<div class="card hz-list">' + shown.map(x => hazardRowHtml(x.v, x.h, x.k, multi ? 'Visit ' + x.n : '')).join('') + '</div>'
         : '<div class="empty"><p><strong>' + (boardStatus === 'open' ? 'No open hazards' : boardStatus === 'closed' ? 'No closed hazards' : 'No hazards') +
             (boardEmp ? ' for ' + esc(boardEmp) : '') + '.</strong></p></div>');
     showPhotos(app);
-    app.querySelectorAll('#hbStatus button').forEach(b => { b.onclick = () => { boardStatus = b.dataset.s; draw(); }; });
-    app.querySelectorAll('#hbEmp button').forEach(b => { b.onclick = () => { boardEmp = b.dataset.e; draw(); }; });
-    app.querySelectorAll('#hbCl button').forEach(b => { b.onclick = () => { boardClient = b.dataset.c; boardEmp = ''; renderBoard(pid); }; });
+    document.getElementById('hbStatus').onclick = e => openDropdown(e.currentTarget, [
+      { v: 'open', label: 'Open', dot: 'op', n: nOpen }, { v: 'closed', label: 'Closed', dot: 'ok', n: nClosed },
+      { v: 'all', label: 'All', dot: 'nv', n: nOpen + nClosed }], boardStatus, v => { boardStatus = v; draw(); });
+    const he = document.getElementById('hbEmp');
+    if (he) he.onclick = e => openDropdown(e.currentTarget, [{ v: '', label: 'All Employers' }].concat(
+      Array.from(emps.keys()).sort().map(x => ({ v: x, label: x, n: emps.get(x) || undefined }))), boardEmp, v => { boardEmp = v; draw(); });
+    const hc = document.getElementById('hbCl');
+    if (hc) hc.onclick = e => openDropdown(e.currentTarget, [{ v: '', label: 'All Clients' }].concat(
+      clients.map(c => ({ v: c.key, label: c.client.name || 'No client set', n: c.open || undefined }))), boardClient, v => { boardClient = v; boardEmp = ''; renderBoard(pid); });
     const items = shown.map(x => ({ insp: x.v, h: x.h, n: x.k }));
     app.querySelectorAll('.hz-row[data-hid]').forEach((r, k) => { r.onclick = () => openHazardViewerItems(items, k); });
   };
   draw();
-  setActions([makeButton('Done', 'btn-primary', () => go('#/project/' + pid))]);
+  setActions([]);   // Dec 8, 2026: no Done button - the phone's Back button or the Home icon
 }
 
 /* ---------- SCREEN: Follow Up - close open hazards from earlier visits (Dec 2, 2026) ----------
