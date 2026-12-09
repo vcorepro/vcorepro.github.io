@@ -1314,7 +1314,7 @@ body.hv-on { overflow: hidden; }
 @keyframes hvInR { from { transform: translateX(40%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes hvInL { from { transform: translateX(-40%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes hvBump { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
-.hv-pic { height: 44vh; max-height: 420px; cursor: default; }
+.hv-pic { height: 33vh; max-height: 315px; cursor: default; }   /* Dec 8, 2026: 25% shorter (was 44vh, max 420px) */
 .hv-card:not(:has(.hv-pic img)) .hv-pic { height: 56px; }
 .hv-thumbs { display: flex; gap: 8px; padding: 8px 12px 0; }
 .hv-thumbs img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 3px solid transparent; cursor: pointer; }
@@ -1459,6 +1459,51 @@ header.bar #backBtn { order: 0 !important; margin-left: -4px !important; margin-
 .hv-item.bump { animation: hvBump .25s ease; }
 .hv-item.in-r { animation: hvInR .22s ease-out; } .hv-item.in-l { animation: hvInL .22s ease-out; }
 .hv-stage { overflow-x: hidden; }
+/* Dec 8, 2026: plain lists (no boxes or stripes), search pill, drop-down chips, bottom tab bar */
+.card.in-list > .in-row, .card.in-list > .in-row.alt, .card.in-list > .in-row:nth-of-type(even), .card.in-list > .in-row + .in-row,
+html.dark .card.in-list > .in-row, html.dark .card.in-list > .in-row.alt, html.dark .card.in-list > .in-row:nth-of-type(even) {
+  background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--border, #dde3ee) !important; border-radius: 0 !important;
+  margin: 0 !important; padding: 16px 2px !important; box-shadow: none !important; }
+html.dark .card.in-list > .in-row { border-bottom-color: #2a3245 !important; }
+.card.in-list > .in-row .pj-badge, .card.in-list > .in-row .row-chev { display: none !important; }
+.card.in-list > .in-row .in-t { font-size: 20px; font-weight: 700; }
+.pp-a, .pp-c { display: block; font-size: 15px; color: var(--muted); margin-top: 2px; }
+.dl { display: flex; align-items: center; gap: 7px; font-size: 16px; margin: 4px 0 1px; color: var(--text); }
+.dl-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: #000232; }
+.dl-dot.op { background: #c0261c; } .dl-dot.ok { background: #1f8a4c; } .dl-dot.nh { background: #F2C200; }
+html.dark .dl-dot.op { background: #ff6b5e; } html.dark .dl-dot.ok { background: #4ad48a; } html.dark .dl-dot.nv { background: #7fa2ff; }
+.srch { display: flex; align-items: center; gap: 10px; background: #e9edf5; border-radius: 999px; padding: 4px 18px; margin: 4px 0 0; }
+.srch svg { width: 22px; height: 22px; stroke: #333; fill: none; stroke-width: 2; flex: none; }
+.srch input { flex: 1; border: 0 !important; background: transparent !important; box-shadow: none !important; font-size: 18px; padding: 12px 0 !important; min-height: 0 !important; outline: none; }
+html.dark .srch { background: #1c2333; } html.dark .srch svg { stroke: #c9d1e4; } html.dark .srch input { color: #e6e9f2; }
+.dd-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-top: 12px; }
+.dd-row .fc { flex: none; background: #e9edf5; border: 0; color: var(--text); font-weight: 700; }
+.dd-row .fc small { font-size: 12px; }
+.dd-row .fc.dd-all[aria-pressed="true"], .dd-row .fc.act { background: var(--navy); color: #fff; }
+html.dark .dd-row .fc { background: #1c2333; color: #e6e9f2; } html.dark .dd-row .fc.dd-all[aria-pressed="true"], html.dark .dd-row .fc.act { background: #2966ff; color: #fff; }
+.pj-count { display: flex; align-items: center; justify-content: space-between; margin: 10px 2px 2px; font-size: 16px; }
+.pj-sort { font-size: 16px; font-weight: 700; color: var(--text) !important; }
+.dd-pop { position: absolute; z-index: 120; min-width: 230px; max-width: 320px; max-height: 60vh; overflow-y: auto; background: var(--card, #fff);
+  border: 1px solid var(--border, #dde3ee); border-radius: 14px; box-shadow: 0 10px 28px rgba(0,0,0,.2); padding: 6px; }
+.dd-pop button { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: transparent; font: inherit; font-size: 17px; color: var(--text);
+  padding: 12px; border-radius: 10px; text-align: left; cursor: pointer; }
+.dd-pop button span:not(.dl-dot) { flex: 1; } .dd-pop button b { color: var(--muted); font-weight: 600; }
+.dd-pop button.on { background: #e8eeff; font-weight: 700; }
+html.dark .dd-pop { background: #161b29; border-color: #2a3245; } html.dark .dd-pop button { color: #e6e9f2; } html.dark .dd-pop button.on { background: #1f2a4a; }
+.tabbar { position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 60; display: flex; justify-content: space-around;
+  background: rgba(255,255,255,.97); border: 1px solid var(--border, #dde3ee); border-radius: 24px; padding: 6px 4px; box-shadow: 0 4px 18px rgba(0,0,0,.14); }
+.tabbar button { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600;
+  color: #333; padding: 6px 8px; border-radius: 16px; min-width: 58px; cursor: pointer; }
+.tabbar button svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.tabbar button.on { background: #e8eeff; color: var(--navy); }
+html.dark .tabbar { background: rgba(22,27,41,.97); border-color: #2a3245; } html.dark .tabbar button { color: #c9d1e4; } html.dark .tabbar button.on { background: #1f2a4a; color: #fff; }
+body.has-tabs main, body.has-tabs #app { padding-bottom: 110px !important; }
+body.has-tabs .action-bar { bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+body.has-tabs #menuBtn { display: none !important; }
+label.srch input#pjSearch, html.dark label.srch input#pjSearch { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; outline: none !important; padding: 12px 0 !important; min-height: 0 !important; }
+.card.in-list, html.dark body .card.in-list.in-list.in-list { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+.pj-sort small, .dd-row .fc small { margin-left: 3px; }
+html body .card.in-list > button.in-row, html.dark body .card.in-list > button.in-row, html.dark body .card.in-list > button.in-row:nth-of-type(n) { background: transparent !important; background-image: none !important; box-shadow: none !important; }
 </style>
 </head>
 <body>
@@ -4729,6 +4774,66 @@ function projectList() {
 
 // Dec 6, 2026: one status oval used everywhere (Aldo's wording and colors):
 //   Hazards Open = red, Hazards Closed = green (all found hazards corrected), No Hazards = yellow.
+/* ---------- Plain list style + bottom tab bar (Dec 8, 2026) ----------
+   Lists are plain text rows with thin lines between them (no boxes or stripes): bold name, gray address,
+   a colored dot with the counts (red = hazards open, green = all closed, yellow = no hazards), then the client. */
+function dotLine(open, closed, rest) {
+  const cls = open ? 'op' : closed ? 'ok' : 'nh';
+  const parts = [];
+  if (open) parts.push(open + ' open');
+  if (closed) parts.push(closed + ' closed');
+  if (!open && !closed) parts.push('No hazards');
+  return '<span class="dl"><span class="dl-dot ' + cls + '"></span>' + parts.concat(rest || []).filter(Boolean).join(' &middot; ') + '</span>';
+}
+// A small drop-down list under a chip. options: [{ v, label, dot?, n? }]
+function openDropdown(anchor, options, current, onPick) {
+  closeDropdown();
+  const dd = document.createElement('div');
+  dd.className = 'dd-pop'; dd.id = 'ddPop';
+  dd.innerHTML = options.map(o => '<button type="button" data-v="' + esc(o.v) + '" class="' + (o.v === current ? 'on' : '') + '">' +
+    (o.dot ? '<span class="dl-dot ' + o.dot + '"></span>' : '') + '<span>' + esc(o.label) + '</span>' +
+    (o.n !== undefined ? '<b>' + o.n + '</b>' : '') + '</button>').join('');
+  document.body.appendChild(dd);
+  const r = anchor.getBoundingClientRect();
+  dd.style.top = Math.round(r.bottom + window.scrollY + 6) + 'px';
+  dd.style.left = Math.round(Math.max(10, Math.min(r.left, window.innerWidth - dd.offsetWidth - 10))) + 'px';
+  dd.querySelectorAll('button').forEach(b => { b.onclick = e => { e.stopPropagation(); closeDropdown(); onPick(b.dataset.v); }; });
+  setTimeout(() => document.addEventListener('click', closeDropdown), 0);
+}
+function closeDropdown() { document.removeEventListener('click', closeDropdown); const d = document.getElementById('ddPop'); if (d) d.remove(); }
+window.addEventListener('hashchange', closeDropdown);
+
+// Bottom tab bar on the main screens: Home, Projects, Hazards, Insights, Menu.
+const TAB_VIEWS = { '': 'home', projects: 'projects', summary: 'hazards', insights: 'insights', talks: 'menu', trainings: 'menu' };
+function updateTabbar(view, id) {
+  let bar = document.getElementById('tabbar');
+  const show = setupComplete() && Object.prototype.hasOwnProperty.call(TAB_VIEWS, view) && !(view === 'insights' && id === 'print');
+  document.body.classList.toggle('has-tabs', show);
+  if (!show) { if (bar) bar.hidden = true; return; }
+  if (!bar) {
+    bar = document.createElement('nav');
+    bar.id = 'tabbar'; bar.className = 'tabbar'; bar.setAttribute('aria-label', 'Main');
+    const t = (k, label, svg) => '<button type="button" data-t="' + k + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + svg + '</svg><span>' + label + '</span></button>';
+    bar.innerHTML =
+      t('home', 'Home', '<path d="M4 11l8-7 8 7v9H4z"/>') +
+      t('projects', 'Projects', '<path d="M5 20V8h6v12M11 20V4h8v16M3 20h18"/>') +
+      t('hazards', 'Hazards', '<path d="M12 3.5L22 20H2z"/><path d="M12 10v4.5M12 17.2v.1"/>') +
+      t('insights', 'Insights', '<path d="M5 20v-8M10 20V6M15 20v-9M20 20V9"/>') +
+      t('menu', 'Menu', '<path d="M4 7h16M4 12h16M4 17h16"/>');
+    document.body.appendChild(bar);
+    bar.querySelectorAll('button').forEach(b => b.onclick = () => {
+      const k = b.dataset.t;
+      if (k === 'menu') return openMenu();
+      const to = { home: '#/', projects: '#/projects', hazards: '#/summary/open', insights: '#/insights' }[k];
+      if (k === 'projects') { pjClientPick = ''; }
+      if (location.hash === to || (to === '#/' && !location.hash)) render(); else go(to);
+    });
+  }
+  bar.hidden = false;
+  const on = view === 'summary' ? (id === 'open' || !id ? 'hazards' : 'home') : TAB_VIEWS[view];
+  bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === on && on !== 'menu'));
+}
+
 function statusPill(open, total) {
   return open ? '<span class="in-st op">Hazards Open</span>'
     : total ? '<span class="in-st ok">Hazards Closed</span>' : '<span class="in-st nh">No Hazards</span>';
@@ -4748,6 +4853,17 @@ function projectStatusOld(p) {
 // Dec 6, 2026 layout: name gets the full width; the status sits on the line under it
 // ("1 open" red outline, or plain gray "No hazards"), then visits and a short date; a > arrow on the right.
 // rightHtml (optional) replaces the arrow, e.g. "New visit >" in the start panel.
+// Dec 8, 2026 (Aldo): plain row - name, address, dot line with counts, client.
+function projectRowPlain(p) {
+  const cls = [...new Set(p.visits.map(v => clientOf(v).name).filter(Boolean))];
+  return '<button type="button" class="in-row pj-row pj-plain" data-pid="' + esc(p.id) + '" data-last="' + esc(p.lastDate) + '" data-search="' +
+      esc(projKey(p.name + ' ' + p.address + ' ' + p.gc + ' ' + cls.join(' '))) + '">' +
+    '<span class="in-txt"><span class="in-t">' + esc(p.name) + '</span>' +
+      (p.address ? '<span class="pp-a">' + esc(p.address) + '</span>' : '') +
+      dotLine(p.open, p.closed, [p.visits.length + ' visit' + (p.visits.length === 1 ? '' : 's'), p.lastDate ? esc(shortDate(p.lastDate)) : '']) +
+      (cls.length ? '<span class="pp-c">Client: ' + esc(cls.join(', ')) + '</span>' : '') +
+    '</span></button>';
+}
 function projectRow(p, rightHtml) {
   return '<button type="button" class="in-row pj-row" data-pid="' + esc(p.id) + '" data-search="' +
       esc(projKey(p.name + ' ' + p.address + ' ' + p.gc + ' ' + p.visits.map(v => clientOf(v).name).join(' '))) + '">' +
@@ -4828,79 +4944,83 @@ function clientRow(e) {
       (e.lastDate ? ' &middot; ' + esc(shortDate(e.lastDate)) : '') + '</span></span></span>' +
     '<span class="row-chev" aria-hidden="true">&rsaquo;</span></button>';
 }
+let pjDate = 'any', pjSort = 'oldopen';   // Dec 8, 2026: Date filter and sort on the Projects screen
 function renderProjects() {
   setBar('Projects', '#/');
   const app = document.getElementById('app');
   const clients = clientSummaries();
   if (!clients.some(c => c.key === pjClientPick)) pjClientPick = '';
-  const byClient = pjView === 'projects' ? pjClientPick : '';
-  const list = projectList().map(p => projectForClient(p, byClient)).filter(Boolean);
-  const pickName = pjClientPick ? (clients.find(c => c.key === pjClientPick).c.name || 'No client set') : '';
+  pjView = 'projects';
+  let list = projectList().map(p => projectForClient(p, pjClientPick)).filter(Boolean);
+  // Oldest open first: projects with open hazards (oldest open visit first), then the rest, newest first.
+  const oldestOpen = p => { const v = p.visits.find(x => (x.hazards || []).some(h => h.status !== 'corrected')); return v ? v.date || '' : ''; };
+  if (pjSort === 'oldopen') list.sort((a, b) => (b.open > 0) - (a.open > 0) || (a.open ? oldestOpen(a).localeCompare(oldestOpen(b)) : b.lastDate.localeCompare(a.lastDate)));
+  else if (pjSort === 'az') list.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+  else list.sort((a, b) => b.lastDate.localeCompare(a.lastDate));
+  const SORTS = { oldopen: 'Oldest open first', newest: 'Newest visit', az: 'A to Z' };
+  const DATES = { any: 'Any time', d30: 'Last 30 days', d90: 'Last 90 days', year: 'This year' };
   let html = '';
   if (!projectList().length) {
     html = '<div class="empty"><p><strong>No projects yet.</strong></p>' +
            '<p>Start one with the round <strong>+</strong> button on the home screen.</p></div>';
   } else {
-    // Dec 3, 2026: count boxes. "Closed this month" = hazards marked Closed on visits dated this month.
-    const month = new Date().toISOString().slice(0, 7);
-    const openAll = list.reduce((n, p) => n + p.open, 0);
-    const closedMonth = inspections.filter(i => (i.date || '').slice(0, 7) === month && (!byClient || clientKey(i) === byClient))
-      .reduce((n, i) => n + (i.hazards || []).filter(h => h.status === 'corrected').length, 0);
-    const isC = pjView === 'clients';
-    // Dec 6, 2026 (option 3): filter chips with counts, colored like the status ovals.
-    const rowsNow = isC ? clients.map(c => ({ open: c.open, total: c.total })) : list.map(p => ({ open: p.open, total: p.open + p.closed }));
-    const nOpen = rowsNow.filter(r => r.open).length, nClosed = rowsNow.filter(r => !r.open && r.total).length, nNone = rowsNow.filter(r => !r.total).length;
-    const chip = (f, cls, label, n) => '<button type="button" class="fc ' + cls + '" data-f="' + f + '" aria-pressed="' + (f === 'all') + '">' + label + ' <b>' + n + '</b></button>';
+    const pickName = pjClientPick ? (clients.find(c => c.key === pjClientPick).c.name || 'No client set') : '';
+    const dd = (id, label, active) => '<button type="button" class="fc dd-chip' + (active ? ' act' : '') + '" id="' + id + '">' + esc(label) + ' <small>&#9662;</small></button>';
     html =
-      // Dec 6, 2026: find a visit by project or by client.
-      '<div class="pj-filter pj-view" id="pjView">' +
-        '<button type="button" data-v="projects" aria-pressed="' + !isC + '">Projects</button>' +
-        '<button type="button" data-v="clients" aria-pressed="' + isC + '">Clients</button></div>' +
-      '<input type="search" id="pjSearch" class="pj-search" placeholder="' + (isC ? 'Search client or project' : 'Search project, client or address') + '" autocomplete="off">' +
-      (!isC && byClient ? '<div class="pj-link pj-cl">Client: <strong>' + esc(pickName) + '</strong> &middot; ' +
-        '<button type="button" class="link-btn" id="pjClrCl">Show all clients</button></div>' : '') +
-      '<div class="pj-link pj-cl" id="pjHasCl" hidden>Showing projects with closed hazards &middot; <button type="button" class="link-btn" id="pjHasClAll">Show all</button></div>' +
-      '<div class="fc-row" id="pjFilter">' + chip('all', 'all', 'All', rowsNow.length) + chip('open', 'op', 'Hazards Open', nOpen) +
-        chip('closed', 'ok', 'Hazards Closed', nClosed) + chip('none', 'nh', 'No Hazards', nNone) + '</div>' +
-      (isC
-        ? '<div class="section-title">Clients (' + clients.length + ')</div>' +
-          '<div class="card in-list" id="pjList">' + clients.map(clientRow).join('') +
-          '<div class="pj-none empty" hidden>No client matches that search.</div></div>'
-        : '<div class="section-title">Projects (' + list.length + ')</div>' +
-          '<div class="card in-list" id="pjList">' + list.map(p => projectRow(p)).join('') +
-          '<div class="pj-none empty" hidden>No project matches that search.</div></div>');
+      '<label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>' +
+        '<input type="search" id="pjSearch" placeholder="Find projects or clients" autocomplete="off"></label>' +
+      '<div class="fc-row dd-row">' +
+        '<button type="button" class="fc dd-all" id="ddAll" aria-pressed="true">All</button>' +
+        dd('ddStatus', 'Status', false) + dd('ddClient', pjClientPick ? pickName : 'Client', !!pjClientPick) +
+        dd('ddDate', pjDate === 'any' ? 'Date' : DATES[pjDate], pjDate !== 'any') + '</div>' +
+      '<div class="pj-count"><b id="pjCount"></b><button type="button" class="link-btn pj-sort" id="ddSort">' + SORTS[pjSort] + ' <small>&#9662;</small></button></div>' +
+      '<div class="card in-list" id="pjList">' + list.map(projectRowPlain).join('') +
+      '<div class="pj-none empty" hidden>No project matches.</div></div>';
   }
   app.innerHTML = html;
-  document.querySelectorAll('#pjView button').forEach(b => { b.onclick = () => { pjView = b.dataset.v; renderProjects(); }; });
-  const clr = document.getElementById('pjClrCl');
-  if (clr) clr.onclick = () => { pjClientPick = ''; renderProjects(); };
   const box = document.getElementById('pjList');
   if (box) {
-    // All / Open / Closed switch: Open = rows with open hazards; Closed = no open hazards.
     let filter = 'all';
     const cnt = {};
-    list.forEach(p => { cnt['p' + p.id] = { open: p.open, total: p.open + p.closed, closed: p.closed }; });
-    clients.forEach(c => { cnt['c' + c.key] = { open: c.open, total: c.total, closed: c.total - c.open }; });
-    const of = r => cnt[r.dataset.pid ? 'p' + r.dataset.pid : 'c' + r.dataset.ck];
-    // 'hasclosed' (from the menu's Hazards > Closed): every project with at least one closed hazard, open ones or not.
-    const ok = r => { const c = of(r); return filter === 'all' || (filter === 'hasclosed' ? c.closed > 0 : filter === 'open' ? c.open > 0 : filter === 'closed' ? !c.open && c.total > 0 : !c.total); };
+    list.forEach(p => { cnt[p.id] = { open: p.open, total: p.open + p.closed, closed: p.closed }; });
+    const since = { any: '', d30: new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10), d90: new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10),
+                    year: new Date().getFullYear() + '-01-01' }[pjDate];
+    const ok = r => { const c = cnt[r.dataset.pid];
+      if (since && (r.dataset.last || '') < since) return false;
+      return filter === 'all' || (filter === 'hasclosed' ? c.closed > 0 : filter === 'open' ? c.open > 0 : filter === 'closed' ? !c.open && c.total > 0 : !c.total); };
     const search = document.getElementById('pjSearch');
     wireProjectSearch(search, box, ok);
+    const countNow = () => { const n = box.querySelectorAll('.pj-row:not([hidden])').length; document.getElementById('pjCount').textContent = n + ' project' + (n === 1 ? '' : 's'); };
+    const baseInput = search.oninput;
+    search.oninput = () => { baseInput(); countNow(); };
+    const STAT = { all: 'Status', open: 'Hazards Open', closed: 'Hazards Closed', none: 'No Hazards', hasclosed: 'Has Closed' };
     const setFilter = f => {
       filter = f;
-      document.querySelectorAll('#pjFilter button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
-      const note = document.getElementById('pjHasCl');
-      if (note) note.hidden = f !== 'hasclosed';
+      const st = document.getElementById('ddStatus');
+      st.innerHTML = esc(STAT[f]) + ' <small>&#9662;</small>'; st.classList.toggle('act', f !== 'all');
+      document.getElementById('ddAll').setAttribute('aria-pressed', String(f === 'all' && !pjClientPick && pjDate === 'any'));
       search.oninput();
     };
-    document.querySelectorAll('#pjFilter button').forEach(b => { b.onclick = () => setFilter(b.dataset.f); });
-    const hcAll = document.getElementById('pjHasClAll'); if (hcAll) hcAll.onclick = () => setFilter('all');
-    if (pjStartFilter) { setFilter(pjStartFilter); pjStartFilter = ''; }
+    document.getElementById('ddAll').onclick = () => { pjClientPick = ''; pjDate = 'any'; search.value = ''; renderProjects(); };
+    document.getElementById('ddStatus').onclick = e => {
+      const rows = list.map(p => cnt[p.id]);
+      openDropdown(e.currentTarget, [
+        { v: 'all', label: 'All', dot: 'nv', n: rows.length },
+        { v: 'open', label: 'Hazards Open', dot: 'op', n: rows.filter(r => r.open).length },
+        { v: 'closed', label: 'Hazards Closed', dot: 'ok', n: rows.filter(r => !r.open && r.total).length },
+        { v: 'none', label: 'No Hazards', dot: 'nh', n: rows.filter(r => !r.total).length }], filter, setFilter);
+    };
+    document.getElementById('ddClient').onclick = e => openDropdown(e.currentTarget,
+      [{ v: '', label: 'All clients' }].concat(clients.slice().sort((a, b) => (a.c.name || '').localeCompare(b.c.name || ''))
+        .map(c => ({ v: c.key, label: c.c.name || 'No client set', n: c.pids.size }))), pjClientPick, v => { pjClientPick = v; renderProjects(); });
+    document.getElementById('ddDate').onclick = e => openDropdown(e.currentTarget,
+      Object.keys(DATES).map(k => ({ v: k, label: DATES[k] })), pjDate, v => { pjDate = v; renderProjects(); });
+    document.getElementById('ddSort').onclick = e => openDropdown(e.currentTarget,
+      Object.keys(SORTS).map(k => ({ v: k, label: SORTS[k] })), pjSort, v => { pjSort = v; renderProjects(); });
+    setFilter(pjStartFilter || 'all'); pjStartFilter = '';
     box.querySelectorAll('.pj-row[data-pid]').forEach(r => { r.onclick = () => go('#/project/' + r.dataset.pid); });
-    // Tap a client: back to the project list, showing only that client's projects.
-    box.querySelectorAll('.pj-row[data-ck]').forEach(r => { r.onclick = () => { pjClientPick = r.dataset.ck; pjView = 'projects'; renderProjects(); }; });
   }
-  setActions([]);   // Dec 2, 2026: no bottom button here - new projects start from the round + on the home screen
+  setActions([]);
 }
 
 /* ---------- SCREEN: one project with all its visits ---------- */
@@ -4921,9 +5041,8 @@ function renderProject(pid) {
     const op = hz.filter(h => h.status !== 'corrected').length;
     return '<button type="button" class="in-row" data-id="' + esc(v.id) + '">' +
       '<span class="in-txt"><span class="in-t">Visit ' + n + '</span>' +
-      '<span class="in-s row-meta">' + statusPill(op, hz.length) + '<span>' + esc(shortDate(v.date)) +
-        (hz.length ? ' &middot; ' + hz.length + ' hazard' + (hz.length === 1 ? '' : 's') : '') + '</span>' +
-        '<span class="in-cl">Client: ' + esc(clientLabel(clientOf(v))) + '</span></span></span>' +
+      dotLine(op, hz.length - op, [esc(shortDate(v.date))]) +
+      '<span class="pp-c">Client: ' + esc(clientOf(v).name || 'Not set') + '</span></span>' +
       '<span class="row-chev" aria-hidden="true">&rsaquo;</span></button>';
   }).join('');
   app.innerHTML =
@@ -5007,7 +5126,7 @@ function hvCardHtml(insp, h, n) {
       (missing ? '<div class="hz-card-warn">&#9888; ' + missing + ' to finish</div>' : '') +
       '<div class="hb-found">Found ' + esc(prettyDate(insp.date)) + (done && h.closedOn ? ' &middot; Closed ' + esc(prettyDate(h.closedOn)) : '') + '</div>' +
     '</div>' +
-    '<div class="hb-act">' + (!done ? '<button type="button" class="hb-close">&#10003; Mark Closed</button>'
+    '<div class="hb-act"><button type="button" class="hb-view">Open Write-Up</button>' + (!done ? '<button type="button" class="hb-close">&#10003; Mark Closed</button>'
       : followUndo[h.id] ? '<button type="button" class="hb-undo">Undo Close</button>' : '') + '</div>' +
   '</div>';
 }
@@ -5024,22 +5143,13 @@ function openHazardViewerItems(items, i) {
   el.className = 'hv';
   el.innerHTML =
     '<div class="hv-stage"><div class="hv-hint">Scroll up or down, or swipe left or right, for the next hazard</div><div class="hv-slide"></div></div>' +
-    '<div class="hv-foot">' +
-      '<button type="button" class="hv-nav hv-prev" aria-label="Previous hazard">&lsaquo;</button>' +
-      '<button type="button" class="btn btn-primary hv-open">Open Write-Up</button>' +
-      '<button type="button" class="hv-nav hv-next" aria-label="Next hazard">&rsaquo;</button></div>';
+    '';   // Dec 8, 2026 (Aldo): no buttons at the bottom - scroll or swipe; Open Write-Up is on each card
   document.body.appendChild(el);
   document.body.classList.add('hv-on');
   hvState = { items, i, el, changed: false, y: window.scrollY };
   history.pushState({ hv: 1 }, '');   // so the phone's Back button closes the card, not the screen under it
   el.style.top = Math.round(document.getElementById('bar').getBoundingClientRect().bottom) + 'px';   // sits under the app's top bar
-  el.querySelector('.hv-prev').onclick = () => hvMove(-1);
-  el.querySelector('.hv-next').onclick = () => hvMove(1);
-  el.querySelector('.hv-open').onclick = () => {
-    const x = hvState.items[hvState.i];
-    closeHazardViewer(true, true);
-    location.replace(hazardHash(x.insp.id, x.h.id));   // replaces the Back step added above
-  };
+
   // Swipe (Dec 7, 2026): the card slides with your finger. Let go past about 60 px and it slides off,
   // and the next (or previous) card slides in. Up/down finger moves still scroll through the cards.
   const stage = el.querySelector('.hv-stage');
@@ -5115,6 +5225,12 @@ function hvWire(item, k) {
     };
   });
   const c = item.querySelector('.hb-close'); if (c) c.onclick = () => hvClose(k);
+  const w = item.querySelector('.hb-view');
+  if (w) w.onclick = () => {   // open this hazard's full write-up
+    const x = hvState.items[k];
+    closeHazardViewer(true, true);
+    location.replace(hazardHash(x.insp.id, x.h.id));   // replaces the Back step the viewer added
+  };
   const u = item.querySelector('.hb-undo'); if (u) u.onclick = () => hvUndo(k);
 }
 function hvDrawOne(k) {
@@ -5146,8 +5262,6 @@ function hvTrack() {
 function hvShowCount() {
   const s = hvState;
   setBar('Hazard ' + (s.i + 1) + ' of ' + s.items.length, 'x', () => history.back());   // same top bar as every screen
-  s.el.querySelector('.hv-prev').disabled = s.i === 0;
-  s.el.querySelector('.hv-next').disabled = s.i === s.items.length - 1;
 }
 function hvScrollTo(k, smooth) {
   const stage = hvState.el.querySelector('.hv-stage');
@@ -5223,13 +5337,15 @@ function renderSummaryList(mode) {
     else if (mode === 'open' || g.open) { st = 'op'; tag = '&#9679; ' + g.open + ' Open'; date = agoTxt(mode === 'open' ? g.oldestOpen : g.newest); }
     else if (g.closed) { st = 'ok'; tag = '&#10003; All Closed'; date = agoTxt(g.newest); }
     else { st = 'nh'; tag = 'No Hazards'; date = agoTxt(g.newest); }
-    return '<button type="button" class="dr-fu sl-card sl-' + st + '" data-pid="' + esc(g.pid || '') + '" data-ck="' + esc(g.ck) + '">' +
-      '<span class="dr-fu-top"><span class="hb-st ' + st + '">' + tag + '</span><small>' + esc(date) + '</small></span>' +
-      '<span class="dr-fu-t">' + esc(g.name || 'Inspection') + '</span>' +
-      '<span class="dr-fu-cl">Client: ' + esc(g.client || 'Not set') + (mode === 'all' ? ' &middot; ' + g.visits + ' visit' + (g.visits === 1 ? '' : 's') : '') + '</span></button>';
+    // Dec 8, 2026: plain rows, same as the Projects list.
+    return '<button type="button" class="in-row sl-card" data-pid="' + esc(g.pid || '') + '" data-ck="' + esc(g.ck) + '">' +
+      '<span class="in-txt"><span class="in-t">' + esc(g.name || 'Inspection') + '</span>' +
+      (mode === 'closed' ? dotLine(0, g.closed, [esc(date)]) : mode === 'open' ? dotLine(g.open, 0, ['since ' + esc(date)])
+        : dotLine(g.open, g.closed, [g.visits + ' visit' + (g.visits === 1 ? '' : 's'), esc(date)])) +
+      '<span class="pp-c">Client: ' + esc(g.client || 'Not set') + '</span></span></button>';
   };
   app.innerHTML = gs.length
-    ? '<div class="sl-list">' + gs.map(card).join('') + '</div>'
+    ? '<div class="card in-list sl-list">' + gs.map(card).join('') + '</div>'
     : '<div class="empty"><p><strong>' + (mode === 'open' ? 'No open hazards. All caught up.' : mode === 'closed' ? 'No closed hazards yet.' : 'No inspections yet.') + '</strong></p></div>';
   app.querySelectorAll('.sl-card').forEach(b => b.onclick = () => {
     const pid = b.dataset.pid; if (!pid) return;
@@ -8352,6 +8468,7 @@ function render() {
 
   window.scrollTo(0, 0);
   applyTheme();   // dark mode on/off for this screen (report screens stay light)
+  updateTabbar(view, id);   // Dec 8, 2026: bottom tab bar on the main screens
   // Dec 6, 2026: no background pictures behind Projects or My Inspections any more (Aldo's call).
   // The old bg-site / bg-insp styles are still in the CSS but are never switched on.
   document.body.classList.remove('bg-site', 'bg-insp');
