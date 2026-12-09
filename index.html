@@ -867,7 +867,7 @@
                   margin: 0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   header.bar { min-height: 60px !important; }
   /* Dec 4: menu icon at the far left, back arrow at the far right (Aldo) */
-  header.bar .menu-btn { order: 1; margin-left: -4px !important; }
+  header.bar .menu-btn { order: -1; margin-left: -4px !important; margin-right: 8px !important; }   /* Dec 8, 2026: top left */
   header.bar #backBtn { order: 2; margin-left: auto !important; margin-right: -4px !important; }
   /* Dec 4: Back is just an arrow (no word), a little bigger. Tap area stays 44 px. */
   header.bar #backBtn { background: transparent !important; border: 0 !important; padding: 6px 4px !important; display: flex; align-items: center; justify-content: center; }
@@ -4833,7 +4833,9 @@ window.addEventListener('hashchange', closeDropdown);
 const TAB_VIEWS = { '': 'home', projects: 'projects', summary: 'hazards', insights: 'insights', talks: 'menu', trainings: 'menu' };
 function updateTabbar(view, id) {
   let bar = document.getElementById('tabbar');
-  const show = setupComplete() && Object.prototype.hasOwnProperty.call(TAB_VIEWS, view) && !(view === 'insights' && id === 'print');
+  // Dec 8, 2026 (Aldo): bottom tab bar turned off; the menu button is back at the top left of Home.
+  const SHOW_TABBAR = false;
+  const show = SHOW_TABBAR && setupComplete() && Object.prototype.hasOwnProperty.call(TAB_VIEWS, view) && !(view === 'insights' && id === 'print');
   document.body.classList.toggle('has-tabs', show);
   if (!show) { if (bar) bar.hidden = true; return; }
   if (!bar) {
