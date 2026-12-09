@@ -1530,6 +1530,9 @@ html body .dr-panel .dr-srow[data-f="all"], html body .dr-panel .dr-srow[data-f=
 html.dark body .dr-panel .dr-srow[data-f="all"], html.dark body .dr-panel .dr-srow[data-f="open"] { border-top-color: #2a3245 !important; }
 html body .dr-panel .dr-item.dr-item.dr-item[data-k="home"] { border-top: 1px solid var(--border, #dde3ee) !important; }
 html.dark body .dr-panel .dr-item.dr-item.dr-item[data-k="home"] { border-top-color: #2a3245 !important; }
+/* Dec 8, 2026 (Aldo): show the whole photo on the hazard card (no cutting off); empty sides stay a soft gray */
+.hv-pic img { object-fit: contain !important; background: #e9edf5; }
+html.dark .hv-pic img { background: #1c2333; }
 </style>
 </head>
 <body>
@@ -2838,14 +2841,16 @@ function setBar(title, backTo, onBack) {
   // Dec 7, 2026 (Aldo): screens after Home show only the back arrow at the far LEFT (no ☰ menu);
   // the ☰ menu is on Home only. The arrow goes back to the screen you came from.
   bar.innerHTML =
-    (backTo ? '<button type="button" id="backBtn" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>' : '') +
+    // Dec 8, 2026 (Aldo): a Home icon in place of the back arrow on every screen after Home
+    // (the phone's own Back button goes back a screen).
+    (backTo ? '<button type="button" id="backBtn" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></button>' : '') +
     (!backTo && setupComplete() ? '<button type="button" id="menuBtn" class="menu-btn" aria-label="Menu">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>' : '') +
     '<h1>' + esc(title) + '</h1>';
-  if (backTo) document.getElementById('backBtn').onclick = onBack || (() => {
-    // Previous screen in this app if there is one; otherwise the screen this one belongs under.
-    if (navDepth > 0) history.back(); else go(backTo);
-  });
+  if (backTo) document.getElementById('backBtn').onclick = () => {
+    if (hvState) closeHazardViewer(true, true);   // hazard cards open: close them first
+    if (location.hash === '#/' || !location.hash) render(); else go('#/');
+  };
   const mb = document.getElementById('menuBtn');
   if (mb) mb.onclick = openMenu;
 }
