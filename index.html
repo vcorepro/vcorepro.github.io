@@ -1504,6 +1504,32 @@ label.srch input#pjSearch, html.dark label.srch input#pjSearch { background: tra
 .card.in-list, html.dark body .card.in-list.in-list.in-list { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
 .pj-sort small, .dd-row .fc small { margin-left: 3px; }
 html body .card.in-list > button.in-row, html.dark body .card.in-list > button.in-row, html.dark body .card.in-list > button.in-row:nth-of-type(n) { background: transparent !important; background-image: none !important; box-shadow: none !important; }
+/* Dec 8, 2026 (Aldo): menu in the same plain style as the lists - no boxes or side stripes, thin lines between rows,
+   a colored dot for Open (red) and Closed (green), no arrows. */
+html body .dr-panel .dr-item, html body .dr-panel .dr-srow, html body .dr-panel .dr-me {
+  background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--border, #dde3ee) !important;
+  border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; width: 100% !important; padding: 14px 18px !important; min-height: 56px; }
+html body .dr-panel .dr-me { padding: 16px 18px !important; }
+html body .dr-panel .dr-sumb, html body .dr-panel .dr-list, html body .dr-panel .dr-group { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+html body .dr-panel .dr-sec { padding: 22px 18px 6px !important; margin: 0 !important; font-size: 20px !important; }
+html body .dr-panel .dr-sum-t { padding: 14px 18px 4px !important; margin: 0 !important; font-size: 18px !important; font-weight: 800 !important; color: var(--text) !important; }
+html body .dr-panel .dr-srow .row-chev { display: none !important; }
+html body .dr-panel .dr-srow > span:first-child { display: flex; align-items: center; gap: 10px; font-size: 18px; color: var(--text); }
+html body .dr-panel .dr-srow.op > span:first-child::before, html body .dr-panel .dr-srow.ok > span:first-child::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #c0261c; }
+html body .dr-panel .dr-srow.ok > span:first-child::before { background: #1f8a4c; }
+html body .dr-panel .dr-srow b { font-size: 20px !important; }
+html body .dr-panel .dr-item:active, html body .dr-panel .dr-srow:active { background: #e8eefe !important; }
+html.dark body .dr-panel .dr-item, html.dark body .dr-panel .dr-srow, html.dark body .dr-panel .dr-me { border-bottom-color: #2a3245 !important; background: transparent !important; }
+html.dark body .dr-panel .dr-srow.op > span:first-child::before { background: #ff6b5e; } html.dark body .dr-panel .dr-srow.ok > span:first-child::before { background: #4ad48a; }
+html.dark body .dr-panel .dr-item:active, html.dark body .dr-panel .dr-srow:active { background: #1f2a4a !important; }
+html body .dr-panel .dr-item.dr-item.dr-item, html.dark body .dr-panel .dr-item.dr-item.dr-item { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--border, #dde3ee) !important; border-radius: 0 !important; margin: 0 !important; width: 100% !important; box-shadow: none !important; }
+html.dark body .dr-panel .dr-item.dr-item.dr-item { border-bottom-color: #2a3245 !important; }
+html body .dr-panel .dr-card, html.dark body .dr-panel .dr-card { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+/* Dec 8, 2026 (Aldo): line above Inspections and Open too */
+html body .dr-panel .dr-srow[data-f="all"], html body .dr-panel .dr-srow[data-f="open"] { border-top: 1px solid var(--border, #dde3ee) !important; }
+html.dark body .dr-panel .dr-srow[data-f="all"], html.dark body .dr-panel .dr-srow[data-f="open"] { border-top-color: #2a3245 !important; }
+html body .dr-panel .dr-item.dr-item.dr-item[data-k="home"] { border-top: 1px solid var(--border, #dde3ee) !important; }
+html.dark body .dr-panel .dr-item.dr-item.dr-item[data-k="home"] { border-top-color: #2a3245 !important; }
 </style>
 </head>
 <body>
