@@ -131,7 +131,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000232">
+<meta name="theme-color" content="#f4f6fb">
 <!-- Installable app: these files sit next to this page when it is hosted (ignored when opened as a single file) -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -1600,6 +1600,45 @@ html.dark .hv2-card { background: rgba(22,27,41,.85); border-color: #2a3245; }
 html.dark .hv2-hi span, html.dark .hv2-s, html.dark .hv2-k { color: #9aa3b8; } html.dark .hv2-k.blue { color: #7fa2ff; }
 html.dark .hv2 .hv2-new { background: #2966ff; } html.dark .hv2 .hv2-quick { background: transparent; color: #e6e9f2; border-color: #7fa2ff; }
 html.dark .hv2-row { border-bottom-color: #2a3245; } html.dark .hv2-red { color: #ff6b5e; } html.dark .hv2-num b.op { color: #ff6b5e; } html.dark .hv2-num b.ok { color: #4ad48a; }
+/* Dec 9, 2026: everything on Home sits above the picture and frosted layer (the backup reminder was hidden under it) */
+body.home-v2 #app > *:not(.home-bg):not(.hv2-veil):not(.home-pw) { position: relative; z-index: 1; }
+body.home-v2 #app > .warn { background: rgba(255,248,225,.92); border-radius: 16px; }
+body.home-v2 main, body.home-v2 #app { padding-bottom: 70px !important; }
+/* Dec 9, 2026 (Aldo): background picture removed - solid white cards and header on the plain page */
+body.home-v2 header.bar { background: #fff !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.hv2-card { background: #fff !important; -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid #dde3ee !important; }
+.hv2-cur { border-left: 6px solid #2966ff !important; }
+.hv2 .hv2-quick { background: #fff; }
+.hv2-hi span, .hv2-s, .hv2-k { color: var(--muted); } .hv2-k.blue { color: #2966ff; }
+.hv2-row { border-bottom-color: #dde3ee; }
+body.home-v2 #app > .warn { background: #fff8e1; }
+html.dark body.home-v2 header.bar { background: #161b29 !important; } html.dark .hv2-card { background: #161b29 !important; border-color: #2a3245 !important; }
+html.dark .hv2 .hv2-quick { background: transparent; }
+/* Dec 9, 2026: backup reminder in the menu + dot on the menu button */
+header.bar .menu-btn { position: relative; }
+.mb-dot { position: absolute; top: 4px; right: 2px; width: 11px; height: 11px; border-radius: 50%; background: #F2C200; border: 2px solid #fff; }
+.dr-bkdue { margin: 10px 14px 4px; background: #fff8e1; border: 1.5px solid #F2C200; border-radius: 14px; padding: 12px 14px; font-size: 16px; color: #3a2e00; }
+.dr-bkdue .btn { width: 100%; margin-top: 10px; }
+html.dark .dr-bkdue { background: #2a2410; color: #f3e6b0; border-color: #a88a00; }
+/* ---------- Dec 9, 2026 (Aldo): one look across the app ----------
+   Every screen uses the Home header: a white rounded box with a thin navy outline, the title in
+   normal capitals (not ALL CAPS), navy icons (Home on inner screens, menu on Home). The menu's
+   heading matches. Cards stay white with a thin gray border. */
+html body header.bar { background: #fff !important; -webkit-backdrop-filter: none; backdrop-filter: none;
+  border: 1.5px solid #000232 !important; border-radius: 16px !important; margin: calc(8px + env(safe-area-inset-top)) 10px 0 !important;
+  padding-top: 8px !important; top: 8px; color: #000232; box-shadow: 0 2px 10px rgba(0,2,50,.06) !important; }
+html body header.bar h1 { text-transform: none !important; color: #000232 !important; letter-spacing: 0 !important; top: 12px !important; }
+html body header.bar .menu-btn svg, html body header.bar #backBtn svg { stroke: #000232 !important; }
+html body header.bar button { color: #000232 !important; }
+.dr-head { background: #fff !important; color: #000232 !important; border-bottom: 1.5px solid #000232; }
+.dr-head > span { text-transform: none !important; }
+.dr-head .dr-close { color: #000232 !important; }
+.hv { top: 76px; }
+html.dark body header.bar { background: #161b29 !important; border-color: #7fa2ff !important; }
+html.dark body header.bar h1, html.dark body header.bar button { color: #e6e9f2 !important; }
+html.dark body header.bar .menu-btn svg, html.dark body header.bar #backBtn svg { stroke: #e6e9f2 !important; }
+html.dark .dr-head { background: #161b29 !important; color: #e6e9f2 !important; border-bottom-color: #7fa2ff; } html.dark .dr-head .dr-close { color: #e6e9f2 !important; }
+html.dark body .drawer .dr-head.dr-head, html.dark body .dr-head.dr-head.dr-head { background: #161b29 !important; color: #e6e9f2 !important; border-bottom: 1.5px solid #7fa2ff !important; }
 </style>
 </head>
 <body>
@@ -2964,7 +3003,8 @@ function setBar(title, backTo, onBack) {
     // (the phone's own Back button goes back a screen).
     (backTo ? '<button type="button" id="backBtn" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></button>' : '') +
     (!backTo && setupComplete() ? '<button type="button" id="menuBtn" class="menu-btn" aria-label="Menu">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>' : '') +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>' +
+      (backupDue() ? '<i class="mb-dot" title="Backup due"></i>' : '') + '</button>' : '') +
     '<h1>' + esc(title) + '</h1>';
   if (backTo) document.getElementById('backBtn').onclick = () => {
     if (hvState) closeHazardViewer(true, true);   // hazard cards open: close them first
@@ -3131,7 +3171,11 @@ function openMenu() {
     item('talks', I.talk, 'Toolbox Talks', sheetsOf('talk').length) +
     item('trainings', I.cap, 'Training', sheetsOf('training').length) +
     item('settings', I.gear, 'Settings and backup', '') +
-    '<div class="dr-bk">' + lastBackupText() + '<br><button type="button" class="link-btn" id="drBackup">Back up now</button></div>' +
+    // Dec 9, 2026 (Aldo): backup info sits under the App section - a yellow reminder when one is due.
+    (backupDue()
+      ? '<div class="dr-bkdue"><b>Back up your data.</b> Last backup: ' + esc(backupAgeText()) +
+        '. Everything is stored only on this phone.<button type="button" class="btn btn-secondary" id="drBkDue">Back Up Now</button></div>'
+      : '<div class="dr-bk">' + lastBackupText() + '<br><button type="button" class="link-btn" id="drBackup">Back up now</button></div>') +
     '<div class="dr-foot">VCORE Field Inspections &middot; 29 CFR 1926<br>Data is saved on this phone only.</div>' +
   '</div>';
   const d = document.createElement('div');
@@ -3204,7 +3248,10 @@ function openMenu() {
       img.src = url;
     };
   }
-  d.querySelector('#drBackup').onclick = e => exportBackup(e.currentTarget).then(() => { closeMenu(); render(); });
+  const bkl = d.querySelector('#drBackup');
+  if (bkl) bkl.onclick = e => exportBackup(e.currentTarget).then(() => { closeMenu(); render(); });
+  const bkd = d.querySelector('#drBkDue');
+  if (bkd) bkd.onclick = e => exportBackup(e.currentTarget).then(() => { closeMenu(); render(); });
   d.querySelectorAll('.dr-item:not(.dr-grp):not(.dr-rec)').forEach(b => b.onclick = () => {
     const k = b.dataset.k, base = insp ? '#/insp/' + insp.id : '';
     closeMenu();
@@ -4860,12 +4907,7 @@ function renderHome() {
     html += '<div class="warn"><strong>Saving is blocked in this browser.</strong> ' +
             'If you are in private/incognito mode, open this file in a normal window.</div>';
   }
-  // Reminder only when there is new work and the last backup is a week old (or never done).
-  if (backupDue()) {
-    html += '<div class="warn"><strong>Back up your data.</strong> Last backup: ' + esc(backupAgeText()) + '. ' +
-            'Everything is stored only on this device.' +
-            '<button type="button" class="btn btn-secondary btn-small" id="backupNow" style="margin-top:8px;width:100%">Back Up Now</button></div>';
-  }
+  // Dec 9, 2026 (Aldo): the backup reminder lives in the menu now (a dot on the ☰ button shows when one is due).
 
   /* Dec 9, 2026 (Aldo): new Home - greeting, then either the inspection you're working on today
      ("In Progress" with Continue) or "Start Field Work" (New Inspection / Quick Add Hazard), then
@@ -4881,8 +4923,8 @@ function renderHome() {
   const cur = inspections.filter(i => i.date === today).sort((x, y) => (y.updatedAt || '').localeCompare(x.updatedAt || ''))[0];
   const daysAgo = d => { const n = Math.floor((Date.now() - new Date(d + 'T12:00:00')) / 864e5); return n <= 0 ? 'today' : n === 1 ? '1 day ago' : n + ' days ago'; };
   const follow = summaryGroups().filter(g => g.open).sort((x, y) => x.oldestOpen.localeCompare(y.oldestOpen));
-  html += '<div class="home-bg hv2-bg" aria-hidden="true"><img class="home-img" src="' + HOME_BG_IMG + '" alt=""></div><div class="hv2-veil" aria-hidden="true"></div>' +
-    '<div class="hv2">' +
+  // Dec 9, 2026 (Aldo): no construction picture behind Home - plain light background, white cards.
+  html += '<div class="hv2">' +
     '<div class="hv2-hi"><b>' + esc(greet) + '</b><span>' + esc(dateTxt) + '</span></div>';
   if (cur) {
     const hz = cur.hazards || [];
@@ -8702,6 +8744,9 @@ function applyTheme() {
   const t = getTheme();
   const dark = !printScreen && (t === 'dark' || (t === 'auto' && darkQuery && darkQuery.matches));
   document.documentElement.classList.toggle('dark', dark);
+  // Dec 9, 2026: phone status bar matches the light (or dark) page under the new rounded header
+  const tc = document.querySelector('meta[name="theme-color"]');
+  if (tc) tc.setAttribute('content', dark ? '#0b0f1a' : '#f4f6fb');
 }
 if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener('change', applyTheme);
 applyTheme();
