@@ -1639,6 +1639,25 @@ html.dark body header.bar h1, html.dark body header.bar button { color: #e6e9f2 
 html.dark body header.bar .menu-btn svg, html.dark body header.bar #backBtn svg { stroke: #e6e9f2 !important; }
 html.dark .dr-head { background: #161b29 !important; color: #e6e9f2 !important; border-bottom-color: #7fa2ff; } html.dark .dr-head .dr-close { color: #e6e9f2 !important; }
 html.dark body .drawer .dr-head.dr-head, html.dark body .dr-head.dr-head.dr-head { background: #161b29 !important; color: #e6e9f2 !important; border-bottom: 1.5px solid #7fa2ff !important; }
+/* Dec 9, 2026: inspection progress bar */
+.ip-prog { padding: 14px 16px !important; }
+.ip-top { display: flex; justify-content: space-between; align-items: baseline; } .ip-top b { font-size: 18px; } .ip-top span { font-size: 16px; font-weight: 700; color: #2966ff; }
+.ip-bar { height: 10px; background: #e9edf5; border-radius: 5px; margin-top: 10px; overflow: hidden; } .ip-bar i { display: block; height: 100%; background: #2966ff; border-radius: 5px; transition: width .3s; }
+.ip-sub { font-size: 15px; color: var(--muted); margin-top: 8px; }
+html.dark .ip-bar { background: #2a3245; } html.dark .ip-top span { color: #7fa2ff; }
+/* Dec 9, 2026: fill the space around the floating header (page-colored shadow) so content doesn't show above/beside it while scrolling */
+html body header.bar { box-shadow: 0 2px 10px rgba(0,2,50,.06), 0 0 0 10px var(--bg, #f6f7fb), 0 -24px 0 10px var(--bg, #f6f7fb) !important; }
+html.dark body header.bar { box-shadow: 0 0 0 10px #0b0f1a, 0 -24px 0 10px #0b0f1a !important; }
+/* Dec 10, 2026: Spanish Toolbox Talks */
+.seg { display: flex; gap: 8px; flex-wrap: wrap; } .seg button { flex: 1; min-height: 48px; border: 1.5px solid #000232; background: #fff; color: #000232; border-radius: 12px; font: inherit; font-size: 16px; font-weight: 700; }
+.seg button[aria-pressed="true"] { background: #000232; color: #fff; }
+html.dark .seg button { background: transparent; color: #e6e9f2; border-color: #7fa2ff; } html.dark .seg button[aria-pressed="true"] { background: #2966ff; border-color: #2966ff; }
+.es-btn { width: 100%; margin: 12px 0 0; display: flex; justify-content: space-between; align-items: center; } .es-btn span { font-size: 15px; font-weight: 600; color: var(--muted); }
+.es-pt textarea { width: 100%; } .es-en { font-size: 15px; color: var(--muted); background: #f4f6fb; border-radius: 8px; padding: 8px 10px; margin: 2px 0 6px; }
+html.dark .es-en { background: #1c2333; }
+.tk-es { margin-top: 6px; padding-left: 10px; border-left: 3px solid #F2C200; font-style: italic; }
+.tk-ptitle { font-weight: 700; margin: 10px 0 4px; }
+#app.es-screen label, #app.es-screen .sig-line { text-transform: none !important; }
 </style>
 </head>
 <body>
@@ -6571,6 +6590,16 @@ function renderDetail(insp) {
     '<div class="t3"><b class="ok">' + (hazards.length - openCount) + '</b><span>Closed</span></div>' +
   '</div>';
 
+  // ---- Progress bar (Dec 9, 2026, Aldo): how many hazard write-ups are complete and ready for the report ----
+  if (hazards.length) {
+    const done = hazards.filter(h => !formatIssues(h, insp).length).length;
+    const pct = Math.round(100 * done / hazards.length);
+    html += '<div class="card ip-prog"><div class="ip-top"><b>Write-Ups Complete</b><span>' + done + ' of ' + hazards.length + ' &middot; ' + pct + '%</span></div>' +
+      '<div class="ip-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="ip-sub">' + (done === hazards.length ? 'All hazards are ready for the report.'
+        : (hazards.length - done) + ' hazard' + (hazards.length - done === 1 ? ' needs' : 's need') + ' more details before the report.') + '</div></div>';
+  }
+
   // ---- Hazard rows ----
   html += '<div id="sec-hazards"></div>' + secHead('Hazards', 'addHzLink', '+ Add');
   const filt = (hazardFilter && hazardFilter.inspId === insp.id) ? hazardFilter : null;
@@ -7891,14 +7920,93 @@ function talkPoints(t) {
   });
   return out;
 }
+/* ---------- Spanish Toolbox Talks (Dec 10, 2026, Aldo) ----------
+   Each Toolbox Talk has a language: 'en' (English), 'es' (Español) or 'both'.
+   Fixed words on the sign-in sheet and the sign-in screen switch to Spanish.
+   Talking points come from the English hazard write-ups, so the inspector types the
+   Spanish version of each point (saved in t.es, keyed by the point's heading). */
+const TALK_ES = {
+  sheet: 'Hoja de Asistencia – Charla de Seguridad', titleLbl: 'Tema', date: 'Fecha', leader: 'Presentado por',
+  site: 'Empresa / obra', duration: 'Duración', expected: 'Empleados esperados', points: 'Puntos de la charla',
+  ack: 'Al firmar abajo, confirmo que asistí a esta charla de seguridad.',
+  num: '#', name: 'Nombre (letra de molde)', employer: 'Empleador', sig: 'Firma',
+  presenterSig: 'Firma del presentador', found: 'Lo que encontramos', effect: 'Por qué importa', action: 'Qué hacer',
+  signIn: 'Registrarse', signed: 'firmaron hasta ahora', of: 'de', selectEmp: 'Seleccione empleador...', other: 'Otro (escríbalo)',
+  empPh: 'Nombre del empleador', signAbove: 'Firme arriba', clear: 'Borrar firma', needName: 'Escriba su nombre en letra de molde.',
+  needSig: 'Por favor firme en el recuadro.', saveDone: 'Guardar y terminar', saveNext: 'Guardar y siguiente persona'
+};
+// Spanish names for the hazard library categories, used to pre-fill each point's Spanish heading.
+const CAT_ES = { 'Fall Protection': 'Protección contra caídas', 'Ladders': 'Escaleras portátiles', 'Scaffolds': 'Andamios',
+  'Excavations': 'Excavaciones', 'Electrical': 'Electricidad', 'Silica': 'Sílice', 'Hazard Communication': 'Comunicación de peligros',
+  'Respiratory Protection': 'Protección respiratoria', 'Personal Protective Equipment': 'Equipo de protección personal',
+  'Housekeeping': 'Orden y limpieza', 'Fire Protection': 'Protección contra incendios', 'Welding and Cutting': 'Soldadura y corte',
+  'Stairways': 'Escaleras fijas', 'Stairways and Ladders': 'Escaleras fijas y portátiles', 'Cranes and Rigging': 'Grúas y aparejos', 'Aerial Lifts': 'Plataformas elevadoras',
+  'Hand and Power Tools': 'Herramientas manuales y eléctricas', 'Concrete and Masonry': 'Concreto y mampostería',
+  'Heavy Equipment and Vehicles': 'Equipo pesado y vehículos', 'Signs and Barricades': 'Señales y barricadas',
+  'Materials Handling and Storage': 'Manejo y almacenamiento de materiales', 'Sanitation and First Aid': 'Sanidad y primeros auxilios',
+  'Noise': 'Ruido', 'Confined Spaces': 'Espacios confinados', 'Steel Erection': 'Montaje de acero', 'Demolition': 'Demolición', 'Lead': 'Plomo' };
+function talkLang(t) { return t && sheetKind(t) === 'talk' && (t.lang === 'es' || t.lang === 'both') ? t.lang : 'en'; }
+// A label in the talk's language: English, Spanish, or "English / Spanish".
+function tl(t, en, esKey) {
+  const lang = talkLang(t), es = TALK_ES[esKey] || en;
+  return lang === 'es' ? es : lang === 'both' ? en + ' / ' + es : en;
+}
+function talkPointKey(p) { return (p.head || '').toLowerCase(); }
+function esPoint(t, p) { return (t.es && t.es[talkPointKey(p)]) || {}; }
+function esHeadGuess(p) {
+  const cat = Object.keys(CAT_ES).sort((x, y) => y.length - x.length).find(c => p.head.indexOf(c) === 0);   // longest name first
+  return cat ? CAT_ES[cat] + p.head.slice(cat.length) : '';
+}
+function esPointsDone(t) { const pts = talkPoints(t); return pts.filter(p => { const e = esPoint(t, p); return e.found || e.effect || e.action; }).length; }
+
+/* Screen: type the Spanish version of each talking point. */
+function renderTalkSpanish(t) {
+  setBar('Spanish Talking Points', '#/train/' + t.id);
+  const pts = talkPoints(t);
+  const app = document.getElementById('app');
+  app.classList.add('es-screen');
+  if (!pts.length) { app.innerHTML = '<div class="card meta">This talk has no talking points yet.</div>'; setActions([]); return; }
+  app.innerHTML = '<div class="hint" style="margin-top:0">Type the Spanish for each point. The English is shown above each box. ' +
+      'Anything left blank prints in English.</div>' +
+    pts.map((p, i) => { const e = esPoint(t, p);
+      const box = (f, lbl, en, rows) => '<label>' + lbl + '</label>' + (en ? '<div class="es-en">' + esc(en) + '</div>' : '') +
+        '<textarea class="es-f" data-i="' + i + '" data-f="' + f + '" rows="' + rows + '">' + esc(e[f] || (f === 'head' ? esHeadGuess(p) : '')) + '</textarea>';
+      return '<div class="card es-pt"><div class="tk-h">' + (i + 1) + '. ' + esc(p.head) + '</div>' +
+        box('head', 'Tema (heading)', '', 2) +
+        (p.found ? box('found', TALK_ES.found + ' (What we found)', p.found, 3) : '') +
+        (p.effect ? box('effect', TALK_ES.effect + ' (Why it matters)', p.effect, 3) : '') +
+        (p.action ? box('action', TALK_ES.action + ' (What to do)', p.action, 3) : '') + '</div>'; }).join('');
+  const save = () => {
+    t.es = t.es || {};
+    pts.forEach((p, i) => {
+      const o = {};
+      app.querySelectorAll('.es-f[data-i="' + i + '"]').forEach(x => { if (x.value.trim()) o[x.dataset.f] = x.value.trim(); });
+      if (o.head === esHeadGuess(p) && !o.found && !o.effect && !o.action) delete o.head;   // untouched guess only - don't count it
+      if (Object.keys(o).length) t.es[talkPointKey(p)] = o; else delete t.es[talkPointKey(p)];
+    });
+    t.updatedAt = new Date().toISOString();
+    if (saveTrainings()) { showToast('Spanish saved'); location.replace('#/train/' + t.id); }
+  };
+  setActions([makeButton('Cancel', 'btn-secondary', () => go('#/train/' + t.id)), makeButton('Save Spanish', 'btn-primary', save)]);
+}
+
 function talkPointsHtml(t, cls) {
   const pts = talkPoints(t);
   if (!pts.length) return '';
-  return '<div class="' + cls + '">' + pts.map((p, i) =>
-    '<div class="tk-pt"><div class="tk-h">' + (i + 1) + '. ' + esc(p.head) + '</div>' +
+  const lang = talkLang(t);
+  const en = (p, i) => '<div class="tk-h">' + (i + 1) + '. ' + esc(p.head) + '</div>' +
     (p.found ? '<div><b>What we found:</b> ' + esc(p.found) + (p.where ? ' (' + esc(p.where) + ')' : '') + '</div>' : '') +
     (p.effect ? '<div><b>Why it matters:</b> ' + esc(p.effect) + '</div>' : '') +
-    (p.action ? '<div><b>What to do:</b> ' + esc(p.action) + '</div>' : '') + '</div>').join('') + '</div>';
+    (p.action ? '<div><b>What to do:</b> ' + esc(p.action) + '</div>' : '');
+  // Spanish: each part uses the typed Spanish, or the English when that part was left blank.
+  const es = (p, i, withNum) => { const e = esPoint(t, p);
+    return '<div class="tk-h">' + (withNum ? (i + 1) + '. ' : '') + esc(e.head || esHeadGuess(p) || p.head) + '</div>' +
+    (p.found ? '<div><b>' + TALK_ES.found + ':</b> ' + esc(e.found || p.found) + (p.where ? ' (' + esc(p.where) + ')' : '') + '</div>' : '') +
+    (p.effect ? '<div><b>' + TALK_ES.effect + ':</b> ' + esc(e.effect || p.effect) + '</div>' : '') +
+    (p.action ? '<div><b>' + TALK_ES.action + ':</b> ' + esc(e.action || p.action) + '</div>' : ''); };
+  return '<div class="' + cls + '">' + pts.map((p, i) => '<div class="tk-pt">' +
+    (lang === 'es' ? es(p, i, true) : lang === 'both' ? en(p, i) + '<div class="tk-es">' + es(p, i, false) + '</div>' : en(p, i)) +
+    '</div>').join('') + '</div>';
 }
 
 /* Training topics that aren't hazard library categories (Dec 7, 2026). Names only - no citations. */
@@ -7983,6 +8091,11 @@ function renderTrainingForm(existing, fromInspId, newKind) {
 
       '<label for="t-dur">Duration</label>' +
       '<input id="t-dur" type="text" placeholder="' + K.dur + '" value="' + esc(t.duration) + '">' +
+      // Dec 10, 2026: language for the sign-in sheet and sign-in screen
+      (isTalk ? '<label>Language / Idioma</label><div class="seg" id="t-lang">' +
+        [['en', 'English'], ['es', 'Español'], ['both', 'Both / Ambos']].map(([v, l]) =>
+          '<button type="button" data-v="' + v + '" aria-pressed="' + ((t.lang || 'en') === v) + '">' + l + '</button>').join('') + '</div>' +
+        '<div class="hint">Español or Both: after saving, tap <strong>Spanish Talking Points</strong> to type the Spanish for each point.</div>' : '') +
 
       '<div class="section-title" id="t-ptitle">' + (isTalk ? 'Talking Points' : 'Other Topics') + '</div>' +
       (isTalk ? '<div class="hint" style="margin-top:0">One per hazard found. Remove any you won\'t cover.</div>' : '') +
@@ -8063,6 +8176,10 @@ function renderTrainingForm(existing, fromInspId, newKind) {
   document.getElementById('t-add').onclick = () => {
     const row = topicRow(''); list.appendChild(row); row.querySelector('input').focus();
   };
+  let lang = t.lang || 'en';
+  document.querySelectorAll('#t-lang button').forEach(b => b.onclick = () => {
+    lang = b.dataset.v; document.querySelectorAll('#t-lang button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  });
 
   const save = () => {
     const v = id => document.getElementById(id).value.trim();
@@ -8081,6 +8198,7 @@ function renderTrainingForm(existing, fromInspId, newKind) {
       topics: allTopics,
       updatedAt: now
     };
+    if (isTalk) fields.lang = lang;
     let target;
     if (existing) { Object.assign(existing, fields); target = existing; }
     else { target = Object.assign({ id: newId(), kind, attendees: [], createdAt: now }, fields); trainings.push(target); }
@@ -8109,7 +8227,10 @@ function renderTraining(t) {
       kv('Company / site', esc(t.site)) + kv('Duration', esc(t.duration)) +
       kv(sheetKind(t) === 'talk' ? 'Employees expected' : 'Employees to be trained', t.expected ? esc(t.expected) : '') +
       kv('Based on inspection', insp ? esc((insp.company || 'Untitled') + ' – ' + prettyDate(insp.date)) : '') +
+      (sheetKind(t) === 'talk' ? kv('Language', { en: 'English', es: 'Español', both: 'English and Español' }[talkLang(t)]) : '') +
     '</div>' +
+    (talkLang(t) !== 'en' && talkPoints(t).length
+      ? '<button type="button" class="btn btn-secondary es-btn" id="trEs">Spanish Talking Points <span>' + esPointsDone(t) + ' of ' + talkPoints(t).length + ' done</span></button>' : '') +
     '<div class="section-title">' + K.points + ' (' + (t.topics || []).length + ')</div>' +
     (sheetKind(t) === 'talk' && talkPoints(t).length
       ? talkPointsHtml(t, 'card tk-card')
@@ -8142,6 +8263,7 @@ function renderTraining(t) {
     };
   });
   document.getElementById('trEdit').onclick = () => go('#/train/' + t.id + '/edit');
+  const trEs = document.getElementById('trEs'); if (trEs) trEs.onclick = () => go('#/train/' + t.id + '/es');
   document.getElementById('trPrint').onclick = () => { reportAnim.start('Building your sign-in sheet', 'sheet'); go('#/train/' + t.id + '/print'); };
   document.getElementById('trDel').onclick = () => {
     if (!confirm('Delete the ' + K.one.toLowerCase() + ' "' + t.title + '" and its ' + people.length + ' signature(s)? This cannot be undone.')) return;
@@ -8161,28 +8283,30 @@ function renderTraining(t) {
 /* ---------- Sign-in screen: name, employer, finger signature ---------- */
 function renderSignIn(t) {
   const insp = t.inspectionId ? findInspection(t.inspectionId) : null;
-  setBar('Sign In', '#/train/' + t.id);
+  setBar(talkLang(t) === 'es' ? TALK_ES.signIn : talkLang(t) === 'both' ? 'Sign In / Registrarse' : 'Sign In', '#/train/' + t.id);
   // Employer choices: the inspection's employers, plus employers already typed on this sheet.
   const emps = mergeLists(insp ? employerList(insp).map(e => e.name) : [],
     (t.attendees || []).map(a => (a.employer || '').trim()).filter(Boolean));
   const app = document.getElementById('app');
+  app.classList.toggle('es-screen', talkLang(t) !== 'en');
   app.innerHTML =
     '<div class="card"><div class="card-title">' + esc(t.title) + '</div>' +
-      '<div class="meta">' + esc(prettyDate(t.date)) + (t.trainer ? ' &middot; ' + SHEET_KIND[sheetKind(t)].leader + ': ' + esc(t.trainer) : '') + '</div>' +
-      '<div class="meta">' + (t.attendees || []).length + (t.expected ? ' of ' + esc(t.expected) : '') + ' signed so far</div></div>' +
-    '<label for="a-name">Printed name <span class="req">*</span></label>' +
+      '<div class="meta">' + esc(prettyDate(t.date)) + (t.trainer ? ' &middot; ' + tl(t, SHEET_KIND[sheetKind(t)].leader, 'leader') + ': ' + esc(t.trainer) : '') + '</div>' +
+      '<div class="meta">' + (t.attendees || []).length + (t.expected ? ' ' + (talkLang(t) === 'es' ? TALK_ES.of : 'of') + ' ' + esc(t.expected) : '') + ' ' +
+        (talkLang(t) === 'es' ? TALK_ES.signed : talkLang(t) === 'both' ? 'signed so far / ' + TALK_ES.signed : 'signed so far') + '</div></div>' +
+    '<label for="a-name">' + tl(t, 'Printed name', 'name') + ' <span class="req">*</span></label>' +
     '<input id="a-name" type="text" data-suggest="attendee" autocomplete="off" autocapitalize="words">' +
-    '<label for="a-emp">Employer</label>' +
+    '<label for="a-emp">' + tl(t, 'Employer', 'employer') + '</label>' +
     (emps.length
-      ? '<select id="a-emp-sel"><option value="">Select employer...</option>' +
+      ? '<select id="a-emp-sel"><option value="">' + tl(t, 'Select employer...', 'selectEmp') + '</option>' +
           emps.map(e => '<option value="' + esc(e) + '">' + esc(e) + '</option>').join('') +
-          '<option value="__other">Other (type it)</option></select>' +
-        '<input id="a-emp" type="text" data-suggest="company" autocomplete="off" autocapitalize="words" placeholder="Employer name" style="margin-top:8px" hidden>'
+          '<option value="__other">' + tl(t, 'Other (type it)', 'other') + '</option></select>' +
+        '<input id="a-emp" type="text" data-suggest="company" autocomplete="off" autocapitalize="words" placeholder="' + tl(t, 'Employer name', 'empPh') + '" style="margin-top:8px" hidden>'
       : '<input id="a-emp" type="text" data-suggest="company" autocomplete="off" autocapitalize="words">') +
-    '<label>Signature <span class="req">*</span></label>' +
+    '<label>' + tl(t, 'Signature', 'sig') + ' <span class="req">*</span></label>' +
     '<div class="sig-pad-wrap"><canvas id="a-sig" class="sig-pad" aria-label="Sign here with your finger"></canvas>' +
-      '<div class="sig-line">Sign above</div></div>' +
-    '<button type="button" class="link-btn" id="a-clear">Clear signature</button>';
+      '<div class="sig-line">' + tl(t, 'Sign above', 'signAbove') + '</div></div>' +
+    '<button type="button" class="link-btn" id="a-clear">' + tl(t, 'Clear signature', 'clear') + '</button>';
 
   const empSel = document.getElementById('a-emp-sel');
   const empBox = document.getElementById('a-emp');
@@ -8216,8 +8340,8 @@ function renderSignIn(t) {
 
   const save = next => {
     const name = document.getElementById('a-name').value.trim();
-    if (!name) { document.getElementById('a-name').focus(); showToast('Enter your printed name.', true); return; }
-    if (!hasInk) { showToast('Please sign in the box.', true); return; }
+    if (!name) { document.getElementById('a-name').focus(); showToast(tl(t, 'Enter your printed name.', 'needName'), true); return; }
+    if (!hasInk) { showToast(tl(t, 'Please sign in the box.', 'needSig'), true); return; }
     // Save the signature at a modest size to keep storage small.
     const out = document.createElement('canvas');
     const scale = Math.min(1, 600 / cv.width);
@@ -8237,8 +8361,8 @@ function renderSignIn(t) {
     }, 'image/png');
   };
   setActions([
-    makeButton('Save & Done', 'btn-secondary', () => save(false)),
-    makeButton('Save & Next Person', 'btn-primary', () => save(true))
+    makeButton(talkLang(t) === 'es' ? TALK_ES.saveDone : 'Save & Done', 'btn-secondary', () => save(false)),
+    makeButton(talkLang(t) === 'es' ? TALK_ES.saveNext : 'Save & Next Person', 'btn-primary', () => save(true))
   ]);
 }
 
@@ -8261,21 +8385,22 @@ function signInSheetHtml(t) {
   return '<div class="r-signin">' +
     '<div class="si-head">' +
       (co.logo ? '<img class="si-logo" src="' + co.logo + '" alt="">' : (co.firmName ? '<strong>' + esc(co.firmName) + '</strong>' : '')) +
-      '<h2>' + K.sheet + '</h2></div>' +
+      '<h2>' + tl(t, K.sheet, 'sheet') + '</h2></div>' +
     '<table class="r-info"><tbody>' +
-      '<tr><td>' + K.titleLbl + '</td><td>' + (esc(t.title) || blank) + '</td></tr>' +
-      '<tr><td>Date</td><td>' + esc(prettyDate(t.date)) + '</td></tr>' +
-      '<tr><td>' + K.leader + '</td><td>' + (esc(t.trainer) || blank) + '</td></tr>' +
-      '<tr><td>Company / site</td><td>' + (esc(t.site) || blank) + '</td></tr>' +
-      (t.duration ? '<tr><td>Duration</td><td>' + esc(t.duration) + '</td></tr>' : '') +
-      (t.expected ? '<tr><td>' + (sheetKind(t) === 'talk' ? 'Employees expected' : 'Employees to be trained') + '</td><td>' + esc(t.expected) + '</td></tr>' : '') +
-      '<tr><td>' + K.points + '</td><td>' + ((t.topics || []).length ? t.topics.map(esc).join('<br>') : blank) + '</td></tr>' +
+      '<tr><td>' + tl(t, K.titleLbl, 'titleLbl') + '</td><td>' + (esc(t.title) || blank) + '</td></tr>' +
+      '<tr><td>' + tl(t, 'Date', 'date') + '</td><td>' + esc(prettyDate(t.date)) + '</td></tr>' +
+      '<tr><td>' + tl(t, K.leader, 'leader') + '</td><td>' + (esc(t.trainer) || blank) + '</td></tr>' +
+      '<tr><td>' + tl(t, 'Company / site', 'site') + '</td><td>' + (esc(t.site) || blank) + '</td></tr>' +
+      (t.duration ? '<tr><td>' + tl(t, 'Duration', 'duration') + '</td><td>' + esc(t.duration) + '</td></tr>' : '') +
+      (t.expected ? '<tr><td>' + (sheetKind(t) === 'talk' ? tl(t, 'Employees expected', 'expected') : 'Employees to be trained') + '</td><td>' + esc(t.expected) + '</td></tr>' : '') +
+      (talkLang(t) === 'en' || sheetKind(t) !== 'talk' || !talkPoints(t).length
+        ? '<tr><td>' + K.points + '</td><td>' + ((t.topics || []).length ? t.topics.map(esc).join('<br>') : blank) + '</td></tr>' : '') +
     '</tbody></table>' +
-    (sheetKind(t) === 'talk' ? talkPointsHtml(t, 'tk-print') : '') +
-    '<p style="margin:8px 0">' + K.ack + '</p>' +
-    '<table class="si-table"><thead><tr><th class="num">#</th><th>Printed name</th><th>Employer</th><th>Signature</th></tr></thead>' +
+    (sheetKind(t) === 'talk' ? (talkLang(t) !== 'en' && talkPoints(t).length ? '<div class="tk-ptitle">' + tl(t, K.points, 'points') + '</div>' : '') + talkPointsHtml(t, 'tk-print') : '') +
+    '<p style="margin:8px 0">' + (sheetKind(t) === 'talk' ? (talkLang(t) === 'es' ? TALK_ES.ack : talkLang(t) === 'both' ? K.ack + '<br><i>' + TALK_ES.ack + '</i>' : K.ack) : K.ack) + '</p>' +
+    '<table class="si-table"><thead><tr><th class="num">#</th><th>' + tl(t, 'Printed name', 'name') + '</th><th>' + tl(t, 'Employer', 'employer') + '</th><th>' + tl(t, 'Signature', 'sig') + '</th></tr></thead>' +
     '<tbody>' + rows + '</tbody></table>' +
-    '<div class="si-trainer">' + (sheetKind(t) === 'talk' ? 'Presenter' : 'Trainer') + ' signature: ______________________________ &nbsp; Date: ______________</div>' +
+    '<div class="si-trainer">' + (sheetKind(t) === 'talk' ? tl(t, 'Presenter signature', 'presenterSig') : 'Trainer signature') + ': ______________________________ &nbsp; ' + tl(t, 'Date', 'date') + ': ______________</div>' +
   '</div>';
 }
 
@@ -8714,6 +8839,7 @@ function render() {
 
   window.scrollTo(0, 0);
   applyTheme();   // dark mode on/off for this screen (report screens stay light)
+  document.getElementById('app').classList.remove('es-screen');   // Spanish screens keep normal capitals
   updateTabbar(view, id);   // Dec 8, 2026: bottom tab bar on the main screens
   document.body.classList.toggle('home-v2', !view && setupComplete());   // Dec 9, 2026: new Home look
   // Dec 6, 2026: no background pictures behind Projects or My Inspections any more (Aldo's call).
@@ -8746,6 +8872,7 @@ function render() {
     if (!t) { showToast('That training sheet was not found.', true); return location.replace('#/'); }
     if (parts[2] === 'edit') return renderTrainingForm(t);
     if (parts[2] === 'sign') return renderSignIn(t);
+    if (parts[2] === 'es') return renderTalkSpanish(t);
     if (parts[2] === 'print') return renderTrainingPrint(t);
     return renderTraining(t);
   }
