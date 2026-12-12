@@ -1747,6 +1747,16 @@ html body .hv2 .hv2-navy .hv2-quick { background: transparent !important; color:
 html.dark body .hv2-card.hv2-navy { background: #1a2547 !important; }
 html body .in-row svg, html body .dr-item:not(.mg-t) svg, html body .tl-entry > svg { stroke: #2966ff; color: #2966ff; }
 html.dark body .in-row svg, html.dark body .dr-item:not(.mg-t) svg, html.dark body .tl-entry > svg { stroke: #7fa2ff; color: #7fa2ff; }
+/* Dec 12, 2026 (Aldo): one rounded-corner look everywhere - lists sit in the same white rounded card
+   as Needs Follow-Up on Home (16px corners, thin border), and the menu tiles, name box and backup button
+   use the same 16px corners. Rows inside keep their thin divider lines. */
+html body #app .card.in-list.in-list, html body #app .card.hz-list.hz-list {
+  background: #fff !important; border: 1px solid #dde3ee !important; border-radius: 16px !important;
+  padding: 0 14px !important; overflow: hidden !important; box-shadow: none !important; }
+html.dark body #app .card.in-list.in-list, html.dark body #app .card.hz-list.hz-list { background: #161b29 !important; border-color: #2a3245 !important; }
+html body #app .card.in-list > .in-row:last-child, html body #app .card.hz-list > .hz-row:last-child { border-bottom: 0 !important; }
+html body .drawer .mg-grid .dr-item.mg-t.mg-t.mg-t, html body .drawer .mg-prof, html body .drawer .mg-bk { border-radius: 16px !important; }
+html body #app input.pj-search { border-radius: 16px; }
 </style>
 </head>
 <body>
