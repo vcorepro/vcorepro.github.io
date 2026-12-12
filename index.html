@@ -1657,7 +1657,7 @@ html.dark .seg button { background: transparent; color: #e6e9f2; border-color: #
 html.dark .es-en { background: #1c2333; }
 .tk-es { margin-top: 6px; padding-left: 10px; border-left: 3px solid #F2C200; font-style: italic; }
 .tk-ptitle { font-weight: 700; margin: 10px 0 4px; }
-#app.es-screen label, #app.es-screen .sig-line { text-transform: none !important; }
+#app.es-screen label, #app.es-screen .sig-line, html body #app.es-screen .section-title { text-transform: none !important; }
 /* Dec 10, 2026: photo slider on the hazard card */
 .hv-strip { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .hv-strip::-webkit-scrollbar { display: none; }
@@ -1704,6 +1704,49 @@ html.dark body .drawer .mg-grid .dr-item.mg-t.mg-t.mg-t { background: #161b29 !i
 html body .drawer .mg-grid .mg-t > b, html body .drawer .mg-grid .mg-t > span { margin-left: 0 !important; flex: none !important; padding: 0 !important; }
 html body .drawer .mg-grid .mg-t > b { margin-top: 8px !important; } html body .drawer .mg-grid .mg-t > span { margin-top: 3px !important; }
 .mg-cur b { margin-left: 0; }
+/* Dec 12, 2026: Talk Library */
+.tl-entry { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; color: var(--text); cursor: pointer; padding: 14px 16px !important; margin-bottom: 14px; }
+.tl-entry > svg { width: 30px; height: 30px; flex: none; color: #000232; }
+.tl-entry > span:nth-child(2) { flex: 1; } .tl-entry b { display: block; font-size: 17px; } .tl-entry small { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+.tl-chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 12px; scrollbar-width: none; } .tl-chips::-webkit-scrollbar { display: none; }
+.tl-chips .chip { flex: none; }
+.tl-row .in-txt { flex: 1; min-width: 0; } .tl-row .in-s { display: block; color: var(--muted); }
+.tl-std { display: inline-block; font-size: 12.5px; font-weight: 700; color: #3d4559; background: #eef1f7; border-radius: 6px; padding: 1px 7px; margin: 3px 0; }
+.tl-head h2 { margin: 2px 0 4px; font-size: 22px; } .tl-head p { margin: 8px 0 0; color: var(--muted); }
+.tl-cat { font-size: 13px; font-weight: 700; color: #c0261c; text-transform: uppercase; letter-spacing: .04em; }
+.tl-sub { color: var(--muted); }
+.tl-from b, .tl-from span { display: block; } .tl-from b { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; } .tl-from span:nth-of-type(1) { font-size: 17px; font-weight: 700; margin: 2px 0; }
+.tk-ask ul { margin: 4px 0 0 20px; padding: 0; } .tk-ask li { margin: 4px 0; line-height: 1.4; }
+html.dark .tl-std { background: #2a3245; color: #c9d1e4; } html.dark .tl-entry > svg { color: #c9d1e4; }
+html body button.card.tl-entry { display: flex !important; flex-direction: row !important; align-items: center !important; }
+html body .tl-row .in-s { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+/* Dec 12, 2026 (Aldo): the consultant box matches the Back Up Now button - white rounded box, navy outline */
+html body .drawer .mg-prof { margin: 14px 14px 0; border: 1.5px solid #000232; border-radius: 12px; background: #fff; overflow: hidden; }
+html body .drawer .mg-prof .mg-me { padding: 14px 16px 12px; background: transparent; }
+html body .drawer .mg-prof .mg-cur { padding: 0 16px 14px; background: transparent; }
+html body .drawer .mg-grid { border-top: 0; }
+html.dark body .drawer .mg-prof { background: transparent; border-color: #7fa2ff; }
+html.dark body .drawer .mg-prof .mg-me, html.dark body .drawer .mg-prof .mg-cur { background: transparent; }
+/* Dec 12, 2026 (Aldo picked "Navy and blue"): navy name box, VCORE blue icons, blue backup button */
+html body .drawer .mg-prof { background: #000232 !important; border-color: #000232 !important; }
+html body .drawer .mg-prof .dr-me-t b { color: #fff !important; } html body .drawer .mg-prof .dr-me-t span { color: #c9d1e4 !important; }
+html body .drawer .mg-prof .dr-av { background: #2966ff !important; }
+html body .drawer .mg-t svg { stroke: #2966ff !important; }
+html body .drawer .mg-bk, html body .drawer .mg-bk.due { background: #2966ff !important; border-color: #2966ff !important; color: #fff !important; }
+html body .drawer .mg-bk span { color: #dfe7ff !important; }
+html.dark body .drawer .mg-prof { background: #1a2547 !important; border-color: #1a2547 !important; }
+html.dark body .drawer .mg-t svg { stroke: #7fa2ff !important; }
+/* Dec 12, 2026 (Aldo): "Navy and blue" across the app - the main card on Home is navy like the menu's
+   name box, buttons on it are VCORE blue, and line icons in rows and cards are VCORE blue. */
+html body .hv2-card.hv2-navy { background: #000232 !important; border: 0 !important; border-left: 0 !important; color: #fff; }
+html body .hv2-navy .hv2-t { color: #fff; } html body .hv2-navy .hv2-s, html body .hv2-navy .dl { color: #c9d1e4; }
+html body .hv2-navy .hv2-k, html body .hv2-navy .hv2-k.blue { color: #8fb0ff; }
+html body .hv2-navy .hv2-prog { background: rgba(255,255,255,.18); }
+html body .hv2-navy .btn-primary, html body .hv2 .hv2-navy .hv2-new { background: #2966ff !important; color: #fff !important; border: 0 !important; }
+html body .hv2 .hv2-navy .hv2-quick { background: transparent !important; color: #fff !important; border: 2px solid #fff !important; }
+html.dark body .hv2-card.hv2-navy { background: #1a2547 !important; }
+html body .in-row svg, html body .dr-item:not(.mg-t) svg, html body .tl-entry > svg { stroke: #2966ff; color: #2966ff; }
+html.dark body .in-row svg, html.dark body .dr-item:not(.mg-t) svg, html.dark body .tl-entry > svg { stroke: #7fa2ff; color: #7fa2ff; }
 </style>
 </head>
 <body>
@@ -3218,12 +3261,11 @@ function openMenu() {
     const subLine = [me.consultantCerts, me.firmName].filter(Boolean).join(' · ');
     html = '<div class="dr-panel mg-panel" role="dialog" aria-label="Menu">' +
       '<div class="mg-top"><button type="button" class="dr-close" aria-label="Close menu">&#10005;</button><span>Menu</span></div>' +
-      '<div class="mg-me"><button type="button" class="dr-av" id="drAv" aria-label="' + (me.profilePhoto ? 'Change profile photo' : 'Add profile photo') + '">' +
+      '<div class="mg-prof"><div class="mg-me"><button type="button" class="dr-av" id="drAv" aria-label="' + (me.profilePhoto ? 'Change profile photo' : 'Add profile photo') + '">' +
         (me.profilePhoto ? '<img src="' + me.profilePhoto + '" alt="">' : '<span>' + esc(initials(me.consultantName)) + '</span>') + avBadge(me) + '</button>' +
         '<input type="file" id="drAvIn" accept="image/*" hidden>' +
         '<button type="button" class="dr-me-t" data-k="settings"><b>' + esc(titleLine) + '</b>' + (subLine ? '<span>' + esc(subLine) + '</span>' : '') + '</button></div>' +
-      (cur ? '<button type="button" class="mg-cur" data-id="' + esc(cur.id) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>' +
-        'In progress: <b>' + esc(cur.company || 'Inspection') + '</b></button>' : '') +
+      /* Dec 12, 2026 (Aldo): no In progress line in the menu */ '' + '</div>' +
       '<div class="mg-grid">' +
         tile('home', 'Home', 'Today and follow-ups') +
         tile('new', 'New Inspection', 'Pick a project and start') +
@@ -4991,7 +5033,7 @@ function renderHome() {
     const hz = cur.hazards || [];
     const toFix = hz.filter(h => formatIssues(h, cur).length).length;
     const pct = hz.length ? Math.round(100 * (hz.length - toFix) / hz.length) : 0;
-    html += '<div class="hv2-card hv2-cur">' +
+    html += '<div class="hv2-card hv2-cur hv2-navy">' +
       '<div class="hv2-k blue">In Progress</div>' +
       '<div class="hv2-t">' + esc(cur.company || 'Inspection') + '</div>' +
       '<div class="hv2-s">Today &middot; ' + esc(clientOf(cur).name || 'No client set') + '</div>' +
@@ -5007,8 +5049,8 @@ function renderHome() {
       '<button type="button" class="hv2-card hv2-num" data-go="#/summary/open"><b class="op">' + openN + '</b><span>Open Hazards</span></button>' +
       '<button type="button" class="hv2-card hv2-num" data-go="#/summary/closed"><b class="ok">' + closedWk + '</b><span>Closed This Week</span></button></div>';
   } else {
-    html += '<div class="hv2-card">' +
-      '<div class="hv2-k">Start Field Work</div>' +
+    html += '<div class="hv2-card hv2-navy">' +
+      '<div class="hv2-k blue">Start Field Work</div>' +
       '<button type="button" class="btn hv2-new" id="tNew">+ New Inspection</button>' +
       '<button type="button" class="btn hv2-quick" id="hvQuick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Quick Add Hazard</button>' +
       '<div class="hv2-s" style="margin-top:10px">No inspection in progress. Start a full inspection or snap one hazard.</div></div>';
@@ -6202,7 +6244,8 @@ function renderTrainingList(kind) {
   let html = '';
   if (sorted.length === 0) {
     html += '<div class="empty"><p><strong>No ' + K.many.toLowerCase() + ' yet.</strong></p>' +
-            '<p>Tap <strong>+ New ' + K.one + '</strong> below, or start one from an inspection\'s findings.</p></div>';
+            '<p>' + (kind === 'talk' ? 'Pick a ready-made talk from the <strong>Talk Library</strong>, or tap <strong>+ New Toolbox Talk</strong> to build one from an inspection\'s findings.' :
+              'Tap <strong>+ New ' + K.one + '</strong> below, or start one from an inspection\'s findings.') + '</p></div>';
   } else {
     html += '<input type="search" id="trSearch" class="pj-search" placeholder="Search ' + (kind === 'talk' ? 'topic' : 'training') + ', site or date" autocomplete="off">' +
             '<div class="section-title">' + K.many + ' (' + sorted.length + ')</div><div class="card in-list" id="trList">' +
@@ -6216,11 +6259,85 @@ function renderTrainingList(kind) {
             (t.site ? '<span class="in-cl">' + esc(t.site) + '</span>' : '') + '</span></span></button>';
       }).join('') + '<div class="pj-none empty" hidden>Nothing matches that search.</div></div>';
   }
+  // Dec 12, 2026: ready-made talks
+  if (kind === 'talk') html = '<button type="button" class="card tl-entry" id="tlOpen">' + I_TALK +
+    '<span><b>Talk Library</b><small>' + TALK_LIB.length + ' ready-made construction talks · English and Español</small></span>' +
+    '<span class="row-chev" aria-hidden="true">&rsaquo;</span></button>' + html;
   app.innerHTML = html;
+  const tlOpen = document.getElementById('tlOpen'); if (tlOpen) tlOpen.onclick = () => go('#/library');
   const box = document.getElementById('trList');
   if (box) wireProjectSearch(document.getElementById('trSearch'), box);
   app.querySelectorAll('.tr-row').forEach(r => { r.onclick = () => go('#/train/' + r.dataset.tid); });
   setActions([makeButton('+ New ' + K.one, 'btn-primary', () => go(K.newHash))]);
+}
+
+/* ---------- SCREEN: Talk Library (Dec 12, 2026) ----------
+   Search box, category chips, then one plain row per talk: title, main standard, one-line summary. */
+let libCat = '', libQuery = '', libLang = 'en';
+function renderTalkLib() {
+  setBar('Talk Library', '#/talks');
+  const app = document.getElementById('app');
+  app.innerHTML = '<input type="search" id="tlSearch" class="pj-search" placeholder="Search topic or standard" autocomplete="off" value="' + esc(libQuery) + '">' +
+    '<div class="tl-chips">' + [['', 'All']].concat(TALK_LIB_CATS.map(c => [c[0], c[1]])).map(c =>
+      '<button type="button" class="chip" data-c="' + c[0] + '" aria-pressed="' + (libCat === c[0]) + '">' + c[1] + '</button>').join('') + '</div>' +
+    '<div class="card in-list" id="tlList"></div>';
+  const list = document.getElementById('tlList');
+  const draw = () => {
+    const q = libQuery.trim().toLowerCase();
+    const rows = TALK_LIB.filter(L => (!libCat || L.cat === libCat) &&
+      (!q || [L.t, L.tEs, L.std, L.s].concat(L.p.map(x => x[0] + ' ' + x[1])).join(' ').toLowerCase().indexOf(q) >= 0));
+    list.innerHTML = rows.length ? rows.map(L =>
+      '<button type="button" class="in-row tl-row" data-id="' + L.id + '"><span class="in-txt">' +
+        '<span class="in-t">' + esc(L.t) + '</span>' +
+        '<span class="tl-std">' + esc(L.std) + '</span>' +
+        '<span class="in-s">' + esc(L.s) + '</span></span><span class="row-chev" aria-hidden="true">&rsaquo;</span></button>').join('')
+      : '<div class="empty">Nothing matches that search.</div>';
+    list.querySelectorAll('.tl-row').forEach(r => r.onclick = () => go('#/library/' + r.dataset.id));
+  };
+  draw();
+  document.getElementById('tlSearch').oninput = e => { libQuery = e.target.value; draw(); };
+  app.querySelectorAll('.tl-chips .chip').forEach(b => b.onclick = () => {
+    libCat = b.dataset.c;
+    app.querySelectorAll('.tl-chips .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    draw();
+  });
+  setActions([]);
+}
+
+/* Screen: one library talk - language, numbered talking points with the standard, Ask the Crew,
+   then Start Sign-In Sheet (saves a Toolbox Talk with these points and opens it to fill in the site). */
+function renderTalkLibTopic(L) {
+  setBar('Toolbox Talk', '#/library');
+  const app = document.getElementById('app');
+  const draw = () => {
+    const lang = libLang;
+    const fake = { libId: L.id, kind: 'talk', lang };
+    app.classList.toggle('es-screen', lang !== 'en');
+    app.innerHTML = '<div class="card tl-head"><div class="tl-cat">' + esc((TALK_LIB_CATS.find(c => c[0] === L.cat) || [])[1] || '') + '</div>' +
+        '<h2>' + esc(lang === 'es' ? L.tEs : L.t) + '</h2>' + (lang === 'both' ? '<div class="tl-sub"><i>' + esc(L.tEs) + '</i></div>' : '') +
+        '<div class="tl-std">' + esc(L.std) + '</div><p>' + esc(lang === 'es' ? L.sEs : L.s) + '</p></div>' +
+      '<label>Language / Idioma</label><div class="seg" id="tl-lang">' +
+        [['en', 'English'], ['es', 'Español'], ['both', 'Both / Ambos']].map(([v, l]) =>
+          '<button type="button" data-v="' + v + '" aria-pressed="' + (lang === v) + '">' + l + '</button>').join('') + '</div>' +
+      '<div class="section-title">' + (lang === 'es' ? 'Puntos de la charla' : lang === 'both' ? 'Talking Points / Puntos de la charla' : 'Talking Points') + ' (' + L.p.length + ')</div>' +
+      talkPointsHtml(fake, 'card tk-card') +
+      '<div class="hint">Standards checked against osha.gov. Spanish is a draft – review it before your first talk.</div>';
+    app.querySelectorAll('#tl-lang button').forEach(b => b.onclick = () => { libLang = b.dataset.v; draw(); });
+  };
+  draw();
+  const start = () => {
+    const co = loadCompany(), now = new Date().toISOString();
+    const cur = inspections.filter(i => i.date === todayISO()).sort((x, y) => (y.updatedAt || '').localeCompare(x.updatedAt || ''))[0];
+    const t = { id: newId(), kind: 'talk', libId: L.id, lang: libLang,
+      title: libLang === 'es' ? L.tEs : L.t, date: todayISO(), trainer: co.consultantName || '',
+      site: cur ? [cur.company, (cur.siteAddress || '').replace(/\n/g, ', ')].filter(Boolean).join(' – ') : '',
+      duration: '15 minutes', expected: '', inspectionId: cur ? cur.id : '', topics: [], attendees: [], createdAt: now, updatedAt: now };
+    trainings.push(t);
+    if (!saveTrainings()) return;
+    showToast('Toolbox Talk saved – check the details');
+    go('#/train/' + t.id + '/edit');
+  };
+  setActions([makeButton('Start Sign-In Sheet', 'btn-primary', start)]);
 }
 // Row icons for the two lists (same line style as the menu icons).
 const I_TALK  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H10l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg>';
@@ -7997,6 +8114,7 @@ function topicsFromFindings(insp) {
    the sheet, the talk shows what was found, why it matters and what to do - taken from the
    inspection's own hazard items (observation, potential effect, recommended action). */
 function talkPoints(t) {
+  if (t.libId) { const L = findLib(t.libId); return L ? libPoints(L) : []; }   // Dec 12, 2026: from the Talk Library
   const insp = t.inspectionId ? findInspection(t.inspectionId) : null;
   if (!insp) return [];
   const keep = new Set((t.topics || []).map(x => x.toLowerCase()));
@@ -8013,6 +8131,579 @@ function talkPoints(t) {
                effect: (h.potentialEffect || '').trim(), action: (h.recommendedAction || '').trim() });
   });
   return out;
+}
+/* ---------- Toolbox Talk Library (Dec 12, 2026) ----------
+   Ready-made construction toolbox talks. Each talking point names the 29 CFR 1926 rule it comes from
+   (or the 1910 rule that 1926 adopts). Standard numbers were checked against osha.gov, Dec 12, 2026.
+   The talks are written in plain words for the crew; they are not the standard text.
+   Spanish (es) is a first draft for Aldo to review.
+   Fields: id, cat (chip), t / tEs (title), std (main standard), s / sEs (one-line summary),
+           p = talking points [standard, heading, heading (es), what to say, what to say (es)],
+           q = Ask the Crew [question, question (es)]. */
+const TALK_LIB_CATS = [
+  ['falls', 'Falls', 'Caídas'], ['struck', 'Struck-By', 'Golpeado por'], ['caught', 'Caught-In', 'Atrapado'],
+  ['elec', 'Electrical', 'Electricidad'], ['health', 'Health', 'Salud'], ['tools', 'Tools and Fire', 'Herramientas y fuego'],
+  ['site', 'Site', 'Obra']
+];
+const TALK_LIB = [
+  { id: 'falls-edges', cat: 'falls', t: 'Falls – Unprotected Sides and Edges', tEs: 'Caídas – Lados y bordes sin protección',
+    std: '1926.501(b)(1)', s: 'Six feet is the trigger. Guardrails, nets or a harness.', sEs: 'Seis pies es el límite. Barandales, redes o arnés.',
+    p: [
+      ['1926.501(b)(1)', 'Six feet and up', 'Seis pies o más',
+       'Any open side or edge 6 feet or more above a lower level needs protection: guardrails, a safety net, or a personal fall arrest system.',
+       'Todo lado o borde abierto a 6 pies o más sobre un nivel inferior necesita protección: barandales, red de seguridad o un sistema personal de detención de caídas.'],
+      ['1926.502(b)(1)', 'Top rail height', 'Altura del barandal superior',
+       'The top rail sits at 42 inches, plus or minus 3 inches, above the walking surface.',
+       'El barandal superior va a 42 pulgadas, más o menos 3 pulgadas, sobre la superficie donde se camina.'],
+      ['1926.502(b)(2)', 'Midrails', 'Barandal intermedio',
+       'Put in a midrail, screen or mesh between the top rail and the floor when there is no wall or parapet at least 21 inches high.',
+       'Ponga un barandal intermedio, malla o pantalla entre el barandal superior y el piso cuando no haya muro o pretil de al menos 21 pulgadas.'],
+      ['1926.502(b)(3)', 'Strong enough', 'Suficientemente fuerte',
+       'Guardrails must hold at least 200 pounds pushed out or down near the top edge. Never lean on, sit on or tie loads to a rail you have not checked.',
+       'El barandal debe resistir al menos 200 libras empujando hacia afuera o hacia abajo cerca del borde superior. No se recargue, no se siente ni amarre cargas a un barandal sin revisarlo.'],
+      ['1926.21(b)(2)', 'Report missing rails', 'Reporte barandales faltantes',
+       'If a rail is down or removed for work, stop and tell your foreman. Put it back or tie off before anyone works near the edge.',
+       'Si un barandal está caído o se quitó para trabajar, pare y avise a su capataz. Vuelva a ponerlo o amárrese antes de que alguien trabaje cerca del borde.']
+    ],
+    q: [['Where on this job are we working 6 feet or more above a lower level?', '¿En qué partes de esta obra trabajamos a 6 pies o más sobre un nivel inferior?'],
+        ['Who puts the rail back after it is removed for a delivery?', '¿Quién vuelve a poner el barandal después de quitarlo para una entrega?'],
+        ['What do you do if you find an open edge with no protection?', '¿Qué hace si encuentra un borde abierto sin protección?']] },
+
+  { id: 'holes', cat: 'falls', t: 'Floor Holes and Skylights', tEs: 'Hoyos en el piso y tragaluces',
+    std: '1926.501(b)(4)', s: 'Cover it, secure it, mark it.', sEs: 'Cúbralo, asegúrelo, márquelo.',
+    p: [
+      ['1926.501(b)(4)(i)', 'Holes and skylights', 'Hoyos y tragaluces',
+       'Holes and skylights more than 6 feet above a lower level need a cover, guardrails around them, or a personal fall arrest system.',
+       'Los hoyos y tragaluces a más de 6 pies sobre un nivel inferior necesitan tapa, barandales alrededor o un sistema personal de detención de caídas.'],
+      ['1926.501(b)(4)(ii)', 'Tripping into holes', 'Tropezar en hoyos',
+       'Even small holes need covers so no one trips in, steps in or steps through.',
+       'Aun los hoyos pequeños necesitan tapa para que nadie tropiece, meta el pie o caiga a través.'],
+      ['1926.502(i)(2)', 'Strong covers', 'Tapas resistentes',
+       'A cover must hold at least twice the weight of the workers, equipment and materials that could be on it at one time.',
+       'La tapa debe resistir al menos el doble del peso de los trabajadores, equipo y materiales que puedan estar encima al mismo tiempo.'],
+      ['1926.502(i)(3)', 'Secured covers', 'Tapas aseguradas',
+       'Fasten covers down so wind, equipment or people cannot knock them out of place.',
+       'Fije las tapas para que el viento, el equipo o las personas no las muevan.'],
+      ['1926.502(i)(4)', 'Marked covers', 'Tapas marcadas',
+       'Mark covers "HOLE" or "COVER" or color-code them. Never pick up a marked cover unless you are protecting the hole another way.',
+       'Marque las tapas con "HOLE" o "COVER" (HOYO o TAPA) o con un color. Nunca levante una tapa marcada si no va a proteger el hoyo de otra manera.']
+    ],
+    q: [['Where are the open holes and skylights on this site today?', '¿Dónde están los hoyos abiertos y tragaluces en la obra hoy?'],
+        ['Is a sheet of plywood with nothing on it a cover?', '¿Una hoja de triplay sin marcar ni fijar es una tapa?'],
+        ['Who do you tell if you find a cover moved?', '¿A quién le avisa si encuentra una tapa movida?']] },
+
+  { id: 'pfas', cat: 'falls', t: 'Harnesses, Lanyards and Anchors', tEs: 'Arneses, cuerdas y anclajes',
+    std: '1926.502(d)', s: 'Strong anchor, short free fall, inspect before use.', sEs: 'Anclaje fuerte, caída libre corta, inspeccione antes de usar.',
+    p: [
+      ['1926.502(d)(15)', 'Anchor strength', 'Resistencia del anclaje',
+       'Each anchor must hold 5,000 pounds per worker tied to it, unless a qualified person designed the system with a safety factor of at least two.',
+       'Cada anclaje debe resistir 5,000 libras por trabajador amarrado, a menos que una persona calificada diseñe el sistema con un factor de seguridad de al menos dos.'],
+      ['1926.502(d)(16)(iii)', 'Free fall', 'Caída libre',
+       'Rig the system so you cannot free fall more than 6 feet or hit a lower level. Anchor at or above the D-ring when you can.',
+       'Arme el sistema para que no caiga libremente más de 6 pies ni pegue con un nivel inferior. Ánclese a la altura del anillo D o más arriba cuando pueda.'],
+      ['1926.502(d)(21)', 'Inspect before each use', 'Inspeccione antes de cada uso',
+       'Check the harness, lanyard and hardware before each use for cuts, burns, frayed webbing and damaged hooks. Take damaged gear out of service.',
+       'Revise el arnés, la cuerda y los herrajes antes de cada uso: cortes, quemaduras, cinta deshilachada y ganchos dañados. Saque de servicio el equipo dañado.'],
+      ['1926.502(d)(20)', 'Rescue plan', 'Plan de rescate',
+       'We must be able to rescue a fallen worker quickly. Know who calls, who brings the lift or ladder, and where it is.',
+       'Debemos poder rescatar rápido a un trabajador que cayó. Sepa quién llama, quién trae la plataforma o escalera y dónde está.'],
+      ['1926.502(d)(19)', 'After a fall', 'Después de una caída',
+       'Gear that has stopped a fall is removed from service right away and not used again until a competent person says it is safe.',
+       'El equipo que detuvo una caída se saca de servicio de inmediato y no se vuelve a usar hasta que una persona competente diga que es seguro.']
+    ],
+    q: [['What on this site is strong enough to anchor to?', '¿Qué hay en esta obra suficientemente fuerte para anclarse?'],
+        ['Show me how you check your harness before you put it on.', 'Enséñeme cómo revisa su arnés antes de ponérselo.'],
+        ['If someone is hanging in a harness, what do we do first?', 'Si alguien queda colgado en el arnés, ¿qué hacemos primero?']] },
+
+  { id: 'ladders', cat: 'falls', t: 'Portable Ladders', tEs: 'Escaleras portátiles',
+    std: '1926.1053', s: 'Three feet above, 1-to-4 angle, face the ladder.', sEs: 'Tres pies arriba, ángulo 1 a 4, de frente a la escalera.',
+    p: [
+      ['1926.1053(b)(1)', 'Three feet above the landing', 'Tres pies sobre el descanso',
+       'An extension ladder used to reach an upper level must stick out at least 3 feet above the landing, or be tied off with a grab rail.',
+       'Una escalera de extensión para subir a otro nivel debe sobresalir al menos 3 pies arriba del descanso, o estar amarrada con un agarradero.'],
+      ['1926.1053(b)(5)(i)', 'The 1-to-4 angle', 'El ángulo de 1 a 4',
+       'Set the foot out 1 foot for every 4 feet of height to where the ladder rests.',
+       'Separe la base 1 pie por cada 4 pies de altura hasta donde se apoya la escalera.'],
+      ['1926.1053(b)(6)', 'Stable and level', 'Firme y nivelada',
+       'Use ladders only on stable, level ground unless they are secured so they cannot slide or tip.',
+       'Use las escaleras solo en suelo firme y nivelado, a menos que estén aseguradas para que no se resbalen ni se volteen.'],
+      ['1926.1053(b)(13)', 'Stepladder top', 'Parte de arriba de la escalera de tijera',
+       'Never stand on the top or the top step of a stepladder. Never climb the back cross-braces.',
+       'Nunca se pare en la tapa ni en el último peldaño de una escalera de tijera. Nunca suba por los travesaños de atrás.'],
+      ['1926.1053(b)(20)', 'Face the ladder', 'De frente a la escalera',
+       'Face the ladder going up and down, and do not carry anything that could make you lose your balance.',
+       'Suba y baje de frente a la escalera y no cargue nada que le haga perder el equilibrio.'],
+      ['1926.1053(b)(16)', 'Damaged ladders', 'Escaleras dañadas',
+       'A ladder with broken rungs, bent rails or missing feet gets tagged "Do Not Use" and taken out of service right away.',
+       'Una escalera con peldaños rotos, rieles doblados o sin zapatas se marca "No Usar" y se saca de servicio de inmediato.']
+    ],
+    q: [['Is that ladder the right size for the job, or are you reaching?', '¿Esa escalera es del tamaño correcto o tiene que estirarse?'],
+        ['How do you get tools up without carrying them in your hands?', '¿Cómo sube las herramientas sin cargarlas en las manos?'],
+        ['What do you do with a damaged ladder you find on site?', '¿Qué hace con una escalera dañada que encuentra en la obra?']] },
+
+  { id: 'stairways', cat: 'falls', t: 'Stairways and Access', tEs: 'Escaleras fijas y acceso',
+    std: '1926.1052', s: 'Rails at four risers, no unfilled pan stairs.', sEs: 'Barandales desde cuatro escalones, no use escaleras sin rellenar.',
+    p: [
+      ['1926.1051(a)', 'Access at 19 inches', 'Acceso desde 19 pulgadas',
+       'Where there is a step up or down of 19 inches or more and no ramp, we need a stairway or a ladder.',
+       'Donde hay un desnivel de 19 pulgadas o más y no hay rampa, necesitamos una escalera fija o portátil.'],
+      ['1926.1052(c)(1)', 'Handrails and stair rails', 'Pasamanos y barandales',
+       'Stairs with four or more risers, or rising more than 30 inches, need a handrail and a stair rail on each open side.',
+       'Las escaleras con cuatro o más escalones, o que suben más de 30 pulgadas, necesitan pasamanos y barandal en cada lado abierto.'],
+      ['1926.1052(b)(1)', 'Pan stairs', 'Escaleras de charola',
+       'Do not walk on metal pan stairs that are not filled yet unless the treads are fitted with temporary solid material.',
+       'No camine en escaleras de charola de metal que no estén rellenas, a menos que tengan material sólido temporal en los escalones.'],
+      ['1926.1052(a)(7)', 'Slippery stairs', 'Escaleras resbalosas',
+       'Clean up mud, ice, water and debris before using the stairs.',
+       'Limpie el lodo, hielo, agua y basura antes de usar la escalera.'],
+      ['1926.1051(a)(3)', 'Keep access clear', 'Mantenga libre el acceso',
+       'If there is only one way between levels, keep it clear. If work blocks it, a second way must be provided.',
+       'Si solo hay un acceso entre niveles, manténgalo libre. Si el trabajo lo bloquea, debe haber un segundo acceso.']
+    ],
+    q: [['Which stairs on this site are missing a rail?', '¿Qué escaleras de esta obra no tienen barandal?'],
+        ['What is stored on the stairs right now that should not be?', '¿Qué hay guardado en las escaleras ahora que no debería estar?'],
+        ['If the main stair is blocked, how do you get down?', 'Si la escalera principal está bloqueada, ¿cómo baja?']] },
+
+  { id: 'scaffolds', cat: 'falls', t: 'Scaffolds', tEs: 'Andamios',
+    std: '1926.451', s: 'Inspected each shift, fully planked, real access.', sEs: 'Inspeccionado cada turno, con tablones completos y acceso seguro.',
+    p: [
+      ['1926.451(f)(3)', 'Inspected each shift', 'Inspección cada turno',
+       'A competent person inspects the scaffold for visible defects before each work shift. Do not use it until it is checked.',
+       'Una persona competente inspecciona el andamio antes de cada turno. No lo use hasta que esté revisado.'],
+      ['1926.451(b)(1)', 'Fully planked', 'Tablones completos',
+       'Each working level must be fully planked or decked. No open gaps.',
+       'Cada nivel de trabajo debe tener tablones o plataforma completa. Sin espacios abiertos.'],
+      ['1926.451(c)(2)', 'Base plates and mud sills', 'Placas base y durmientes',
+       'Legs sit on base plates and mud sills or another firm base. Never on blocks, bricks or loose dirt.',
+       'Las patas van sobre placas base y durmientes u otra base firme. Nunca sobre bloques, ladrillos o tierra suelta.'],
+      ['1926.451(e)(1)', 'Safe access', 'Acceso seguro',
+       'When the platform is more than 2 feet above or below where you get on, use a ladder, stair tower or ramp. Never climb the cross braces.',
+       'Cuando la plataforma está a más de 2 pies arriba o abajo de donde se sube, use escalera, torre de escaleras o rampa. Nunca suba por las crucetas.'],
+      ['1926.451(g)(1)', 'Fall protection over 10 feet', 'Protección contra caídas arriba de 10 pies',
+       'Workers more than 10 feet up on a scaffold need guardrails or a personal fall arrest system.',
+       'Los trabajadores a más de 10 pies de altura en un andamio necesitan barandales o un sistema personal de detención de caídas.'],
+      ['1926.451(f)(7)', 'Changes by a competent person', 'Cambios con persona competente',
+       'Only build, move, take down or change a scaffold under a competent person\'s supervision. Do not remove braces or rails yourself.',
+       'Solo arme, mueva, desarme o modifique un andamio bajo la supervisión de una persona competente. No quite crucetas ni barandales por su cuenta.']
+    ],
+    q: [['Who is the competent person for scaffolds on this job?', '¿Quién es la persona competente para andamios en esta obra?'],
+        ['What does the scaffold tag tell you?', '¿Qué le dice la etiqueta del andamio?'],
+        ['What do you do if a plank or rail is missing?', '¿Qué hace si falta un tablón o un barandal?']] },
+
+  { id: 'aerial-lifts', cat: 'falls', t: 'Boom and Scissor Lifts', tEs: 'Plataformas de pluma y de tijera',
+    std: '1926.453', s: 'Authorized operators, test controls, stay on the floor.', sEs: 'Operadores autorizados, pruebe controles, quédese en el piso.',
+    p: [
+      ['1926.453(b)(2)(ii)', 'Authorized operators only', 'Solo operadores autorizados',
+       'Only people authorized and trained on that lift may run it.',
+       'Solo las personas autorizadas y entrenadas en esa plataforma pueden operarla.'],
+      ['1926.453(b)(2)(i)', 'Test controls daily', 'Pruebe controles a diario',
+       'Test the lift controls each day before use.',
+       'Pruebe los controles de la plataforma cada día antes de usarla.'],
+      ['1926.453(b)(2)(iv)', 'Stay on the floor', 'Quédese en el piso',
+       'Stand firmly on the basket floor. Do not sit or climb on the rails, and never use planks or ladders in the basket.',
+       'Párese firme en el piso de la canasta. No se siente ni se suba a los barandales, y nunca use tablones o escaleras dentro de la canasta.'],
+      ['1926.453(b)(2)(v)', 'Tie off in a boom lift', 'Amárrese en la plataforma de pluma',
+       'In a boom lift, wear fall protection with the lanyard attached to the boom or basket anchor, not to a nearby pole or structure.',
+       'En una plataforma de pluma, use protección contra caídas con la cuerda amarrada al anclaje de la pluma o canasta, no a un poste o estructura cercana.'],
+      ['1926.453(b)(2)(vi)', 'Load limits', 'Límites de carga',
+       'Never go over the rated load for the platform, including people, tools and material.',
+       'Nunca pase la carga nominal de la plataforma, incluyendo personas, herramientas y material.'],
+      ['1926.451(g)(1)', 'Scissor lift rails', 'Barandales de la tijera',
+       'In a scissor lift, the guardrails are your fall protection. Keep the gate or chain closed and do not stand on the mid-rail.',
+       'En una plataforma de tijera, los barandales son su protección contra caídas. Mantenga la puerta o cadena cerrada y no se pare en el barandal intermedio.']
+    ],
+    q: [['Who here is authorized to run the lifts on this job?', '¿Quién está autorizado para operar las plataformas en esta obra?'],
+        ['Where is the ground soft, sloped or full of holes?', '¿Dónde está el suelo blando, inclinado o con hoyos?'],
+        ['What overhead hazards are near where we use the lift?', '¿Qué peligros hay arriba cerca de donde usamos la plataforma?']] },
+
+  { id: 'struck-equip', cat: 'struck', t: 'Struck-By – Vehicles and Equipment', tEs: 'Golpeado por vehículos y equipo',
+    std: '1926.602(a)(9)', s: 'Backup alarms, spotters, eye contact.', sEs: 'Alarmas de reversa, señaleros, contacto visual.',
+    p: [
+      ['1926.602(a)(9)(ii)', 'Backing earthmoving equipment', 'Equipo de movimiento de tierra en reversa',
+       'Equipment with a blocked rear view backs up only with a working backup alarm or a spotter signaling it is safe.',
+       'El equipo con la vista trasera bloqueada solo retrocede con alarma de reversa funcionando o con un señalero indicando que es seguro.'],
+      ['1926.601(b)(4)', 'Backing trucks', 'Camiones en reversa',
+       'Trucks and other vehicles with a blocked rear view need a backup alarm that can be heard, or a spotter.',
+       'Camiones y otros vehículos con la vista trasera bloqueada necesitan alarma de reversa que se escuche, o un señalero.'],
+      ['1926.602(a)(9)(i)', 'Horns', 'Bocinas',
+       'Loaders, rollers, dozers and similar machines need a working horn, sounded as needed when moving.',
+       'Cargadores, aplanadoras, tractores y máquinas similares necesitan bocina funcionando y tocarla cuando sea necesario al moverse.'],
+      ['1926.601(b)(9)', 'Seat belts', 'Cinturones de seguridad',
+       'Wear the seat belt in vehicles that have them.',
+       'Use el cinturón de seguridad en los vehículos que lo tienen.'],
+      ['1926.21(b)(2)', 'Make eye contact', 'Haga contacto visual',
+       'Never walk behind moving equipment. Get the operator\'s attention and eye contact before you walk near it.',
+       'Nunca camine detrás de equipo en movimiento. Llame la atención del operador y haga contacto visual antes de acercarse.'],
+      ['1926.651(d)', 'Vests near traffic', 'Chalecos cerca del tráfico',
+       'Workers exposed to public traffic wear high-visibility vests or clothing.',
+       'Los trabajadores expuestos al tráfico público usan chalecos o ropa de alta visibilidad.']
+    ],
+    q: [['Where do trucks and equipment back up on this site?', '¿Dónde retroceden los camiones y el equipo en esta obra?'],
+        ['Who is the spotter today, and what are the hand signals?', '¿Quién es el señalero hoy y cuáles son las señales de mano?'],
+        ['Which machines have a blind spot that could hide you?', '¿Qué máquinas tienen un punto ciego donde no lo pueden ver?']] },
+
+  { id: 'struck-objects', cat: 'struck', t: 'Struck-By – Falling Objects', tEs: 'Golpeado por objetos que caen',
+    std: '1926.501(c)', s: 'Hard hats, toeboards, keep it back from the edge.', sEs: 'Cascos, rodapiés y material lejos del borde.',
+    p: [
+      ['1926.100(a)', 'Hard hats', 'Cascos',
+       'Wear a hard hat wherever something could fall on you, hit your head, or shock you.',
+       'Use casco donde algo le pueda caer, golpear la cabeza o darle una descarga.'],
+      ['1926.501(c)(1)', 'Toeboards and screens', 'Rodapiés y mallas',
+       'Use toeboards, screens or guardrail systems to stop objects from falling from higher levels.',
+       'Use rodapiés, mallas o barandales para evitar que caigan objetos de niveles superiores.'],
+      ['1926.502(j)(3)', 'Toeboard height', 'Altura del rodapié',
+       'Toeboards are at least 3½ inches tall.',
+       'Los rodapiés miden al menos 3½ pulgadas de alto.'],
+      ['1926.501(c)(2)', 'Keep material back', 'Material lejos del borde',
+       'Keep tools and material far enough back from the edge that they cannot get bumped over, or set up a canopy.',
+       'Mantenga herramientas y material lejos del borde para que no se caigan con un golpe, o instale un techo de protección.'],
+      ['1926.451(h)(1)', 'Under scaffolds', 'Debajo de andamios',
+       'Under scaffolds, wear a hard hat and use barricades, toeboards or screens to protect people below.',
+       'Debajo de andamios, use casco y ponga barricadas, rodapiés o mallas para proteger a quien está abajo.']
+    ],
+    q: [['Where are people working above other crews today?', '¿Dónde hay gente trabajando arriba de otras cuadrillas hoy?'],
+        ['What tools could you tie off so they cannot fall?', '¿Qué herramientas podría amarrar para que no se caigan?'],
+        ['How do we keep people out of the area below overhead work?', '¿Cómo mantenemos a la gente fuera del área debajo del trabajo en altura?']] },
+
+  { id: 'cranes', cat: 'struck', t: 'Crane Loads and Swing Radius', tEs: 'Cargas de grúa y radio de giro',
+    std: '1926.1424', s: 'Barricade the swing radius, stay out of the fall zone.', sEs: 'Acordone el radio de giro, fuera de la zona de caída.',
+    p: [
+      ['1926.1424(a)(2)(i)', 'Know the swing area', 'Conozca el área de giro',
+       'Anyone working near a crane must know where the turning upper works can strike or crush them.',
+       'Todo el que trabaje cerca de una grúa debe saber dónde la parte giratoria puede golpearlo o aplastarlo.'],
+      ['1926.1424(a)(2)(ii)', 'Barricade the swing radius', 'Acordone el radio de giro',
+       'The swing radius gets control lines, warning lines, railings or similar barriers. Do not cross them.',
+       'El radio de giro lleva líneas de control, líneas de advertencia, barandales o barreras similares. No las cruce.'],
+      ['1926.1425(b)', 'Stay out of the fall zone', 'Fuera de la zona de caída',
+       'Do not stand under a suspended load. Only those hooking, unhooking, guiding or making the first attachment may be in the fall zone.',
+       'No se pare debajo de una carga suspendida. Solo quien engancha, desengancha, guía o hace la primera conexión puede estar en la zona de caída.'],
+      ['1926.1425(a)', 'Hoisting routes', 'Rutas de izaje',
+       'Loads travel on routes that keep workers as far from them as possible.',
+       'Las cargas se mueven por rutas que mantengan a los trabajadores lo más lejos posible.'],
+      ['1926.1408(a)(2)', 'Power lines', 'Líneas eléctricas',
+       'If any part of the crane, load line or load could come within 20 feet of a power line, special precautions must be in place before lifting.',
+       'Si alguna parte de la grúa, el cable o la carga puede llegar a menos de 20 pies de una línea eléctrica, debe haber precauciones especiales antes de izar.']
+    ],
+    q: [['Where is the crane\'s swing radius today, and is it barricaded?', '¿Dónde está el radio de giro de la grúa hoy y está acordonado?'],
+        ['Who is the signal person for this lift?', '¿Quién es el señalero para este izaje?'],
+        ['What would you do if a load started swinging toward you?', '¿Qué haría si una carga empezara a moverse hacia usted?']] },
+
+  { id: 'trenching', cat: 'caught', t: 'Trenches and Excavations', tEs: 'Zanjas y excavaciones',
+    std: '1926.652(a)(1)', s: 'Five feet means protection. Ladder within 25 feet.', sEs: 'Cinco pies requiere protección. Escalera a menos de 25 pies.',
+    p: [
+      ['1926.652(a)(1)', 'Cave-in protection', 'Protección contra derrumbes',
+       'Every worker in an excavation needs cave-in protection: sloping, benching, shoring or a trench box. Trenches under 5 feet are exempt only if a competent person finds no sign of a cave-in.',
+       'Todo trabajador en una excavación necesita protección contra derrumbes: talud, escalonado, apuntalamiento o caja de zanja. Las zanjas de menos de 5 pies solo quedan exentas si una persona competente no ve señales de derrumbe.'],
+      ['1926.651(k)(1)', 'Daily inspection', 'Inspección diaria',
+       'A competent person inspects the excavation daily before work starts, as needed during the shift, and after rain.',
+       'Una persona competente inspecciona la excavación cada día antes de empezar, cuando sea necesario durante el turno y después de la lluvia.'],
+      ['1926.651(c)(2)', 'Way out', 'Salida',
+       'Trenches 4 feet deep or more need a ladder, stairway or ramp within 25 feet of every worker.',
+       'Las zanjas de 4 pies o más de profundidad necesitan escalera o rampa a menos de 25 pies de cada trabajador.'],
+      ['1926.651(j)(2)', 'Spoil pile back 2 feet', 'Tierra a 2 pies del borde',
+       'Keep the spoil pile, materials and equipment at least 2 feet back from the edge.',
+       'Mantenga la tierra excavada, materiales y equipo al menos a 2 pies del borde.'],
+      ['1926.651(b)(1)', 'Utilities', 'Servicios subterráneos',
+       'Find out where underground utilities are before digging, and call the utility locator.',
+       'Averigüe dónde están los servicios subterráneos antes de excavar y llame al servicio de localización.'],
+      ['1926.651(h)(1)', 'Water in the trench', 'Agua en la zanja',
+       'Do not work in a trench with water collecting unless precautions are taken, like pumping it out.',
+       'No trabaje en una zanja donde se junta agua a menos que se tomen precauciones, como bombearla.']
+    ],
+    q: [['Who is the competent person for this excavation?', '¿Quién es la persona competente para esta excavación?'],
+        ['What signs tell you a trench wall may cave in?', '¿Qué señales le dicen que una pared de zanja se puede derrumbar?'],
+        ['Where is the nearest ladder out of the trench right now?', '¿Dónde está la escalera más cercana para salir de la zanja ahora?']] },
+
+  { id: 'gfci-cords', cat: 'elec', t: 'Electrical – GFCIs and Cords', tEs: 'Electricidad – GFCI y extensiones',
+    std: '1926.404(b)(1)', s: 'GFCI every temporary outlet. No damaged cords.', sEs: 'GFCI en cada contacto temporal. Ninguna extensión dañada.',
+    p: [
+      ['1926.404(b)(1)(ii)', 'GFCI protection', 'Protección GFCI',
+       'Temporary 120-volt, 15- and 20-amp outlets on site need GFCI protection, unless the employer runs an assured grounding program.',
+       'Los contactos temporales de 120 voltios, 15 y 20 amperios en la obra necesitan protección GFCI, a menos que el empleador tenga un programa de conexión a tierra asegurada.'],
+      ['1926.416(e)(1)', 'No damaged cords', 'No use extensiones dañadas',
+       'Do not use worn or frayed cords. Look for cuts, exposed wires and missing ground prongs before each use.',
+       'No use extensiones gastadas o deshilachadas. Antes de cada uso busque cortes, cables expuestos y patas de tierra faltantes.'],
+      ['1926.405(g)(2)(iii)', 'No splices', 'Sin empalmes',
+       'Cords are used in one piece with no splices or taps. A taped cord is a damaged cord.',
+       'Las extensiones se usan en una sola pieza sin empalmes. Una extensión con cinta es una extensión dañada.'],
+      ['1926.416(e)(2)', 'No staples or nails', 'Sin grapas ni clavos',
+       'Do not fasten cords with staples, hang them on nails or hold them up with wire.',
+       'No fije las extensiones con grapas, no las cuelgue de clavos ni las sostenga con alambre.'],
+      ['1926.405(g)(1)(iii)', 'Not in place of wiring', 'No en lugar de cableado fijo',
+       'Do not run cords through holes in walls, ceilings or floors, through doorways or windows, or use them as permanent wiring.',
+       'No pase extensiones por hoyos en paredes, techos o pisos, por puertas o ventanas, ni las use como cableado permanente.'],
+      ['1926.302(a)(2)', 'Do not lift by the cord', 'No levante por el cable',
+       'Never raise or lower a tool by its cord.',
+       'Nunca suba ni baje una herramienta jalando el cable.']
+    ],
+    q: [['Where are our temporary outlets, and are they GFCI protected?', '¿Dónde están los contactos temporales y tienen protección GFCI?'],
+        ['What do you do with a cord that has a cut in the jacket?', '¿Qué hace con una extensión que tiene un corte en el forro?'],
+        ['Where are cords running through doorways or water today?', '¿Dónde hay extensiones pasando por puertas o agua hoy?']] },
+
+  { id: 'power-lines', cat: 'elec', t: 'Overhead Power Lines', tEs: 'Líneas eléctricas aéreas',
+    std: '1926.416(a)', s: 'Look up, keep your distance, assume it is live.', sEs: 'Mire arriba, guarde distancia, suponga que tiene corriente.',
+    p: [
+      ['1926.416(a)(3)', 'Find the lines first', 'Ubique las líneas primero',
+       'Before work starts, the employer finds any power lines that people, tools or equipment could contact, posts warning signs and tells the crew.',
+       'Antes de empezar, el empleador ubica las líneas eléctricas que personas, herramientas o equipo puedan tocar, pone letreros y avisa a la cuadrilla.'],
+      ['1926.416(a)(1)', 'No contact', 'Sin contacto',
+       'Do not work close enough to touch a power circuit unless it is de-energized and grounded, or guarded.',
+       'No trabaje tan cerca que pueda tocar un circuito eléctrico a menos que esté desenergizado y aterrizado, o protegido.'],
+      ['1926.451(f)(6)', 'Scaffolds near lines', 'Andamios cerca de líneas',
+       'Keep scaffolds and the people on them at least 10 feet from power lines under 50,000 volts, unless the utility de-energizes or moves them.',
+       'Mantenga los andamios y a la gente en ellos al menos a 10 pies de líneas de menos de 50,000 voltios, a menos que la compañía eléctrica las desenergice o las mueva.'],
+      ['1926.1408(a)(2)', 'Cranes near lines', 'Grúas cerca de líneas',
+       'Cranes that could get within 20 feet of a line need a plan before the lift, such as a spotter, barriers or having the line de-energized.',
+       'Las grúas que puedan llegar a menos de 20 pies de una línea necesitan un plan antes de izar, como un señalero, barreras o desenergizar la línea.'],
+      ['1926.1053(b)(12)', 'Ladders near lines', 'Escaleras cerca de líneas',
+       'Use ladders with nonconductive side rails where you or the ladder could touch energized parts. Never use metal ladders near power lines.',
+       'Use escaleras con rieles no conductores donde usted o la escalera puedan tocar partes energizadas. Nunca use escaleras de metal cerca de líneas eléctricas.']
+    ],
+    q: [['Where are the overhead lines on this site?', '¿Dónde están las líneas aéreas en esta obra?'],
+        ['What long items do we carry that could reach a line?', '¿Qué objetos largos cargamos que podrían alcanzar una línea?'],
+        ['What do you do if equipment touches a power line?', '¿Qué hace si el equipo toca una línea eléctrica?']] },
+
+  { id: 'silica', cat: 'health', t: 'Silica Dust', tEs: 'Polvo de sílice',
+    std: '1926.1153', s: 'Water or vacuum at the tool. No dry sweeping.', sEs: 'Agua o aspiradora en la herramienta. No barra en seco.',
+    p: [
+      ['1926.1153(c)(1)', 'Use the Table 1 controls', 'Use los controles de la Tabla 1',
+       'Cutting, grinding, drilling or chipping concrete, block, brick or stone makes silica dust. Use the water or vacuum control listed for that tool.',
+       'Cortar, esmerilar, taladrar o picar concreto, block, ladrillo o piedra produce polvo de sílice. Use el control con agua o aspiradora indicado para esa herramienta.'],
+      ['1926.1153(f)(1)', 'No dry sweeping', 'No barra en seco',
+       'Do not dry sweep or dry brush silica dust when wet sweeping, a HEPA vacuum or other methods will work.',
+       'No barra ni cepille en seco el polvo de sílice cuando se pueda barrer mojado, usar aspiradora HEPA u otro método.'],
+      ['1926.1153(f)(2)', 'No compressed air', 'Sin aire comprimido',
+       'Do not use compressed air to clean clothes or surfaces covered in silica dust.',
+       'No use aire comprimido para limpiar ropa o superficies con polvo de sílice.'],
+      ['1926.1153(e)(1)', 'Respirators when required', 'Respirador cuando se requiere',
+       'Wear the respirator Table 1 lists for your task and time, and keep it fitted and clean.',
+       'Use el respirador que indica la Tabla 1 para su tarea y tiempo, y manténgalo ajustado y limpio.'],
+      ['1926.1153(g)(4)', 'Competent person', 'Persona competente',
+       'The employer names a competent person who checks that the written silica plan is followed.',
+       'El empleador nombra una persona competente que revisa que se siga el plan escrito de sílice.']
+    ],
+    q: [['What tasks today will make silica dust?', '¿Qué tareas de hoy producirán polvo de sílice?'],
+        ['Is the water or vacuum on your saw working right now?', '¿Funciona ahora el agua o la aspiradora de su sierra?'],
+        ['Who else is working near the dust and needs protection?', '¿Quién más trabaja cerca del polvo y necesita protección?']] },
+
+  { id: 'hazcom', cat: 'health', t: 'Hazard Communication', tEs: 'Comunicación de peligros',
+    std: '1926.59 (1910.1200)', s: 'Know the label, find the SDS.', sEs: 'Conozca la etiqueta, encuentre la hoja SDS.',
+    p: [
+      ['1910.1200(e)(1)', 'Written program', 'Programa escrito',
+       'Each employer has a written hazard communication program with a list of the chemicals used on the job.',
+       'Cada empleador tiene un programa escrito de comunicación de peligros con una lista de los químicos usados en la obra.'],
+      ['1910.1200(f)(6)', 'Label every container', 'Etiquete cada recipiente',
+       'Every container needs a label with the product name and its hazards. If you pour into a spray bottle or bucket that stays out, label it.',
+       'Cada recipiente necesita una etiqueta con el nombre del producto y sus peligros. Si lo pasa a una botella o cubeta que se queda en uso, etiquétela.'],
+      ['1910.1200(g)(8)', 'Safety data sheets', 'Hojas de datos de seguridad',
+       'Safety data sheets for our chemicals must be easy to get to during every shift. Know where the binder or app is.',
+       'Las hojas de datos de seguridad de nuestros químicos deben estar disponibles en cada turno. Sepa dónde está la carpeta o la aplicación.'],
+      ['1910.1200(h)(1)', 'Training', 'Capacitación',
+       'You are trained on the chemicals in your work area when you start and whenever a new chemical hazard comes in.',
+       'Lo capacitan sobre los químicos de su área cuando empieza y cada vez que llega un nuevo peligro químico.'],
+      ['1910.1200(h)(3)(iv)', 'Read the label and SDS', 'Lea la etiqueta y la SDS',
+       'Look for the signal word, pictograms and first aid on the label. The SDS tells you PPE, spill cleanup and first aid.',
+       'Busque en la etiqueta la palabra de advertencia, los pictogramas y los primeros auxilios. La SDS le dice el equipo de protección, cómo limpiar derrames y primeros auxilios.']
+    ],
+    q: [['Where are the safety data sheets for this job?', '¿Dónde están las hojas de datos de seguridad de esta obra?'],
+        ['Pick a product you used this week. What PPE does its label call for?', 'Escoja un producto que usó esta semana. ¿Qué equipo de protección pide su etiqueta?'],
+        ['Are there any unlabeled containers on site right now?', '¿Hay recipientes sin etiqueta en la obra ahora?']] },
+
+  { id: 'respirators', cat: 'health', t: 'Respirators', tEs: 'Respiradores',
+    std: '1926.103 (1910.134)', s: 'Medical clearance, fit test, seal check every time.', sEs: 'Evaluación médica, prueba de ajuste, verificación cada vez.',
+    p: [
+      ['1910.134(c)(1)', 'Written program', 'Programa escrito',
+       'When respirators are required, the employer has a written respiratory protection program.',
+       'Cuando se requieren respiradores, el empleador tiene un programa escrito de protección respiratoria.'],
+      ['1910.134(e)(1)', 'Medical evaluation', 'Evaluación médica',
+       'You get a medical evaluation before you are fit tested or use a required respirator.',
+       'Usted recibe una evaluación médica antes de la prueba de ajuste o de usar un respirador requerido.'],
+      ['1910.134(f)(2)', 'Fit test', 'Prueba de ajuste',
+       'Tight-fitting respirators are fit tested before first use and at least once a year, on the same make, model and size you wear.',
+       'Los respiradores ajustados se prueban antes del primer uso y al menos una vez al año, con la misma marca, modelo y tamaño que usa.'],
+      ['1910.134(g)(1)(i)(A)', 'Facial hair', 'Vello facial',
+       'Facial hair where the respirator seals to your face is not allowed with a tight-fitting respirator.',
+       'No se permite vello facial donde el respirador sella contra la cara si usa un respirador ajustado.'],
+      ['1910.134(g)(1)(iii)', 'Seal check', 'Verificación de sello',
+       'Do a seal check every time you put the respirator on.',
+       'Haga una verificación de sello cada vez que se ponga el respirador.'],
+      ['1910.134(h)(2)', 'Storage', 'Almacenamiento',
+       'Store respirators clean and protected from dust, sun, heat and damage, not hanging on a nail.',
+       'Guarde los respiradores limpios y protegidos del polvo, el sol, el calor y daños, no colgados de un clavo.']
+    ],
+    q: [['Show me how you do a seal check.', 'Enséñeme cómo hace la verificación de sello.'],
+        ['When did you last get fit tested, and on which model?', '¿Cuándo fue su última prueba de ajuste y con qué modelo?'],
+        ['When do you change the cartridges or filters?', '¿Cuándo cambia los cartuchos o filtros?']] },
+
+  { id: 'ppe', cat: 'health', t: 'Hard Hats, Eye and Hearing Protection', tEs: 'Casco, protección de ojos y oídos',
+    std: '1926.100–1926.102', s: 'Right PPE for the task, worn the right way.', sEs: 'El equipo correcto para la tarea, bien puesto.',
+    p: [
+      ['1926.100(a)', 'Hard hats', 'Cascos',
+       'Wear a hard hat where there is danger of falling or flying objects or electrical shock.',
+       'Use casco donde hay peligro de objetos que caen o salen volando, o de descarga eléctrica.'],
+      ['1926.102(a)(1)', 'Eye and face protection', 'Protección de ojos y cara',
+       'Wear eye or face protection when exposed to flying particles, molten metal, chemicals, gases or harmful light.',
+       'Use protección de ojos o cara cuando esté expuesto a partículas que vuelan, metal fundido, químicos, gases o luz dañina.'],
+      ['1926.102(a)(2)', 'Side protection', 'Protección lateral',
+       'When things can fly, your safety glasses need side protection.',
+       'Cuando hay objetos que pueden volar, sus lentes de seguridad necesitan protección lateral.'],
+      ['1926.101(a)', 'Hearing protection', 'Protección auditiva',
+       'Wear hearing protection when noise cannot be brought down to safe levels. If you must shout to be heard 3 feet away, it is too loud.',
+       'Use protección auditiva cuando el ruido no se puede bajar a niveles seguros. Si tiene que gritar para que lo oigan a 3 pies, hay demasiado ruido.'],
+      ['1926.101(c)', 'No cotton', 'Sin algodón',
+       'Plain cotton in your ears is not hearing protection.',
+       'El algodón en los oídos no es protección auditiva.'],
+      ['1926.102(c)(1)', 'Welding shades', 'Sombras para soldar',
+       'Welders and helpers use the correct filter shade for the process. Arc flash hurts eyes even from a distance.',
+       'Los soldadores y ayudantes usan la sombra de filtro correcta para el proceso. El arco daña los ojos aun a distancia.']
+    ],
+    q: [['What PPE does your task today need?', '¿Qué equipo de protección necesita su tarea hoy?'],
+        ['Is any of your PPE damaged or worn out?', '¿Tiene algún equipo de protección dañado o gastado?'],
+        ['Where on site is it loud enough to need hearing protection?', '¿En qué parte de la obra hay suficiente ruido para usar protección auditiva?']] },
+
+  { id: 'heat', cat: 'health', t: 'Heat Illness', tEs: 'Enfermedades por calor',
+    std: '1926.51(a)', s: 'Water, rest, shade. Watch your crew.', sEs: 'Agua, descanso, sombra. Cuide a su cuadrilla.',
+    p: [
+      ['1926.51(a)(1)', 'Drinking water', 'Agua para beber',
+       'Plenty of clean drinking water must be on site. Drink often, before you feel thirsty.',
+       'Debe haber suficiente agua limpia para beber en la obra. Tome agua seguido, antes de tener sed.'],
+      ['1926.51(a)(4)', 'No shared cups', 'Sin vasos compartidos',
+       'Shared drinking cups are not allowed. Use your own bottle or disposable cups.',
+       'No se permiten vasos compartidos. Use su propia botella o vasos desechables.'],
+      ['1926.21(b)(2)', 'Know the signs', 'Conozca las señales',
+       'Heat exhaustion: heavy sweating, dizziness, headache, cramps, nausea. Heat stroke: confusion, passing out, hot skin. Heat stroke is a 911 call.',
+       'Agotamiento por calor: sudor fuerte, mareo, dolor de cabeza, calambres, náusea. Golpe de calor: confusión, desmayo, piel caliente. El golpe de calor es una llamada al 911.'],
+      ['1926.21(b)(2)', 'Rest and shade', 'Descanso y sombra',
+       'Take breaks in the shade, especially on the first days of hot weather and for new workers who are not used to the heat.',
+       'Tome descansos en la sombra, sobre todo en los primeros días de calor y con trabajadores nuevos que no están acostumbrados.'],
+      ['1926.21(b)(2)', 'Watch each other', 'Cuídense entre todos',
+       'Use the buddy system. If a coworker seems confused or sick, stop work, move them to shade, cool them and get help.',
+       'Use el sistema de compañeros. Si un compañero parece confundido o enfermo, pare el trabajo, llévelo a la sombra, enfríelo y pida ayuda.']
+    ],
+    q: [['Where is the water and shade on this site?', '¿Dónde están el agua y la sombra en esta obra?'],
+        ['Who is new on the crew and still getting used to the heat?', '¿Quién es nuevo en la cuadrilla y todavía se acostumbra al calor?'],
+        ['What is the address we give 911 for this site?', '¿Qué dirección le damos al 911 para esta obra?']] },
+
+  { id: 'tools', cat: 'tools', t: 'Hand and Power Tools', tEs: 'Herramientas manuales y eléctricas',
+    std: '1926.300', s: 'Guards on, damaged tools out of service.', sEs: 'Guardas puestas, herramientas dañadas fuera de servicio.',
+    p: [
+      ['1926.300(a)', 'Safe condition', 'En buenas condiciones',
+       'All tools, whether the company\'s or yours, are kept in safe condition.',
+       'Todas las herramientas, de la compañía o suyas, se mantienen en buenas condiciones.'],
+      ['1926.300(b)(1)', 'Guards in place', 'Guardas puestas',
+       'Power tools built with guards are used with the guards on. Never pin back a saw guard.',
+       'Las herramientas eléctricas que traen guardas se usan con las guardas puestas. Nunca amarre la guarda de una sierra.'],
+      ['1926.304(d)', 'Circular saw guards', 'Guardas de sierra circular',
+       'The lower guard on a circular saw must cover the teeth and snap back on its own when the saw leaves the work.',
+       'La guarda inferior de una sierra circular debe cubrir los dientes y regresar sola cuando la sierra sale del corte.'],
+      ['1926.301(c)', 'Mushroomed heads', 'Cabezas deformadas',
+       'Chisels, wedges and drift pins with mushroomed heads are taken out of use.',
+       'Los cinceles, cuñas y punzones con la cabeza deformada se sacan de uso.'],
+      ['1926.302(b)(4)', 'Compressed air', 'Aire comprimido',
+       'Compressed air for cleaning must be under 30 psi, with chip guarding and PPE. Never blow dust off yourself or others.',
+       'El aire comprimido para limpiar debe ser menor de 30 psi, con protección contra partículas y equipo de protección. Nunca se sople el polvo usted ni a otros.'],
+      ['1926.302(e)(1)', 'Powder-actuated tools', 'Herramientas de pólvora',
+       'Only workers trained on that specific powder-actuated tool may use it.',
+       'Solo los trabajadores entrenados en esa herramienta de pólvora específica pueden usarla.']
+    ],
+    q: [['Which tool on site today has a missing or damaged guard?', '¿Qué herramienta en la obra hoy tiene una guarda dañada o faltante?'],
+        ['What do you do with a tool that is broken?', '¿Qué hace con una herramienta rota?'],
+        ['Who on this crew is trained to use the powder-actuated tool?', '¿Quién en esta cuadrilla está entrenado para usar la herramienta de pólvora?']] },
+
+  { id: 'hot-work', cat: 'tools', t: 'Welding, Cutting and Gas Cylinders', tEs: 'Soldadura, corte y cilindros de gas',
+    std: '1926.350', s: 'Secure cylinders, separate oxygen, fire watch.', sEs: 'Cilindros asegurados, oxígeno separado, vigilante de fuego.',
+    p: [
+      ['1926.350(a)(9)', 'Secure cylinders upright', 'Cilindros asegurados y parados',
+       'Keep gas cylinders secured upright at all times, except while actually being hoisted or carried.',
+       'Mantenga los cilindros de gas asegurados y parados en todo momento, excepto mientras se izan o se cargan.'],
+      ['1926.350(a)(1)', 'Valve caps', 'Tapas de válvula',
+       'Valve protection caps must be in place and secured.',
+       'Las tapas de protección de las válvulas deben estar puestas y aseguradas.'],
+      ['1926.350(a)(10)', 'Store oxygen apart', 'Guarde el oxígeno aparte',
+       'Store oxygen at least 20 feet from fuel gas cylinders, oil and grease, or behind a 5-foot-high, half-hour fire-rated barrier.',
+       'Guarde el oxígeno al menos a 20 pies de cilindros de gas combustible, aceite y grasa, o detrás de una barrera de 5 pies de alto con resistencia al fuego de media hora.'],
+      ['1926.350(f)(3)', 'Check hoses each shift', 'Revise mangueras cada turno',
+       'Inspect hoses at the start of each shift and take damaged hoses out of service.',
+       'Inspeccione las mangueras al inicio de cada turno y saque de servicio las mangueras dañadas.'],
+      ['1926.352(a)', 'Move fire hazards', 'Retire materiales inflamables',
+       'Move the work or the combustibles to a safe place before hot work. If they cannot be moved, shield them.',
+       'Mueva el trabajo o los materiales inflamables a un lugar seguro antes de soldar o cortar. Si no se pueden mover, protéjalos.'],
+      ['1926.352(e)', 'Fire watch', 'Vigilante de fuego',
+       'When normal precautions are not enough, a trained fire watch stays during the work and for a time after.',
+       'Cuando las precauciones normales no son suficientes, un vigilante de fuego entrenado se queda durante el trabajo y un tiempo después.']
+    ],
+    q: [['Where are the cylinders stored on this site?', '¿Dónde se guardan los cilindros en esta obra?'],
+        ['What is near your hot work today that could catch fire?', '¿Qué hay cerca de su trabajo en caliente hoy que podría incendiarse?'],
+        ['Where is the closest fire extinguisher to your work?', '¿Dónde está el extintor más cercano a su trabajo?']] },
+
+  { id: 'fire', cat: 'tools', t: 'Fire Prevention and Extinguishers', tEs: 'Prevención de incendios y extintores',
+    std: '1926.150', s: 'Extinguisher within 100 feet, never blocked.', sEs: 'Extintor a menos de 100 pies, nunca bloqueado.',
+    p: [
+      ['1926.150(c)(1)(i)', 'Extinguisher distance', 'Distancia al extintor',
+       'There is at least one 2A extinguisher for each 3,000 square feet, and you should never be more than 100 feet from one.',
+       'Hay al menos un extintor 2A por cada 3,000 pies cuadrados, y nunca debe estar a más de 100 pies de uno.'],
+      ['1926.150(c)(1)(vi)', 'Near fuel', 'Cerca de combustible',
+       'Where more than 5 gallons of flammable liquid or 5 pounds of flammable gas is used, a 10B extinguisher must be within 50 feet.',
+       'Donde se usan más de 5 galones de líquido inflamable o 5 libras de gas inflamable, debe haber un extintor 10B a menos de 50 pies.'],
+      ['1926.150(a)(2)', 'Keep access clear', 'Acceso libre',
+       'Keep the way to fire equipment clear at all times. Do not stack material in front of extinguishers.',
+       'Mantenga libre en todo momento el paso al equipo contra incendios. No ponga material enfrente de los extintores.'],
+      ['1926.150(a)(4)', 'Working order', 'En buen estado',
+       'Fire equipment is inspected regularly. A used or damaged extinguisher is replaced right away.',
+       'El equipo contra incendios se revisa con regularidad. Un extintor usado o dañado se reemplaza de inmediato.'],
+      ['1926.25(b)', 'Remove scrap', 'Retire la basura',
+       'Remove combustible scrap and debris regularly so it does not build up.',
+       'Retire con regularidad la basura y desperdicios combustibles para que no se acumulen.']
+    ],
+    q: [['Where are the fire extinguishers on this floor?', '¿Dónde están los extintores en este piso?'],
+        ['Who knows how to use one? (Pull, aim, squeeze, sweep.)', '¿Quién sabe usar uno? (Jale, apunte, apriete, barra.)'],
+        ['Where do we meet if we have to leave the building?', '¿Dónde nos reunimos si tenemos que salir del edificio?']] },
+
+  { id: 'housekeeping', cat: 'site', t: 'Housekeeping', tEs: 'Orden y limpieza',
+    std: '1926.25', s: 'Clear walkways and stairs. Bend or pull nails.', sEs: 'Pasillos y escaleras libres. Doble o quite los clavos.',
+    p: [
+      ['1926.25(a)', 'Clear work areas', 'Áreas de trabajo limpias',
+       'Keep work areas, walkways and stairs clear of debris, including scrap lumber with nails sticking out.',
+       'Mantenga las áreas de trabajo, pasillos y escaleras libres de basura, incluyendo madera con clavos salidos.'],
+      ['1926.25(b)', 'Remove combustible scrap', 'Retire basura combustible',
+       'Remove combustible scrap and debris regularly, using a safe way to get it off the floor.',
+       'Retire con regularidad la basura combustible, usando una manera segura de bajarla del piso.'],
+      ['1926.25(c)', 'Containers with lids', 'Recipientes con tapa',
+       'Use containers for trash and oily rags. Containers for oily, flammable or hazardous waste need covers.',
+       'Use recipientes para basura y trapos con aceite. Los recipientes para desechos aceitosos, inflamables o peligrosos necesitan tapa.'],
+      ['1926.21(b)(2)', 'Clean as you go', 'Limpie mientras trabaja',
+       'Clean up at the end of each task, not just the end of the day. Cords, hoses and tools left out cause trips.',
+       'Limpie al terminar cada tarea, no solo al final del día. Extensiones, mangueras y herramientas tiradas causan tropiezos.']
+    ],
+    q: [['What is the biggest trip hazard on site right now?', '¿Cuál es el mayor peligro de tropiezo en la obra ahora?'],
+        ['Where do scrap lumber and nails go?', '¿Dónde se pone la madera de desperdicio y los clavos?'],
+        ['Who cleans up after the trades leave an area?', '¿Quién limpia cuando un oficio deja un área?']] },
+
+  { id: 'rebar', cat: 'site', t: 'Impalement – Rebar and Stakes', tEs: 'Empalamiento – Varilla y estacas',
+    std: '1926.701(b)', s: 'Cap or cover anything you could fall on.', sEs: 'Cubra todo lo que le pueda caer encima.',
+    p: [
+      ['1926.701(b)', 'Guard protruding rebar', 'Proteja la varilla que sobresale',
+       'Rebar sticking up that someone could fall onto must be guarded so it cannot impale anyone.',
+       'La varilla que sobresale y donde alguien podría caer debe estar protegida para que no empale a nadie.'],
+      ['1926.701(b)', 'Use rated caps', 'Use tapas certificadas',
+       'Use caps or troughs made to stop impalement. Mushroom caps only protect against scrapes, not falls.',
+       'Use tapas o canales hechos para evitar el empalamiento. Las tapas de hongo solo protegen contra raspones, no contra caídas.'],
+      ['1926.21(b)(2)', 'Bend it over', 'Dóblela',
+       'Where the design allows, bend the rebar over or work in a way that keeps exposed ends low.',
+       'Donde el diseño lo permita, doble la varilla o trabaje de forma que las puntas expuestas queden abajo.'],
+      ['1926.701(c)(2)', 'Post-tensioning area', 'Área de postensado',
+       'During tensioning, signs and barriers keep people out of the post-tensioning area.',
+       'Durante el tensado, letreros y barreras mantienen a la gente fuera del área de postensado.']
+    ],
+    q: [['Where is exposed rebar on site today?', '¿Dónde hay varilla expuesta en la obra hoy?'],
+        ['Who replaces caps after they get knocked off?', '¿Quién repone las tapas cuando se caen?'],
+        ['Are we working above any uncovered rebar?', '¿Estamos trabajando arriba de varilla sin cubrir?']] }
+];
+
+function findLib(id) { return TALK_LIB.find(L => L.id === id); }
+// The library talk's points in the shape talkPoints() returns. "say" is what the presenter reads out.
+function libPoints(L) {
+  return L.p.map(x => ({ head: x[1] + ' (' + x[0] + ')', say: x[3], esHead: x[2] + ' (' + x[0] + ')', esSay: x[4], lib: true }));
 }
 /* ---------- Spanish Toolbox Talks (Dec 10, 2026, Aldo) ----------
    Each Toolbox Talk has a language: 'en' (English), 'es' (Español) or 'both'.
@@ -8046,7 +8737,7 @@ function tl(t, en, esKey) {
   return lang === 'es' ? es : lang === 'both' ? en + ' / ' + es : en;
 }
 function talkPointKey(p) { return (p.head || '').toLowerCase(); }
-function esPoint(t, p) { return (t.es && t.es[talkPointKey(p)]) || {}; }
+function esPoint(t, p) { if (p.lib) return { head: p.esHead, say: p.esSay }; return (t.es && t.es[talkPointKey(p)]) || {}; }
 function esHeadGuess(p) {
   const cat = Object.keys(CAT_ES).sort((x, y) => y.length - x.length).find(c => p.head.indexOf(c) === 0);   // longest name first
   return cat ? CAT_ES[cat] + p.head.slice(cat.length) : '';
@@ -8089,18 +8780,28 @@ function talkPointsHtml(t, cls) {
   if (!pts.length) return '';
   const lang = talkLang(t);
   const en = (p, i) => '<div class="tk-h">' + (i + 1) + '. ' + esc(p.head) + '</div>' +
+    (p.say ? '<div>' + esc(p.say) + '</div>' : '') +
     (p.found ? '<div><b>What we found:</b> ' + esc(p.found) + (p.where ? ' (' + esc(p.where) + ')' : '') + '</div>' : '') +
     (p.effect ? '<div><b>Why it matters:</b> ' + esc(p.effect) + '</div>' : '') +
     (p.action ? '<div><b>What to do:</b> ' + esc(p.action) + '</div>' : '');
   // Spanish: each part uses the typed Spanish, or the English when that part was left blank.
   const es = (p, i, withNum) => { const e = esPoint(t, p);
     return '<div class="tk-h">' + (withNum ? (i + 1) + '. ' : '') + esc(e.head || esHeadGuess(p) || p.head) + '</div>' +
+    (p.say ? '<div>' + esc(e.say || p.say) + '</div>' : '') +
     (p.found ? '<div><b>' + TALK_ES.found + ':</b> ' + esc(e.found || p.found) + (p.where ? ' (' + esc(p.where) + ')' : '') + '</div>' : '') +
     (p.effect ? '<div><b>' + TALK_ES.effect + ':</b> ' + esc(e.effect || p.effect) + '</div>' : '') +
     (p.action ? '<div><b>' + TALK_ES.action + ':</b> ' + esc(e.action || p.action) + '</div>' : ''); };
   return '<div class="' + cls + '">' + pts.map((p, i) => '<div class="tk-pt">' +
     (lang === 'es' ? es(p, i, true) : lang === 'both' ? en(p, i) + '<div class="tk-es">' + es(p, i, false) + '</div>' : en(p, i)) +
-    '</div>').join('') + '</div>';
+    '</div>').join('') + libAskHtml(t, lang) + '</div>';
+}
+// Library talks end with "Ask the Crew" questions, in the talk's language.
+function libAskHtml(t, lang) {
+  const L = t.libId ? findLib(t.libId) : null;
+  if (!L || !L.q.length) return '';
+  const h = lang === 'es' ? 'Pregunte a la cuadrilla' : lang === 'both' ? 'Ask the Crew / Pregunte a la cuadrilla' : 'Ask the Crew';
+  return '<div class="tk-pt tk-ask"><div class="tk-h">' + h + '</div><ul>' + L.q.map(q =>
+    '<li>' + (lang === 'es' ? esc(q[1]) : lang === 'both' ? esc(q[0]) + '<br><i>' + esc(q[1]) + '</i>' : esc(q[0])) + '</li>').join('') + '</ul></div>';
 }
 
 /* Training topics that aren't hazard library categories (Dec 7, 2026). Names only - no citations. */
@@ -8128,7 +8829,7 @@ function renderTrainingForm(existing, fromInspId, newKind) {
 
   const sorted = inspections.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   // Toolbox Talk: always from a site walk. New one from the menu: start with the newest walk that found hazards.
-  if (kind === 'talk' && !t.inspectionId) {
+  if (kind === 'talk' && !t.inspectionId && !t.libId) {
     const first = sorted.find(i => (i.hazards || []).length) || sorted[0];
     if (first) {
       t.inspectionId = first.id;
@@ -8142,7 +8843,7 @@ function renderTrainingForm(existing, fromInspId, newKind) {
   const TOPICS = mergeLists(categoryChoices(), TRAINING_EXTRA_TOPICS).sort((a, b) => a.localeCompare(b));
   const isTalk = kind === 'talk';
   const app = document.getElementById('app');
-  if (isTalk && !sorted.length) {
+  if (isTalk && !sorted.length && !t.libId) {
     app.innerHTML = '<div class="empty"><p><strong>No site walks yet.</strong></p><p>A toolbox talk is built from the hazards found on an inspection. Start an inspection first.</p></div>';
     setActions([makeButton('Back', 'btn-secondary', () => go(backTo))]);
     return;
@@ -8151,7 +8852,11 @@ function renderTrainingForm(existing, fromInspId, newKind) {
   const otherTopics = (t.topics || []).filter(x => !picked.has(x.toLowerCase()));
   app.innerHTML =
     '<form id="trForm" novalidate>' +
-      (isTalk
+      (isTalk && t.libId
+        ? '<input type="hidden" id="t-from" value="' + esc(t.inspectionId || '') + '">' +
+          '<div class="card tl-from"><b>From the Talk Library</b><span>' + esc((findLib(t.libId) || {}).t || '') + '</span>' +
+          '<span class="meta">Talking points and Spanish are built in.</span></div>'
+        : isTalk
         ? '<label for="t-from">Site Walk <span class="req">*</span></label>' +
           '<select id="t-from">' +
             sorted.map(i => '<option value="' + esc(i.id) + '"' + (i.id === t.inspectionId ? ' selected' : '') + '>' +
@@ -8189,15 +8894,16 @@ function renderTrainingForm(existing, fromInspId, newKind) {
       (isTalk ? '<label>Language / Idioma</label><div class="seg" id="t-lang">' +
         [['en', 'English'], ['es', 'Español'], ['both', 'Both / Ambos']].map(([v, l]) =>
           '<button type="button" data-v="' + v + '" aria-pressed="' + ((t.lang || 'en') === v) + '">' + l + '</button>').join('') + '</div>' +
-        '<div class="hint">Español or Both: after saving, tap <strong>Spanish Talking Points</strong> to type the Spanish for each point.</div>' : '') +
+        (t.libId ? '' : '<div class="hint">Español or Both: after saving, tap <strong>Spanish Talking Points</strong> to type the Spanish for each point.</div>') : '') +
 
+      '<div' + (t.libId ? ' hidden' : '') + '>' +
       '<div class="section-title" id="t-ptitle">' + (isTalk ? 'Talking Points' : 'Other Topics') + '</div>' +
       (isTalk ? '<div class="hint" style="margin-top:0">One per hazard found. Remove any you won\'t cover.</div>' : '') +
       '<div id="t-topics"></div>' +
       '<div class="btn-row">' +
         (isTalk ? '<button type="button" class="btn btn-secondary btn-small" id="t-add">+ Add talking point</button>' : '<span id="t-add" hidden></span>') +
         (isTalk ? '<button type="button" class="btn btn-secondary btn-small" id="t-fill">Refill from findings</button>' : '<span id="t-fill" hidden></span>') +
-      '</div>' +
+      '</div></div>' +
     '</form>';
 
   const list = document.getElementById('t-topics');
@@ -8243,7 +8949,7 @@ function renderTrainingForm(existing, fromInspId, newKind) {
 
   const fromSel = document.getElementById('t-from');
   const fillBtn = document.getElementById('t-fill');
-  const updateFill = () => { fillBtn.hidden = !isTalk || !fromSel.value; };
+  const updateFill = () => { fillBtn.hidden = !isTalk || !fromSel.value || !!t.libId; };
   updateFill();
   fromSel.onchange = () => {
     updateFill();
@@ -8320,12 +9026,13 @@ function renderTraining(t) {
       kv('Type', K.one) + kv(K.titleLbl, esc(t.title)) + kv('Date', esc(prettyDate(t.date))) + kv(K.leader, esc(t.trainer)) +
       kv('Company / site', esc(t.site)) + kv('Duration', esc(t.duration)) +
       kv(sheetKind(t) === 'talk' ? 'Employees expected' : 'Employees to be trained', t.expected ? esc(t.expected) : '') +
+      kv('From the Talk Library', t.libId && findLib(t.libId) ? esc(findLib(t.libId).std) : '') +
       kv('Based on inspection', insp ? esc((insp.company || 'Untitled') + ' – ' + prettyDate(insp.date)) : '') +
       (sheetKind(t) === 'talk' ? kv('Language', { en: 'English', es: 'Español', both: 'English and Español' }[talkLang(t)]) : '') +
     '</div>' +
-    (talkLang(t) !== 'en' && talkPoints(t).length
+    (talkLang(t) !== 'en' && talkPoints(t).length && !t.libId
       ? '<button type="button" class="btn btn-secondary es-btn" id="trEs">Spanish Talking Points <span>' + esPointsDone(t) + ' of ' + talkPoints(t).length + ' done</span></button>' : '') +
-    '<div class="section-title">' + K.points + ' (' + (t.topics || []).length + ')</div>' +
+    '<div class="section-title">' + K.points + ' (' + (t.libId ? talkPoints(t).length : (t.topics || []).length) + ')</div>' +
     (sheetKind(t) === 'talk' && talkPoints(t).length
       ? talkPointsHtml(t, 'card tk-card')
       : (t.topics || []).length
@@ -8487,10 +9194,10 @@ function signInSheetHtml(t) {
       '<tr><td>' + tl(t, 'Company / site', 'site') + '</td><td>' + (esc(t.site) || blank) + '</td></tr>' +
       (t.duration ? '<tr><td>' + tl(t, 'Duration', 'duration') + '</td><td>' + esc(t.duration) + '</td></tr>' : '') +
       (t.expected ? '<tr><td>' + (sheetKind(t) === 'talk' ? tl(t, 'Employees expected', 'expected') : 'Employees to be trained') + '</td><td>' + esc(t.expected) + '</td></tr>' : '') +
-      (talkLang(t) === 'en' || sheetKind(t) !== 'talk' || !talkPoints(t).length
+      ((talkLang(t) === 'en' && !t.libId) || sheetKind(t) !== 'talk' || !talkPoints(t).length
         ? '<tr><td>' + K.points + '</td><td>' + ((t.topics || []).length ? t.topics.map(esc).join('<br>') : blank) + '</td></tr>' : '') +
     '</tbody></table>' +
-    (sheetKind(t) === 'talk' ? (talkLang(t) !== 'en' && talkPoints(t).length ? '<div class="tk-ptitle">' + tl(t, K.points, 'points') + '</div>' : '') + talkPointsHtml(t, 'tk-print') : '') +
+    (sheetKind(t) === 'talk' ? ((talkLang(t) !== 'en' || t.libId) && talkPoints(t).length ? '<div class="tk-ptitle">' + tl(t, K.points, 'points') + '</div>' : '') + talkPointsHtml(t, 'tk-print') : '') +
     '<p style="margin:8px 0">' + (sheetKind(t) === 'talk' ? (talkLang(t) === 'es' ? TALK_ES.ack : talkLang(t) === 'both' ? K.ack + '<br><i>' + TALK_ES.ack + '</i>' : K.ack) : K.ack) + '</p>' +
     '<table class="si-table"><thead><tr><th class="num">#</th><th>' + tl(t, 'Printed name', 'name') + '</th><th>' + tl(t, 'Employer', 'employer') + '</th><th>' + tl(t, 'Signature', 'sig') + '</th></tr></thead>' +
     '<tbody>' + rows + '</tbody></table>' +
@@ -8958,6 +9665,7 @@ function render() {
   if (view === 'insights') return id === 'print' ? renderInsightsPrint() : renderInsights();
   if (view === 'trainings') return renderTrainingList('training');
   if (view === 'talks') return renderTrainingList('talk');
+  if (view === 'library') { const L = id && findLib(id); return L ? renderTalkLibTopic(L) : renderTalkLib(); }
   if (view === 'talk' && id === 'new') return renderTrainingForm(null, parts[2] || '', 'talk');   // #/talk/new[/<inspId>]
 
   if (view === 'train') {
