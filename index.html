@@ -1658,6 +1658,52 @@ html.dark .es-en { background: #1c2333; }
 .tk-es { margin-top: 6px; padding-left: 10px; border-left: 3px solid #F2C200; font-style: italic; }
 .tk-ptitle { font-weight: 700; margin: 10px 0 4px; }
 #app.es-screen label, #app.es-screen .sig-line { text-transform: none !important; }
+/* Dec 10, 2026: photo slider on the hazard card */
+.hv-strip { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.hv-strip::-webkit-scrollbar { display: none; }
+.hv-strip img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; scroll-snap-stop: always; }
+.hv-dots { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px 10px; border-radius: 999px; background: rgba(0,0,0,.35); pointer-events: none; }
+.hv-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.55); transition: background .2s, transform .2s; }
+.hv-dots i.on { background: #fff; transform: scale(1.2); }
+.hv-pcount { position: absolute; right: 12px; bottom: 10px; display: flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; background: rgba(0,0,0,.5); color: #fff; font-size: 15px; font-weight: 700; pointer-events: none; }
+.hv-pcount svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 2; }
+/* Dec 12, 2026: full-page menu (grid of tiles) */
+.drawer .dr-panel.mg-panel { left: 0; right: 0; width: 100% !important; max-width: none !important; background: #f6f8fc !important; animation: mgIn .18s ease-out; }
+@keyframes mgIn { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+.mg-top { position: relative; height: 62px; display: flex; align-items: center; justify-content: center; background: #fff; border-bottom: 1px solid #e3e8f2;
+  font-size: 21px; font-weight: 800; color: #000232; padding-top: env(safe-area-inset-top); }
+.mg-top .dr-close { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border: 0; background: transparent; font-size: 24px; color: #000232 !important; }
+.mg-me { display: flex; align-items: center; gap: 12px; padding: 16px 18px 12px; background: #fff; }
+.mg-me .dr-av { width: 56px; height: 56px; }
+.mg-me .dr-me-t { flex: 1; min-width: 0; text-align: left; background: transparent; border: 0; padding: 0; font: inherit; color: inherit; }
+.mg-me .dr-me-t b { display: block; font-size: 17px; color: var(--text); } .mg-me .dr-me-t span { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+.mg-cur { display: flex; align-items: center; gap: 8px; margin: 0; width: 100%; padding: 4px 18px 14px; background: #fff; border: 0; font: inherit; font-size: 15px; color: var(--text); text-align: left; }
+.mg-cur svg { width: 18px; height: 18px; fill: none; stroke: #000232; stroke-width: 2; flex: none; }
+.mg-cur b { margin-left: 2px; }
+.mg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px; border-top: 1px solid #e3e8f2; }
+.drawer .mg-grid .mg-t { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 116px; margin: 0 !important; width: auto !important;
+  padding: 14px !important; text-align: left; background: #fff !important; border: 1px solid #dde3ee !important; border-radius: 12px !important; font: inherit; color: var(--text); cursor: pointer; }
+.mg-t svg { width: 30px; height: 30px; fill: none; stroke: #000232; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.mg-t b { font-size: 16px; margin-top: 8px; } .mg-t span { font-size: 13.5px; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+.mg-t em { position: absolute; right: 10px; top: 10px; font-style: normal; font-size: 13px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #eef1f7; color: #3d4559; }
+.mg-t em.op { background: #fdecea; color: #c0261c; }
+.mg-t:active { background: #eef3ff !important; }
+.mg-bk { display: block; width: calc(100% - 28px); margin: 0 14px; padding: 13px; border-radius: 12px; border: 1.5px solid #000232; background: #fff; color: #000232; font: inherit; text-align: center; }
+.mg-bk b { display: block; font-size: 16px; } .mg-bk span { display: block; font-size: 14px; color: var(--muted); margin-top: 3px; }
+.mg-bk.due { background: #000232; color: #fff; } .mg-bk.due span { color: #c9d1e4; }
+.mg-ft { text-align: center; font-size: 13px; color: var(--muted); padding: 14px 0 calc(18px + env(safe-area-inset-bottom)); }
+html.dark .drawer .dr-panel.mg-panel { background: #0f1422 !important; }
+html.dark .mg-top, html.dark .mg-me, html.dark .mg-cur { background: #161b29; border-color: #2a3245; color: #e6e9f2; }
+html.dark .mg-top { color: #e6e9f2; } html.dark .mg-top .dr-close { color: #e6e9f2 !important; } html.dark .mg-cur svg, html.dark .mg-t svg { stroke: #c9d1e4; }
+html.dark .drawer .mg-grid .mg-t { background: #161b29 !important; border-color: #2a3245 !important; color: #e6e9f2; } html.dark .mg-grid { border-color: #2a3245; }
+html.dark .mg-t em { background: #2a3245; color: #c9d1e4; } html.dark .mg-t em.op { background: #3a1d1d; color: #ff6b5e; }
+html.dark .mg-bk { background: transparent; color: #e6e9f2; border-color: #7fa2ff; } html.dark .mg-bk.due { background: #2966ff; border-color: #2966ff; }
+html body .drawer .mg-grid .dr-item.mg-t.mg-t.mg-t { background: #fff !important; border: 1px solid #dde3ee !important; border-radius: 12px !important;
+  padding: 14px !important; margin: 0 !important; min-height: 116px; box-shadow: none !important; justify-content: flex-start; gap: 0; }
+html.dark body .drawer .mg-grid .dr-item.mg-t.mg-t.mg-t { background: #161b29 !important; border-color: #2a3245 !important; }
+html body .drawer .mg-grid .mg-t > b, html body .drawer .mg-grid .mg-t > span { margin-left: 0 !important; flex: none !important; padding: 0 !important; }
+html body .drawer .mg-grid .mg-t > b { margin-top: 8px !important; } html body .drawer .mg-grid .mg-t > span { margin-top: 3px !important; }
+.mg-cur b { margin-left: 0; }
 </style>
 </head>
 <body>
@@ -3149,6 +3195,49 @@ function openMenu() {
       : '<div class="dr-bk">' + lastBackupText() + '<br><button type="button" class="link-btn" id="drBackup">Back up now</button></div>') +
     '<div class="dr-foot">VCORE Field Inspections &middot; 29 CFR 1926<br>Data is saved on this phone only.</div>' +
   '</div>';
+  /* Dec 12, 2026 (Aldo): full-page menu - profile, the inspection in progress today, a two-column grid
+     of tiles (line icon, title, short description), the backup bar, and a small footer. */
+  if (!insp) {
+    const L = p => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+    const T = {
+      home: L('<path d="M3 11l9-8 9 8M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'),
+      new: L('<path d="M9 3h6v3H9z"/><path d="M7 4H5v17h14V4h-2"/><path d="M12 10v6M9 13h6"/>'),
+      projects: L('<path d="M3 21h18M5 21V9l5-3v15M10 21V4l9 4v13"/><path d="M13 10h3M13 14h3"/>'),
+      hazards: L('<path d="M12 3L22 20H2z"/><path d="M12 10v4.5M12 17.2v.1"/>'),
+      talks: L('<path d="M3 10v4l3 1 2 5h2l-1-5 9 4V5L9 9H5z"/><path d="M21 9.5v5"/>'),
+      trainings: L('<path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/>'),
+      insights: L('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+      settings: L('<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1c.6.5 1.3.9 2 1.2L10 21h4l.5-2.6c.7-.3 1.4-.7 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/>')
+    };
+    const openAll = inspections.reduce((n, i) => n + (i.hazards || []).filter(h => h.status !== 'corrected').length, 0);
+    const nTalks = sheetsOf('talk').length, nTrain = sheetsOf('training').length, nProj = projectList().length;
+    const tile = (k, title, sub, badge) => '<button type="button" class="dr-item mg-t" data-k="' + k + '">' + (badge || '') + T[k] +
+      '<b>' + title + '</b><span>' + sub + '</span></button>';
+    const cur = inspections.filter(i => i.date === todayISO()).sort((x, y) => (y.updatedAt || '').localeCompare(x.updatedAt || ''))[0];
+    const titleLine = [me.consultantName || 'Your name', me.consultantTitle].filter(Boolean).join(' · ');
+    const subLine = [me.consultantCerts, me.firmName].filter(Boolean).join(' · ');
+    html = '<div class="dr-panel mg-panel" role="dialog" aria-label="Menu">' +
+      '<div class="mg-top"><button type="button" class="dr-close" aria-label="Close menu">&#10005;</button><span>Menu</span></div>' +
+      '<div class="mg-me"><button type="button" class="dr-av" id="drAv" aria-label="' + (me.profilePhoto ? 'Change profile photo' : 'Add profile photo') + '">' +
+        (me.profilePhoto ? '<img src="' + me.profilePhoto + '" alt="">' : '<span>' + esc(initials(me.consultantName)) + '</span>') + avBadge(me) + '</button>' +
+        '<input type="file" id="drAvIn" accept="image/*" hidden>' +
+        '<button type="button" class="dr-me-t" data-k="settings"><b>' + esc(titleLine) + '</b>' + (subLine ? '<span>' + esc(subLine) + '</span>' : '') + '</button></div>' +
+      (cur ? '<button type="button" class="mg-cur" data-id="' + esc(cur.id) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>' +
+        'In progress: <b>' + esc(cur.company || 'Inspection') + '</b></button>' : '') +
+      '<div class="mg-grid">' +
+        tile('home', 'Home', 'Today and follow-ups') +
+        tile('new', 'New Inspection', 'Pick a project and start') +
+        tile('projects', 'Projects', 'Visits, clients, reports', nProj ? '<em>' + nProj + '</em>' : '') +
+        tile('hazards', 'Hazards', 'Open and closed by project', openAll ? '<em class="op">' + openAll + ' open</em>' : '') +
+        tile('talks', 'Toolbox Talks', 'Library, sign-in, Español', nTalks ? '<em>' + nTalks + '</em>' : '') +
+        tile('trainings', 'Training', 'Sign-in sheets', nTrain ? '<em>' + nTrain + '</em>' : '') +
+        tile('insights', 'Insights', 'Charts and printable summary') +
+        tile('settings', 'Settings', 'Profile, logo, theme') +
+      '</div>' +
+      '<button type="button" class="mg-bk' + (backupDue() ? ' due' : '') + '" id="drBkDue"><b>' + (backupDue() ? 'Back Up Your Data' : 'Back Up Now') + '</b>' +
+        '<span>Last backup: ' + esc(backupAgeText()) + '</span></button>' +
+      '<div class="mg-ft">Works offline &middot; Stored on this phone &middot; 29 CFR 1926</div></div>';
+  }
   const d = document.createElement('div');
   d.id = 'drawer'; d.className = 'drawer'; d.innerHTML = html;
   // Dec 3, 2026 (modern look): put each run of menu rows into one white rounded card,
@@ -3195,6 +3284,7 @@ function openMenu() {
     hazardFilter = { inspId: b.dataset.id, type: 'status', value: 'Open' }; pendingScroll = 'sec-hazards';
     go('#/insp/' + b.dataset.id);
   });
+  const mc = d.querySelector('.mg-cur'); if (mc) mc.onclick = () => { closeMenu(); go('#/insp/' + mc.dataset.id); };
   const meBtn = d.querySelector('.dr-me-t[data-k="settings"]');
   if (meBtn) meBtn.onclick = () => { closeMenu(); go('#/settings'); };
   const av = d.querySelector('#drAv'), avIn = d.querySelector('#drAvIn');
@@ -3228,7 +3318,7 @@ function openMenu() {
     closeMenu();
     if (k === 'haz' || k === 'site') hazardFilter = null;   // full list again
     const routes = { site: base, photos: base + '/photos', people: base + '/people', report: base + '/report',
-                     home: '#/', new: '#/new', projects: '#/projects', list: '#/inspections', trainings: '#/trainings', talks: '#/talks', insights: '#/insights', settings: '#/settings' };
+                     home: '#/', new: '#/new', projects: '#/projects', hazards: '#/summary/open', list: '#/inspections', trainings: '#/trainings', talks: '#/talks', insights: '#/insights', settings: '#/settings' };
     // Dec 2, 2026: the menu's New inspection goes straight to the blank New Inspection form.
     // (The home + button still opens the project picker. If the name and address match an
     // existing project, the form asks to add it to that project when saved.)
@@ -5365,11 +5455,14 @@ function hvCardHtml(insp, h, n) {
   const fix = (h.abatementNote || '').trim();
   return '<div class="hb-card hv-card' + (done ? ' closed' : '') + '">' +
     '<div class="hb-pic hv-pic">' +
-      (photos[0] ? '<img data-photo="' + esc(photos[0]) + '" alt="Hazard photo">' : '<span class="hb-nopic">No photo</span>') +
+      // Dec 10, 2026 (Aldo): more than one photo - slide through them with a finger; dots and "1/3" show where you are.
+      (photos.length > 1
+        ? '<div class="hv-strip">' + photos.map((id, k) => '<img data-photo="' + esc(id) + '" alt="Hazard photo ' + (k + 1) + '">').join('') + '</div>' +
+          '<div class="hv-dots" aria-hidden="true">' + photos.map((_, k) => '<i class="' + (k ? '' : 'on') + '"></i>').join('') + '</div>' +
+          '<span class="hv-pcount"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12"/></svg><b>1</b>/' + photos.length + '</span>'
+        : photos[0] ? '<img data-photo="' + esc(photos[0]) + '" alt="Hazard photo">' : '<span class="hb-nopic">No photo</span>') +
       '<span class="hb-st ' + (done ? 'ok' : 'op') + '">' + (done ? '&#10003; Closed' : '&#9679; Open') + '</span>' +
     '</div>' +
-    (photos.length > 1 ? '<div class="hv-thumbs">' + photos.map((id, k) =>
-      '<img data-photo="' + esc(id) + '" data-k="' + k + '" class="' + (k ? '' : 'on') + '" alt="Photo ' + (k + 1) + '">').join('') + '</div>' : '') +
     '<div class="hb-body">' +
       '<div class="hb-top">' + (h.interimCategory ? '<span class="hb-cat">' + esc(h.interimCategory) + '</span>' : '<span></span>') +
         (h.standard ? '<span class="hb-std">' + esc(h.standard) + '</span>' : '') + '</div>' +
@@ -5411,6 +5504,7 @@ function openHazardViewerItems(items, i) {
   const stage = el.querySelector('.hv-stage');
   let x0 = null, y0 = 0, dx = 0, mode = '', card = null;
   stage.addEventListener('touchstart', e => {
+    if (e.target.closest && e.target.closest('.hv-strip')) { x0 = null; return; }   // sliding photos, not changing hazards
     x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; mode = '';
     card = stage.querySelector('.hv-item[data-k="' + hvState.i + '"]');
   }, { passive: true });
@@ -5474,14 +5568,14 @@ function hvUndo(k) {
    and still swipe left/right (or tap ‹ ›) to jump to the next or previous one. */
 function hvWire(item, k) {
   showPhotos(item);
-  item.querySelectorAll('.hv-thumbs img').forEach(t => {
-    t.onclick = () => {
-      item.querySelector('.hv-pic img').src = t.src;
-      item.querySelectorAll('.hv-thumbs img').forEach(o => o.classList.toggle('on', o === t));
-    };
-  });
-  const big = item.querySelector('.hv-pic img');
-  if (big) big.onclick = () => openLightboxSrc(big.src);   // Dec 8, 2026: tap the photo to open it full screen and zoom
+  // Tap a photo to open it full screen and zoom (Dec 8, 2026). Several photos slide side to side (Dec 10, 2026).
+  item.querySelectorAll('.hv-pic img').forEach(im => { im.onclick = () => openLightboxSrc(im.src); });
+  const strip = item.querySelector('.hv-strip');
+  if (strip) strip.addEventListener('scroll', () => {
+    const k = Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth));
+    item.querySelectorAll('.hv-dots i').forEach((d, j) => d.classList.toggle('on', j === k));
+    const b = item.querySelector('.hv-pcount b'); if (b) b.textContent = String(k + 1);
+  }, { passive: true });
   const c = item.querySelector('.hb-close'); if (c) c.onclick = () => hvClose(k);
   const w = item.querySelector('.hb-view');
   if (w) w.onclick = () => {   // open this hazard's full write-up
