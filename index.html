@@ -1757,6 +1757,31 @@ html.dark body #app .card.in-list.in-list, html.dark body #app .card.hz-list.hz-
 html body #app .card.in-list > .in-row:last-child, html body #app .card.hz-list > .hz-row:last-child { border-bottom: 0 !important; }
 html body .drawer .mg-grid .dr-item.mg-t.mg-t.mg-t, html body .drawer .mg-prof, html body .drawer .mg-bk { border-radius: 16px !important; }
 html body #app input.pj-search { border-radius: 16px; }
+/* Dec 12, 2026: VCORE level of control */
+.ctl-pick { display: flex; flex-direction: column; gap: 8px; }
+.ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
+  background: #fff; border: 1.5px solid #dde3ee; border-radius: 16px; cursor: pointer; }
+.ctl-pick button b { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: #eef3ff; color: #2966ff; font-size: 15px; font-weight: 800; font-family: Georgia, 'Times New Roman', serif; }
+.ctl-pick button span { font-size: 16px; font-weight: 700; } .ctl-pick button small { display: block; font-size: 13.5px; font-weight: 400; color: var(--muted); }
+.ctl-pick button[aria-pressed="true"] { background: #000232; border-color: #000232; color: #fff; }
+.ctl-pick button[aria-pressed="true"] b { background: #2966ff; color: #fff; } .ctl-pick button[aria-pressed="true"] small { color: #c9d1e4; }
+html.dark .ctl-pick button { background: #161b29; border-color: #2a3245; } html.dark .ctl-pick button b { background: #22305a; color: #8fb0ff; }
+html.dark .ctl-pick button[aria-pressed="true"] { background: #1a2547; border-color: #7fa2ff; }
+.ctl-line { margin-top: 8px; font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ctl-tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 3px; border-radius: 999px; background: #eef3ff; color: #000232; font-size: 13.5px; font-weight: 700; }
+.ctl-tag b { min-width: 24px; height: 22px; padding: 0 4px; border-radius: 999px; background: #2966ff; color: #fff; display: grid; place-items: center; font-size: 11.5px; font-family: Georgia, serif; }
+html.dark .ctl-tag { background: #22305a; color: #e6e9f2; }
+.r-ctl { margin-top: 4px; font-size: .92em; }
+.ins-sub { font-size: 13px; color: var(--muted); margin-top: 6px; }
+/* "Recommended" marker on the suggested level */
+.ctl-pick button { position: relative; }
+.ctl-pick button em { display: none; margin-left: auto; flex: none; font-style: normal; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #e6f6ec; color: #1f8a4c; }
+.ctl-pick button.rec em { display: inline-block; }
+.ctl-pick button.rec:not([aria-pressed="true"]) { border-color: #1f8a4c; border-style: dashed; }
+.ctl-pick button[aria-pressed="true"] em { background: #1f8a4c; color: #fff; }
+html.dark .ctl-pick button em { background: #17361f; color: #4ad48a; }
+.sm-hint { margin: 6px 0 2px; padding: 8px 10px; border-radius: 12px; background: #fff7e0; color: #6b4e00; font-size: 14px; line-height: 1.4; }
+.sm-hint b { color: #8a5a00; } html.dark .sm-hint { background: #3a2f12; color: #f2d48a; } html.dark .sm-hint b { color: #ffd66b; }
 </style>
 </head>
 <body>
@@ -6942,7 +6967,7 @@ function renderHazardForm(insp, existing, quick, closeMode) {
     dup = duplicateFrom;
     const src = dup.hazard;
     ['standard', 'standardText', 'observation', 'potentialEffect', 'recommendedAction',
-     'interimCategory', 'interimHazard', 'interimText'].forEach(k => { h[k] = src[k] || ''; });
+     'interimCategory', 'interimHazard', 'interimText', 'control'].forEach(k => { h[k] = src[k] || ''; });
     h.location = ''; h.attributedTo = ''; h.status = 'open'; h.abatementNote = '';
     quick = false;   // show the full write-up so the copy can be checked
   }
@@ -7044,12 +7069,18 @@ function renderHazardForm(insp, existing, quick, closeMode) {
       '<button type="button" class="link-btn" id="h-asuggest" hidden>Use suggested sentence</button>' +
       '<div class="hint">One sentence restating the requirement, starting with "Make sure". ' +
         'Fills in when you pick a hazard at the top.</div>' +
+      '<label>Level of control</label>' +
+      '<div class="ctl-pick" id="h-control" role="group" aria-label="Level of control">' +
+        CONTROL_LEVELS.map(c => '<button type="button" data-v="' + c[0] + '" aria-pressed="' + (h.control === c[0]) + '">' +
+          '<b>' + c[1] + '</b><span>' + c[2] + '<small>' + c[3] + '</small></span><em>Recommended</em></button>').join('') + '</div>' +
+      '<div class="hint" id="h-ctlhint">Which level of the hierarchy of controls the recommended action uses. Tap again to clear.</div>' +
 
       '<fieldset class="group" id="h-interim-group"><legend>Interim protection</legend>' +
         '<div class="hint">Heading: <strong id="h-iprev"></strong></div>' +
         '<label for="h-itext">Interim measure</label>' +
         '<textarea id="h-itext" rows="3" placeholder="One sentence ending &quot;until...&quot;">' + esc(h.interimText) + '</textarea>' +
         '<button type="button" class="link-btn" id="h-isuggest" hidden>Use suggested sentence</button>' +
+        '<div class="sm-hint" id="h-imatch" hidden></div>' +
         '<div class="hint">Fills in when you pick a hazard - edit it to fit the site. Interim measures can\'t be the abatement itself.</div>' +
       '</fieldset>' +
       '</div>' +
@@ -7107,17 +7138,29 @@ function renderHazardForm(insp, existing, quick, closeMode) {
                cat ? 'Select hazard...' : 'Pick a category first (or Other)');
   };
 
+  // Dec 12, 2026: smart match for a hazard that isn't in the library (see smartMatch).
+  // Only used when the picked category + hazard has no library entry and no past write-up.
+  const isLibraryPick = () => {
+    const c = pickerValue(catSel, catOther).toLowerCase(), z = pickerValue(hazSel, hazOther).toLowerCase();
+    const ck = Object.keys(HAZARD_PICKLIST).find(k => k.toLowerCase() === c);
+    return !!(ck && Object.keys(HAZARD_PICKLIST[ck]).some(k => k.toLowerCase() === z));
+  };
+  const smartNow = () => {
+    if (isLibraryPick()) return null;
+    const g = id => (document.getElementById(id) || { value: '' }).value;
+    return smartMatch(g('h-standard'), pickerValue(hazSel, hazOther), g('h-obs'));
+  };
   // Sentence autofill for Recommended Action and Interim Protection.
   // Each box remembers the sentence the app last filled in (lastAuto), so the app only
   // replaces text it wrote itself - never a sentence you typed or changed.
   // starter = text that counts as "empty" (the "Make sure " starter for Recommended Action).
-  const makeAutofill = (field, boxId, linkId, starter) => {
+  const makeAutofill = (field, boxId, linkId, starter, fallback) => {
     const box = document.getElementById(boxId);
     const link = document.getElementById(linkId);
     const af = { lastAuto: '' };
     const isEmpty = t => t === '' || t.toLowerCase() === starter.trim().toLowerCase();
     af.current = () => suggestion(field,
-      pickerValue(catSel, catOther), pickerValue(hazSel, hazOther), existing ? existing.id : null);
+      pickerValue(catSel, catOther), pickerValue(hazSel, hazOther), existing ? existing.id : null) || (fallback ? fallback() : '');
     af.showLink = () => {
       const sug = af.current();
       link.hidden = !sug || box.value.trim() === sug;
@@ -7154,7 +7197,7 @@ function renderHazardForm(insp, existing, quick, closeMode) {
     makeAutofill('text',     'h-stdtext',  'h-tsuggest', ''),
     makeAutofill('effect',   'h-effect',   'h-esuggest', ''),
     makeAutofill('action',   'h-action',   'h-asuggest', 'Make sure '),
-    makeAutofill('interim',  'h-itext',    'h-isuggest', '')
+    makeAutofill('interim',  'h-itext',    'h-isuggest', '', () => { const m = smartNow(); return m ? m.interim : ''; })
   ];
   // Quick Add: one line under the picker showing what the library filled in.
   const updateQuickSum = () => {
@@ -7280,6 +7323,68 @@ function renderHazardForm(insp, existing, quick, closeMode) {
 
   // --- Status buttons ---
   let status = h.status === 'corrected' ? 'corrected' : 'open';
+  // Level of control (Dec 12, 2026): one pick, tap the same one again to clear.
+  let control = controlLevel(h.control) ? h.control : '';
+  // Automatic pick: follows the hazard picked at the top until you tap a level yourself.
+  let controlAuto = !control;
+  let suggested = '';   // the app's recommendation for the picked hazard (always marked "Recommended")
+  const ctlHint = document.getElementById('h-ctlhint');
+  const showControl = () => {
+    document.querySelectorAll('#h-control button').forEach(x => {
+      x.setAttribute('aria-pressed', String(x.dataset.v === control));
+      x.classList.toggle('rec', x.dataset.v === suggested);
+    });
+    ctlHint.textContent = suggested
+      ? (control === suggested ? 'Recommended level selected for you. Tap another level if a different control fits better.'
+        : 'You picked a different level than recommended. Tap "Recommended" to switch back.')
+      : 'Which level of the hierarchy of controls the recommended action uses. Tap again to clear.';
+  };
+  const autoControl = () => {
+    suggested = suggestControl(pickerValue(catSel, catOther), pickerValue(hazSel, hazOther), document.getElementById('h-standard').value) ||
+      ((smartNow() || {}).control || '');
+    if (controlAuto) control = suggested;
+    showControl();
+  };
+  document.querySelectorAll('#h-control button').forEach(b => b.onclick = () => {
+    control = control === b.dataset.v ? '' : b.dataset.v;
+    controlAuto = false;
+    showControl();
+  });
+  [catSel, hazSel, hazOther, document.getElementById('h-standard')].forEach(el => el.addEventListener('change', autoControl));
+  autoControl();
+
+  // Dec 12, 2026: new hazard (not in the library) - read the standard, typed hazard name and
+  // observation, then fill the interim sentence (and the category if it's blank) from the closest match.
+  const imatch = document.getElementById('h-imatch');
+  const smartHint = () => {
+    const m = smartNow(), box = document.getElementById('h-itext');
+    const show = m && box.value.trim() && box.value.trim() === m.interim.trim();
+    imatch.hidden = !show;
+    if (show) imatch.innerHTML = m.kind === 'item'
+      ? '<b>Suggested</b> from the closest match: ' + esc(m.label) + '. Check that it fits this hazard.'
+      : '<b>Suggested</b> general sentence for ' + esc(m.label) + '. Edit it to fit this hazard.';
+  };
+  let catAuto = false;   // true while the category was filled in by the smart match (not picked by you)
+  catSel.addEventListener('change', () => { catAuto = false; });
+  const smartFill = () => {
+    const m = smartNow();
+    if (m && (!pickerValue(catSel, catOther) || catAuto) && pickerValue(catSel, catOther) !== m.cat) {   // no category yet: use the matched one
+      catAuto = true;
+      const typed = pickerValue(hazSel, hazOther);
+      fillPicker(catSel, catOther, categoryChoices(), m.cat, 'Select category...');
+      refillHazards(typed);
+      updatePreview();
+    }
+    fills[4].fill();
+    autoControl();
+    smartHint();
+    growAll();
+  };
+  ['h-standard', 'h-obs'].forEach(id => document.getElementById(id).addEventListener('change', smartFill));
+  hazOther.addEventListener('change', smartFill);
+  [catSel, hazSel].forEach(el => el.addEventListener('change', smartHint));
+  document.getElementById('h-itext').addEventListener('input', smartHint);
+  smartHint();
   const setStatus = v => {
     status = v;
     document.querySelectorAll('#h-status button').forEach(b => {
@@ -7422,6 +7527,7 @@ function renderHazardForm(insp, existing, quick, closeMode) {
       attributedTo: attrSel.value === '__other' ? v('h-attr-other') : attrSel.value,
       potentialEffect: v('h-effect'),
       recommendedAction: action,
+      control,
       interimCategory: pickerValue(catSel, catOther),
       interimHazard: pickerValue(hazSel, hazOther),
       interimText: v('h-itext'),
@@ -7639,7 +7745,7 @@ function renderHazardView(insp, h) {
     sec('Hazardous Condition Photos', photoGrid(h.photos, 'Hazardous condition photo')) +
     (h.status === 'corrected' ? sec('Abatement Photos', photoGrid(h.abatementPhotos, 'Abatement photo')) : '') +
     sec('Potential Effect', text(h.potentialEffect)) +
-    sec('Recommended Action', text(h.recommendedAction)) +
+    sec('Recommended Action', text(h.recommendedAction) + (controlLevel(h.control) ? '<div class="ctl-line">Level of control: ' + controlTagHtml(h.control) + '</div>' : '')) +
     (h.status === 'corrected' ? '' : sec('Interim Protection', interim)) +
     sec('Status', statusBody) +
   '</div>';
@@ -7888,7 +7994,8 @@ function renderReport(insp, forEmployer) {
             '</div></div>'
           : '') +
         '<div class="r-sec"><div class="r-label">Potential Effect</div>' + txt(h.potentialEffect) + '</div>' +
-        '<div class="r-sec"><div class="r-label">Recommended Action</div>' + txt(h.recommendedAction) + '</div>' +
+        '<div class="r-sec"><div class="r-label">Recommended Action</div>' + txt(h.recommendedAction) +
+          (controlLevel(h.control) ? '<div class="r-ctl">Level of control: <strong>' + controlLevel(h.control)[1] + ' – ' + esc(controlLevel(h.control)[2]) + '</strong></div>' : '') + '</div>' +
         (isDone || !secs.interim ? '' : '<div class="r-sec"><div class="r-label">Interim Protection</div>' + interim + '</div>') +
         '<div class="r-sec"><div class="r-label">Status</div><div>' + esc(statusLabel(h.status)) + '</div>' +
           (isDone ? '<div><strong>Abatement:</strong> ' + ((h.abatementNote || '').trim() ? escLines(h.abatementNote.trim()) : blank) + '</div>' : '') +
@@ -8710,6 +8817,316 @@ const TALK_LIB = [
         ['Are we working above any uncovered rebar?', '¿Estamos trabajando arriba de varilla sin cubrir?']] }
 ];
 
+/* ---------- VCORE: the five levels of the hierarchy of controls (Dec 12, 2026) ----------
+   The "V" in VCORE is the Roman numeral five - the five levels, most effective first.
+   Each hazard can be tagged with the level its Recommended Action uses (h.control). */
+const CONTROL_LEVELS = [
+  ['elimination', 'I', 'Elimination', 'Remove the hazard'],
+  ['substitution', 'II', 'Substitution', 'Replace with something safer'],
+  ['engineering', 'III', 'Engineering', 'Isolate people from the hazard'],
+  ['administrative', 'IV', 'Administrative', 'Change the way people work'],
+  ['ppe', 'V', 'PPE', 'Protect the worker with gear']
+];
+function controlLevel(k) { return CONTROL_LEVELS.find(c => c[0] === k) || null; }
+function controlTagHtml(k) {
+  const c = controlLevel(k);
+  return c ? '<span class="ctl-tag ctl-' + c[0] + '"><b>' + c[1] + '</b>' + esc(c[2]) + '</span>' : '';
+}
+
+/* Suggested level of control for each library hazard (Dec 12, 2026). Picks the level the
+   Recommended Action (the standard's requirement) relies on, e.g. guardrails = Engineering,
+   training or inspections = Administrative, harnesses and hard hats = PPE. The user can change it. */
+const CONTROL_BY_HAZARD = {
+  "Fall Protection|Unprotected Side or Edge": "engineering",
+  "Fall Protection|Leading Edge": "engineering",
+  "Fall Protection|Floor Hole": "engineering",
+  "Fall Protection|Wall Opening": "engineering",
+  "Fall Protection|Low-Slope Roof Edge": "engineering",
+  "Fall Protection|Steep Roof": "engineering",
+  "Fall Protection|Skylight": "engineering",
+  "Fall Protection|Hole Cover Not Secured": "engineering",
+  "Fall Protection|Hole Cover Not Marked": "administrative",
+  "Fall Protection|Guardrail Height Incorrect": "engineering",
+  "Fall Protection|Guardrail Damaged or Weak": "engineering",
+  "Fall Protection|Wire Rope Top Rail Not Flagged": "administrative",
+  "Fall Protection|Improper Anchorage": "ppe",
+  "Fall Protection|Damaged Harness or Lanyard": "ppe",
+  "Fall Protection|Fall Protection Training": "administrative",
+  "Fall Protection|Falling Object Protection": "engineering",
+  "Fall Protection|Midrail Missing or Misplaced": "engineering",
+  "Ladders|Defective Portable Ladder": "administrative",
+  "Ladders|Ladder Not Extending 3 Feet Above Landing": "engineering",
+  "Ladders|Ladder Not Secured": "engineering",
+  "Ladders|Top Step or Cap Used as a Step": "administrative",
+  "Ladders|Stepladder Used Folded or Leaning": "administrative",
+  "Ladders|Ladder Overloaded": "administrative",
+  "Ladders|Conductive Ladder Near Energized Parts": "substitution",
+  "Ladders|Ladder Training": "administrative",
+  "Scaffolds|Scaffold Fall Protection": "engineering",
+  "Scaffolds|Incomplete Planking": "engineering",
+  "Scaffolds|Improper Access": "engineering",
+  "Scaffolds|Missing Base Plates or Mudsills": "engineering",
+  "Scaffolds|Missing Toeboards": "engineering",
+  "Scaffolds|Not Inspected by Competent Person": "administrative",
+  "Scaffolds|Scaffold Training": "administrative",
+  "Excavations|No Protective System": "engineering",
+  "Excavations|Spoil Pile at Edge": "administrative",
+  "Excavations|No Safe Means of Egress": "engineering",
+  "Excavations|No Competent Person Inspection": "administrative",
+  "Excavations|Water Accumulation": "engineering",
+  "Excavations|Underground Utilities Not Located": "administrative",
+  "Electrical|No GFCI Protection": "engineering",
+  "Electrical|Damaged Extension Cord": "engineering",
+  "Electrical|Spliced Cord": "engineering",
+  "Electrical|Missing Ground Pin": "engineering",
+  "Electrical|Exposed Live Parts": "engineering",
+  "Electrical|Missing Breaker Blanks": "engineering",
+  "Electrical|Unguarded Temporary Lighting": "engineering",
+  "Electrical|Overhead Power Line Clearance": "administrative",
+  "Electrical|Cord Not Protected From Damage": "engineering",
+  "Electrical|Extension Cord Not Hard Usage": "substitution",
+  "Silica|Table 1 Controls Not Used": "engineering",
+  "Silica|No Written Exposure Control Plan": "administrative",
+  "Silica|Dry Sweeping or Brushing": "substitution",
+  "Silica|Compressed Air Cleaning": "substitution",
+  "Silica|Respiratory Protection Not Used Where Required": "ppe",
+  "Hazard Communication|No Written Program": "administrative",
+  "Hazard Communication|Unlabeled Secondary Container": "administrative",
+  "Hazard Communication|SDS Not Available": "administrative",
+  "Hazard Communication|HazCom Training": "administrative",
+  "Respiratory Protection|No Written Program": "ppe",
+  "Respiratory Protection|No Medical Evaluation": "ppe",
+  "Respiratory Protection|No Fit Test": "ppe",
+  "Respiratory Protection|Voluntary Use Not Addressed": "ppe",
+  "Personal Protective Equipment|Head Protection Not Worn": "ppe",
+  "Personal Protective Equipment|Eye Protection Not Worn": "ppe",
+  "Personal Protective Equipment|Face Protection Not Worn": "ppe",
+  "Personal Protective Equipment|Hearing Protection Not Worn": "ppe",
+  "Personal Protective Equipment|Hand Protection Not Worn": "ppe",
+  "Personal Protective Equipment|High-Visibility Garment Not Worn": "ppe",
+  "Housekeeping|Debris in Work Area": "administrative",
+  "Housekeeping|Protruding Nails": "administrative",
+  "Housekeeping|Tripping Hazard": "administrative",
+  "Housekeeping|Blocked Walkway or Exit": "administrative",
+  "Fire Protection|No Fire Extinguisher": "engineering",
+  "Fire Protection|Fire Extinguisher Not Inspected": "administrative",
+  "Fire Protection|Improper Flammable Liquid Storage": "engineering",
+  "Fire Protection|Smoking Near Flammables": "administrative",
+  "Welding and Cutting|Cylinders Not Secured": "engineering",
+  "Welding and Cutting|Oxygen and Fuel Gas Stored Together": "engineering",
+  "Welding and Cutting|Cylinder Caps Missing": "engineering",
+  "Welding and Cutting|Damaged Hoses": "engineering",
+  "Welding and Cutting|No Fire Watch": "administrative",
+  "Stairways|Missing Stair Rail": "engineering",
+  "Stairways|Missing Handrail": "engineering",
+  "Stairways|Stairway Obstructed": "administrative",
+  "Stairways|Pan Stairs Not Filled": "engineering",
+  "Stairways|No Stairway or Ladder at Elevation Break": "engineering",
+  "Cranes and Rigging|Damaged Rigging": "administrative",
+  "Cranes and Rigging|Swing Radius Not Barricaded": "engineering",
+  "Cranes and Rigging|Operator Not Qualified": "administrative",
+  "Cranes and Rigging|Crane Not Inspected": "administrative",
+  "Cranes and Rigging|Load Over Workers": "administrative",
+  "Aerial Lifts|Not Tied Off in Boom Lift": "ppe",
+  "Aerial Lifts|Standing on Rails": "administrative",
+  "Aerial Lifts|Lift Not Inspected": "administrative",
+  "Aerial Lifts|Operator Not Trained": "administrative",
+  "Hand and Power Tools|Missing Guard": "engineering",
+  "Hand and Power Tools|Damaged Tool": "engineering",
+  "Hand and Power Tools|Grinder Guard Missing": "engineering",
+  "Hand and Power Tools|Powder-Actuated Tool Training": "administrative",
+  "Hand and Power Tools|Pneumatic Tool Not Secured to Hose": "engineering",
+  "Hand and Power Tools|Nailer Without Muzzle Safety": "engineering",
+  "Hand and Power Tools|Compressed Air Over 30 PSI for Cleaning": "engineering",
+  "Hand and Power Tools|No Hose Safety Device": "engineering",
+  "Hand and Power Tools|Fuel Tool Refueled While Running": "administrative",
+  "Concrete and Masonry|Unguarded Protruding Rebar": "engineering",
+  "Concrete and Masonry|No Masonry Limited Access Zone": "administrative",
+  "Concrete and Masonry|Formwork Not Braced": "engineering",
+  "Heavy Equipment and Vehicles|No Backup Alarm": "engineering",
+  "Heavy Equipment and Vehicles|Seat Belt Not Provided": "engineering",
+  "Heavy Equipment and Vehicles|Equipment Not Inspected": "administrative",
+  "Heavy Equipment and Vehicles|Struck-By Hazard": "administrative",
+  "Heavy Equipment and Vehicles|Blade or Bucket Not Lowered": "administrative",
+  "Heavy Equipment and Vehicles|Parking Brake Not Set or Wheels Not Chocked": "administrative",
+  "Heavy Equipment and Vehicles|No Rollover Protective Structure": "engineering",
+  "Heavy Equipment and Vehicles|Forklift Operator Not Trained": "administrative",
+  "Heavy Equipment and Vehicles|Forklift Training Not Certified": "administrative",
+  "Signs and Barricades|Signs Not Visible or Not Removed": "administrative",
+  "Signs and Barricades|Traffic Control Not per MUTCD": "administrative",
+  "Signs and Barricades|Flagger Not per MUTCD": "administrative",
+  "Materials Handling and Storage|Materials Not Secured": "engineering",
+  "Materials Handling and Storage|Floor Load Exceeded": "administrative",
+  "Materials Handling and Storage|Aisles and Passageways Not Clear": "administrative",
+  "Materials Handling and Storage|Material Near Hoistway, Floor Opening or Edge": "administrative",
+  "Materials Handling and Storage|Brick Stack Too High": "administrative",
+  "Materials Handling and Storage|Storage Area Not Kept Clear": "administrative",
+  "Materials Handling and Storage|Debris Dropped Without Chute": "engineering",
+  "Materials Handling and Storage|Debris Drop Area Not Barricaded": "engineering",
+  "Sanitation and First Aid|No Potable Water": "administrative",
+  "Sanitation and First Aid|Common Drinking Cup": "administrative",
+  "Sanitation and First Aid|Toilets Not Provided": "administrative",
+  "Sanitation and First Aid|No Washing Facilities": "engineering",
+  "Sanitation and First Aid|First Aid Supplies Not Accessible": "administrative",
+  "Sanitation and First Aid|No First-Aid Trained Person": "administrative",
+  "Sanitation and First Aid|Emergency Numbers Not Posted": "administrative",
+  "Sanitation and First Aid|No Eyewash or Drench Facility": "engineering",
+  "Noise|Noise Controls Not Used": "engineering",
+  "Noise|No Hearing Conservation Program": "administrative",
+  "Confined Spaces|Spaces Not Evaluated": "administrative",
+  "Confined Spaces|Permit Space Not Posted": "administrative",
+  "Confined Spaces|No Written Permit Space Program": "administrative",
+  "Confined Spaces|Atmosphere Not Tested Before Entry": "administrative",
+  "Confined Spaces|No Attendant": "administrative",
+  "Steel Erection|Steel Erection Fall Protection": "engineering",
+  "Steel Erection|Perimeter Safety Cables Missing": "engineering",
+  "Steel Erection|Perimeter Safety Cable Not Flagged": "administrative",
+  "Steel Erection|Connector Not Protected": "engineering",
+  "Steel Erection|Column Not Anchored With 4 Anchor Rods": "engineering",
+  "Demolition|No Engineering Survey": "administrative",
+  "Demolition|Utilities Not Shut Off": "elimination",
+  "Lead|No Initial Lead Exposure Assessment": "administrative",
+  "Lead|No Hand-Washing Facility for Lead Work": "engineering",
+  "Lead|Lead Hazard Communication and Training": "administrative"
+};
+// Suggestion for a picked hazard; for typed hazards, fall back on the standard number (only clear cases).
+function suggestControl(cat, haz, standard) {
+  const k = Object.keys(CONTROL_BY_HAZARD).find(x => x.toLowerCase() === ((cat || '') + '|' + (haz || '')).toLowerCase());
+  if (k) return CONTROL_BY_HAZARD[k];
+  const st = (standard || '').replace(/\s+/g, '');
+  // Same standard as a library hazard: use that hazard's level (only when every match agrees).
+  if (st) {
+    const lv = new Set();
+    Object.keys(HAZARD_PICKLIST).forEach(c => Object.keys(HAZARD_PICKLIST[c]).forEach(z => {
+      if ((HAZARD_PICKLIST[c][z].standard || '').replace(/\s+/g, '').toLowerCase() === st.toLowerCase() && CONTROL_BY_HAZARD[c + '|' + z]) lv.add(CONTROL_BY_HAZARD[c + '|' + z]);
+    }));
+    if (lv.size === 1) return Array.from(lv)[0];
+  }
+  if (/^1926\.(95|96|100|101|102|104|105|106|107)\b|1910\.134|^1926\.103/.test(st)) return 'ppe';
+  if (/^1926\.(21|503|454|1060)\b|1910\.1200|^1926\.59\b/.test(st)) return 'administrative';
+  return '';
+}
+
+/* ---------- Smart match for hazards not in the library (Dec 12, 2026) ----------
+   Reads what was entered for a new hazard - the standard, the typed hazard name and the
+   observation - and finds the closest library hazard, all on the phone (no internet, no cost).
+   Score: same standard paragraph scores highest, then same section (e.g. 1926.451), then
+   shared key words. If no single hazard is close, the section still tells us the category
+   and a general interim sentence for that category is used. Everything filled in this way
+   is marked "Suggested" so the consultant checks it. */
+const SM_STOP = new Set(('the a an and or of to in on at for with by from is are was were be been not no any all each ' +
+  'that this these those it its as into onto than then there their they them which who what when where while ' +
+  'employee employees employer worker workers make sure shall must used use using being has have had site area ' +
+  'observed found located level near feet foot inch inches than more less other within without missing proper improper').split(' '));
+// A few trade words that mean the same thing.
+const SM_SYN = { gfi: 'gfci', gfcis: 'gfci', trench: 'excavation', ditch: 'excavation', hole: 'hole', opening: 'hole',
+  harness: 'harness', lanyard: 'harness', lifeline: 'harness', handrail: 'rail', guardrail: 'rail', railing: 'rail',
+  stair: 'stair', stairs: 'stair', stairway: 'stair', cord: 'cord', extension: 'cord', cable: 'cable', wire: 'cable',
+  ladder: 'ladder', stepladder: 'ladder', scaffolding: 'scaffold', plank: 'plank', planking: 'plank', boards: 'plank',
+  cylinder: 'cylinder', bottle: 'cylinder', oxygen: 'oxygen', acetylene: 'fuel', propane: 'fuel', gasoline: 'flammable', gas: 'flammable', fuel: 'flammable', storage: 'store', stored: 'store',
+  grinder: 'grinder', saw: 'saw', blade: 'guard', rebar: 'rebar', reinforcing: 'rebar', forklift: 'forklift',
+  respirator: 'respirator', mask: 'respirator', dust: 'silica', concrete: 'concrete', hardhat: 'head', helmet: 'head',
+  glasses: 'eye', goggles: 'eye', gloves: 'hand', vest: 'visibility', crane: 'crane', sling: 'rigging', shackle: 'rigging',
+  breaker: 'breaker', panel: 'panel', energized: 'live', exposed: 'exposed', extinguisher: 'extinguisher' };
+function smTokens(text) {
+  const out = new Set();
+  (text || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).forEach(w => {
+    if (w.length < 3 || SM_STOP.has(w) || /^\d+$/.test(w)) return;
+    if (SM_SYN[w]) { out.add(SM_SYN[w]); return; }
+    let t = w.replace(/(ings|ing|ies|ed|es|s)$/, m => m === 'ies' ? 'y' : '');
+    if (t.length < 3) t = w;
+    out.add(SM_SYN[t] || t);
+  });
+  return out;
+}
+function smSection(std) {
+  const m = (std || '').replace(/\s+/g, '').match(/1926\.(\d+)/);
+  return m ? m[1] : '';
+}
+function smParagraph(std) {   // "1926.451(g)(1)" -> "1926.451(g)"
+  const m = (std || '').replace(/\s+/g, '').toLowerCase().match(/1926\.\d+(\([a-z0-9]+\))?/);
+  return m ? m[0] : '';
+}
+// Library hazards with their key words (built once).
+let SM_INDEX = null;
+function smIndex() {
+  if (SM_INDEX) return SM_INDEX;
+  SM_INDEX = [];
+  Object.keys(HAZARD_PICKLIST).forEach(c => Object.keys(HAZARD_PICKLIST[c]).forEach(z => {
+    const e = HAZARD_PICKLIST[c][z];
+    SM_INDEX.push({ cat: c, haz: z, e, std: (e.standard || '').replace(/\s+/g, '').toLowerCase(),
+      sec: smSection(e.standard), para: smParagraph(e.standard),
+      name: smTokens(z), catw: smTokens(c), body: smTokens((e.action || '') + ' ' + (e.effect || '')) });
+  }));
+  return SM_INDEX;
+}
+// General interim sentence for each category (used when no single hazard is close enough).
+const SM_GENERIC = {
+  'Fall Protection': 'Access to the area restricted with barricade tape and warning signage, and employees kept back from the fall hazard until fall protection is in place.',
+  'Ladders': 'The ladder removed from use and tagged "Do Not Use" with employees notified until the condition is corrected.',
+  'Scaffolds': 'The scaffold tagged "Do Not Use" and access restricted with barricade tape until a competent person corrects and inspects it.',
+  'Excavations': 'Employees kept out of the excavation and the area barricaded with warning signage until the condition is corrected.',
+  'Electrical': 'The equipment removed from use or de-energized, the area barricaded, and employees notified of the hazard until the condition is corrected.',
+  'Silica': 'The dust-producing task stopped and other employees kept out of the area until the required controls are in place.',
+  'Hazard Communication': 'Employees verbally informed of the chemical hazards and where to find information until the program element is corrected.',
+  'Respiratory Protection': 'Employees kept out of tasks that require a respirator until the program element is corrected.',
+  'Personal Protective Equipment': 'Employee awareness training conducted and the task paused until the required protective equipment is provided and worn.',
+  'Housekeeping': 'The area marked with warning signage and employees notified of the hazard until it is cleared.',
+  'Fire Protection': 'Ignition sources and hot work prohibited in the area with warning signage posted, and a portable fire extinguisher placed nearby until the condition is corrected.',
+  'Welding and Cutting': 'Hot work stopped in the area, ignition sources removed, and a portable fire extinguisher placed nearby until the condition is corrected.',
+  'Stairways': 'Use of the stairway restricted with barricade tape and warning signage, and an alternate route provided until the condition is corrected.',
+  'Cranes and Rigging': 'Lifting stopped and employees kept clear of the crane and load area until the condition is corrected.',
+  'Aerial Lifts': 'The lift tagged out of service and employees notified until the condition is corrected.',
+  'Hand and Power Tools': 'The tool tagged "Do Not Use" and removed from service until it is repaired or replaced.',
+  'Concrete and Masonry': 'The area barricaded with warning signage and employees kept clear until the condition is corrected.',
+  'Heavy Equipment and Vehicles': 'Employees kept clear of the equipment operating area with barricades and a spotter used until the condition is corrected.',
+  'Signs and Barricades': 'Employees notified of the hazard and temporary cones and warning signs placed until the required signs and barricades are in place.',
+  'Materials Handling and Storage': 'The area barricaded with warning signage and employees kept clear of the stored materials until the condition is corrected.',
+  'Sanitation and First Aid': 'Employees informed of the nearest available facilities and supplies until the condition is corrected.',
+  'Noise': 'Employees notified of the noise hazard and hearing protection made available until the condition is corrected.',
+  'Confined Spaces': 'Entry into the space prohibited with danger signage posted and employees notified until the condition is corrected.',
+  'Steel Erection': 'Employees kept off the exposed steel and the area below barricaded with warning signage until the condition is corrected.',
+  'Demolition': 'Demolition work stopped in the affected area and employees kept clear until the condition is corrected.',
+  'Lead': 'Employees kept out of the lead work area until the condition is corrected.'
+};
+// The closest library hazard for what was entered, or null. Returns
+// { cat, haz, interim, control, kind: 'item' | 'category', label }.
+function smartMatch(standard, hazardName, observation) {
+  const std = (standard || '').replace(/\s+/g, '').toLowerCase();
+  const sec = smSection(standard), para = smParagraph(standard);
+  const words = smTokens((hazardName || '') + ' ' + (observation || ''));
+  if (!std && words.size < 2) return null;
+  let best = null, second = 0;
+  smIndex().forEach(x => {
+    let sc = 0;
+    if (std && x.std && (x.std === std || x.std.indexOf(std) >= 0 && std.length > 9)) sc += 12;
+    else if (para && x.para === para && para.indexOf('(') > 0) sc += 7;
+    else if (sec && x.sec === sec) sc += 5;
+    words.forEach(w => { if (x.name.has(w)) sc += 3; else if (x.catw.has(w)) sc += 1.5; else if (x.body.has(w)) sc += 1; });
+    if (!best || sc > best.sc) { second = best ? best.sc : 0; best = { x, sc }; } else if (sc > second) second = sc;
+  });
+  if (best && best.sc >= 6) {
+    const x = best.x;
+    return { cat: x.cat, haz: x.haz, interim: x.e.interim || '', control: CONTROL_BY_HAZARD[x.cat + '|' + x.haz] || '',
+      kind: 'item', label: x.cat + ' – ' + x.haz };
+  }
+  // No single hazard is close: work out the category from the standard (same section, or the same
+  // part of 1926 - e.g. 1926.45x is scaffolds), else from the key words.
+  let cat = '';
+  if (sec) {
+    const near = smIndex().filter(x => x.sec === sec);
+    // Same part of 1926: first 2 digits for 3-digit sections (1926.45x), first 3 for 4-digit ones
+    // (1926.110x asbestos is not 1926.115x silica) - except 1926.14xx, which is all cranes.
+    const pre = sec.length >= 4 && !/^14/.test(sec) ? sec.slice(0, 3) : sec.slice(0, 2);
+    const pool = near.length ? near : smIndex().filter(x => x.sec && x.sec.length === sec.length && x.sec.slice(0, pre.length) === pre);
+    const tally = {};
+    pool.forEach(x => { tally[x.cat] = (tally[x.cat] || 0) + 1; });
+    cat = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0] || '';
+  }
+  if (!cat && best && best.sc >= 4.5) cat = best.x.cat;   // words alone: only when they clearly point one way
+  if (!cat || !SM_GENERIC[cat]) return null;
+  return { cat, haz: '', interim: SM_GENERIC[cat], control: '', kind: 'category', label: cat };
+}
 function findLib(id) { return TALK_LIB.find(L => L.id === id); }
 // The library talk's points in the shape talkPoints() returns. "say" is what the presenter reads out.
 function libPoints(L) {
@@ -9244,7 +9661,7 @@ function insightsData() {
   const inRange = d => !from || (d || '') >= from;
   const visits = inspections.filter(i => inRange(i.date) && (!insClient || clientKey(i) === insClient));
   const bump = (m, k, closed) => { const e = m.get(k) || { k, open: 0, closed: 0 }; if (closed) e.closed++; else e.open++; m.set(k, e); };
-  const byCat = new Map(), byEmp = new Map(), byStd = new Map(), byMonth = new Map();
+  const byCat = new Map(), byEmp = new Map(), byStd = new Map(), byMonth = new Map(), byCtl = new Map();
   let open = 0, closed = 0;
   visits.forEach(i => (i.hazards || []).forEach(h => {
     const c = h.status === 'corrected';
@@ -9253,6 +9670,7 @@ function insightsData() {
     bump(byEmp, insEmployer(i, h), c);
     if ((h.standard || '').trim()) bump(byStd, h.standard.trim(), c);
     bump(byMonth, (i.date || '').slice(0, 7), c);
+    if (controlLevel(h.control)) bump(byCtl, h.control, c);
   }));
   const sortDesc = m => Array.from(m.values()).sort((a, b) => (b.open + b.closed) - (a.open + a.closed) || a.k.localeCompare(b.k));
   // Months to show: every month in the range (All: the months that have data, last 12).
@@ -9267,6 +9685,8 @@ function insightsData() {
   return {
     visits, open, closed, total: open + closed,
     cats: sortDesc(byCat), emps: sortDesc(byEmp), stds: sortDesc(byStd).slice(0, 5),
+    // Always in hierarchy order (I to V), only levels that were used.
+    ctls: CONTROL_LEVELS.filter(c => byCtl.has(c[0])).map(c => Object.assign({}, byCtl.get(c[0]), { k: c[1] + ' ' + c[2] })),
     months: months.map(m => byMonth.get(m) || { k: m, open: 0, closed: 0 }).map(e => Object.assign({}, e, { k: e.k })),
     talks: talks.length, talkPeople: talks.reduce((n, t) => n + (t.attendees || []).length, 0),
     trained: trains ? trains.reduce((n, t) => n + (t.attendees || []).length, 0) : null
@@ -9313,6 +9733,9 @@ function insTiles(d) {
 }
 function insSections(d) {
   return '<div class="section-title">Open And Closed By Month</div><div class="card ins-card">' + insMonths(d.months) + INS_LEGEND + '</div>' +
+    '<div class="section-title">Fixes By Level Of Control</div><div class="card ins-card">' +
+      (d.ctls.length ? insBars(d.ctls) + INS_LEGEND + '<div class="ins-sub">Higher levels (I to III) protect workers without relying on people or gear.</div>'
+        : '<div class="ins-none">No hazards have a level of control yet. Pick one under Recommended Action.</div>') + '</div>' +
     '<div class="section-title">Hazards By Category</div><div class="card ins-card">' + insBars(d.cats) + INS_LEGEND + '</div>' +
     '<div class="section-title">Hazards By Employer</div><div class="card ins-card">' + insBars(d.emps) + INS_LEGEND + '</div>' +
     '<div class="section-title">Top 5 Standards Cited</div><div class="card ins-card">' + insBars(d.stds) + INS_LEGEND + '</div>';
