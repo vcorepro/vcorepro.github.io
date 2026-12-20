@@ -1768,6 +1768,32 @@ html body .hg-t { position: relative; display: flex; flex-direction: column; ali
 .hg-t:active { background: #eef3ff; }
 html.dark body .hg-t { background: #161b29; border-color: #2a3245; color: #e6e9f2; } html.dark .hg-t svg { stroke: #7fa2ff; }
 html.dark .hg-t em { background: #2a3245; color: #c9d1e4; } html.dark .hg-t em.op { background: #3a1d1d; color: #ff6b5e; }
+/* Dec 20, 2026 (Aldo): smaller header on every screen so Home fits on one phone screen.
+   Same white rounded box with the navy outline; less padding and a slightly smaller title.
+   The menu and Home buttons keep a 44px tap target. */
+html body header.bar.bar { min-height: 50px !important; padding: 3px 10px !important; padding-top: 3px !important;
+  margin: calc(6px + env(safe-area-inset-top)) 10px 0 !important; top: 6px; }
+html body header.bar.bar h1 { top: 3px !important; height: 44px !important; line-height: 44px !important; font-size: 19px !important; }
+html body header.bar.bar button { min-height: 44px; }
+html body .hv { top: 60px; }
+/* Dec 20, 2026 (Aldo): Home fits on one phone screen. Tighter greeting, navy card and tiles.
+   The menu tiles use the same size and one-line descriptions so both grids match. */
+html body .hv2-hi { margin: 0 2px 8px; } html body .hv2-hi b { font-size: 20px; }
+html body .hv2-card.hv2-navy { padding: 14px; margin-bottom: 10px; }
+html body .hv2 .hv2-navy .btn { margin-top: 8px; min-height: 52px; }
+html body .hg-grid { gap: 10px; margin-top: 10px; }
+html body .hg-t, html body .drawer .mg-grid .dr-item.mg-t.mg-t.mg-t { min-height: 92px !important; padding: 12px 14px !important; }
+html body .hg-t svg, html body .drawer .mg-t svg { width: 26px; height: 26px; }
+html body .hg-t b, html body .drawer .mg-grid .mg-t > b { font-size: 16px; margin-top: 6px !important; }
+html body .hg-t span, html body .drawer .mg-grid .mg-t > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+html body .drawer .mg-grid { gap: 10px; }
+/* Dec 20, 2026 (Aldo): the menu's top bar matches the app header - white rounded box, thin navy
+   outline, 50px tall, 19px bold title, close (X) at the left where the menu button sits. */
+html body .drawer .mg-top { height: 50px; margin: calc(6px + env(safe-area-inset-top)) 10px 0; padding-top: 0;
+  border: 1.5px solid #000232; border-radius: 16px; background: #fff; font-size: 19px; font-weight: 700;
+  box-shadow: 0 2px 10px rgba(0,2,50,.06); }
+html body .drawer .mg-top .dr-close { width: 44px; height: 44px; left: 6px; }
+html.dark body .drawer .mg-top { background: #161b29; border-color: #7fa2ff; color: #e6e9f2; }
 /* Dec 12, 2026: VCORE level of control */
 .ctl-pick { display: flex; flex-direction: column; gap: 8px; }
 .ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
@@ -3315,11 +3341,11 @@ function openMenu() {
       '<div class="mg-grid">' +
         tile('home', 'Home', 'Start field work') +
         tile('new', 'New Inspection', 'Pick a project and start') +
-        tile('projects', 'Projects', 'Visits, clients, reports', nProj ? '<em>' + nProj + '</em>' : '') +
-        tile('hazards', 'Hazards', 'Open and closed by project', openAll ? '<em class="op">' + openAll + ' open</em>' : '') +
-        tile('talks', 'Toolbox Talks', 'Library, sign-in, Español', nTalks ? '<em>' + nTalks + '</em>' : '') +
+        tile('projects', 'Projects', 'Visits and reports', nProj ? '<em>' + nProj + '</em>' : '') +
+        tile('hazards', 'Hazards', 'Open and closed', openAll ? '<em class="op">' + openAll + ' open</em>' : '') +
+        tile('talks', 'Toolbox Talks', 'Library, Español', nTalks ? '<em>' + nTalks + '</em>' : '') +
         tile('trainings', 'Training', 'Sign-in sheets', nTrain ? '<em>' + nTrain + '</em>' : '') +
-        tile('insights', 'Insights', 'Charts and printable summary') +
+        tile('insights', 'Insights', 'Charts, summary') +
         tile('settings', 'Settings', 'Profile, logo, theme') +
       '</div>' +
       '<button type="button" class="mg-bk' + (backupDue() ? ' due' : '') + '" id="drBkDue"><b>' + (backupDue() ? 'Back Up Your Data' : 'Back Up Now') + '</b>' +
@@ -5095,7 +5121,7 @@ function renderHome() {
       '<div class="hv2-k blue">Start Field Work</div>' +
       '<button type="button" class="btn hv2-new" id="tNew">+ New Inspection</button>' +
       '<button type="button" class="btn hv2-quick" id="hvQuick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Quick Add Hazard</button>' +
-      '<div class="hv2-s" style="margin-top:10px">No inspection in progress. Start a full inspection or snap one hazard.</div></div>';
+      '</div>';   // Dec 20, 2026: helper line removed so Home fits on one screen
   }
   /* Dec 20, 2026 (Aldo picked option 1): Home shows the same tiles as the menu, under the navy card.
      The Needs Follow-Up list is gone - the red "N open" badge on Hazards takes you to open hazards
@@ -5115,11 +5141,11 @@ function renderHome() {
   const htile = (k, title, sub, badge) => '<button type="button" class="hg-t" data-go="' + HR[k] + '">' + (badge || '') + T[k] +
     '<b>' + title + '</b><span>' + sub + '</span></button>';
   html += '<div class="hg-grid">' +
-    htile('projects', 'Projects', 'Visits, clients, reports', nProj ? '<em>' + nProj + '</em>' : '') +
-    htile('hazards', 'Hazards', 'Open and closed by project', openTotal ? '<em class="op">' + openTotal + ' open</em>' : '') +
-    htile('talks', 'Toolbox Talks', 'Library, sign-in, Español', nTalks ? '<em>' + nTalks + '</em>' : '') +
+    htile('projects', 'Projects', 'Visits and reports', nProj ? '<em>' + nProj + '</em>' : '') +
+    htile('hazards', 'Hazards', 'Open and closed', openTotal ? '<em class="op">' + openTotal + ' open</em>' : '') +
+    htile('talks', 'Toolbox Talks', 'Library, Español', nTalks ? '<em>' + nTalks + '</em>' : '') +
     htile('trainings', 'Training', 'Sign-in sheets', nTrain ? '<em>' + nTrain + '</em>' : '') +
-    htile('insights', 'Insights', 'Charts and printable summary') +
+    htile('insights', 'Insights', 'Charts, summary') +
     htile('settings', 'Settings', 'Profile, logo, theme') +
     '</div>';
   html += '</div>';
