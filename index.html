@@ -1757,6 +1757,17 @@ html.dark body #app .card.in-list.in-list, html.dark body #app .card.hz-list.hz-
 html body #app .card.in-list > .in-row:last-child, html body #app .card.hz-list > .hz-row:last-child { border-bottom: 0 !important; }
 html body .drawer .mg-grid .dr-item.mg-t.mg-t.mg-t, html body .drawer .mg-prof, html body .drawer .mg-bk { border-radius: 16px !important; }
 html body #app input.pj-search { border-radius: 16px; }
+/* Dec 20, 2026 (Aldo picked option 1): tile grid on Home - same look as the menu tiles */
+.hg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+html body .hg-t { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-height: 116px; padding: 14px; text-align: left;
+  background: #fff; border: 1px solid #dde3ee; border-radius: 16px; font: inherit; color: var(--text); cursor: pointer; box-shadow: none; }
+.hg-t svg { width: 30px; height: 30px; fill: none; stroke: #2966ff; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.hg-t b { font-size: 16px; margin-top: 8px; } .hg-t span { font-size: 13.5px; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+.hg-t em { position: absolute; right: 10px; top: 10px; font-style: normal; font-size: 13px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #eef1f7; color: #3d4559; }
+.hg-t em.op { background: #fdecea; color: #c0261c; }
+.hg-t:active { background: #eef3ff; }
+html.dark body .hg-t { background: #161b29; border-color: #2a3245; color: #e6e9f2; } html.dark .hg-t svg { stroke: #7fa2ff; }
+html.dark .hg-t em { background: #2a3245; color: #c9d1e4; } html.dark .hg-t em.op { background: #3a1d1d; color: #ff6b5e; }
 /* Dec 12, 2026: VCORE level of control */
 .ctl-pick { display: flex; flex-direction: column; gap: 8px; }
 .ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
@@ -3302,7 +3313,7 @@ function openMenu() {
         '<button type="button" class="dr-me-t" data-k="settings"><b>' + esc(titleLine) + '</b>' + (subLine ? '<span>' + esc(subLine) + '</span>' : '') + '</button></div>' +
       /* Dec 12, 2026 (Aldo): no In progress line in the menu */ '' + '</div>' +
       '<div class="mg-grid">' +
-        tile('home', 'Home', 'Today and follow-ups') +
+        tile('home', 'Home', 'Start field work') +
         tile('new', 'New Inspection', 'Pick a project and start') +
         tile('projects', 'Projects', 'Visits, clients, reports', nProj ? '<em>' + nProj + '</em>' : '') +
         tile('hazards', 'Hazards', 'Open and closed by project', openAll ? '<em class="op">' + openAll + ' open</em>' : '') +
@@ -5077,12 +5088,8 @@ function renderHome() {
         (toFix ? ' &middot; ' + toFix + ' to finish' : '') + '</div>' +
       '<div class="hv2-prog"><i style="width:' + pct + '%"></i></div>' +
       '<button type="button" class="btn btn-primary hv2-go" id="hvCont">Continue Inspection</button></div>';
-    const openN = inspections.reduce((n, i) => n + (i.hazards || []).filter(h => h.status !== 'corrected').length, 0);
-    const wk = new Date(Date.now() - 6 * 864e5).toISOString().slice(0, 10);
-    const closedWk = inspections.reduce((n, i) => n + (i.hazards || []).filter(h => h.status === 'corrected' && (h.closedOn || i.date || '') >= wk).length, 0);
-    html += '<div class="hv2-nums">' +
-      '<button type="button" class="hv2-card hv2-num" data-go="#/summary/open"><b class="op">' + openN + '</b><span>Open Hazards</span></button>' +
-      '<button type="button" class="hv2-card hv2-num" data-go="#/summary/closed"><b class="ok">' + closedWk + '</b><span>Closed This Week</span></button></div>';
+    // Dec 20, 2026 (Aldo picked option 1): the Open / Closed This Week number cards were removed -
+    // the Hazards tile below shows the open count.
   } else {
     html += '<div class="hv2-card hv2-navy">' +
       '<div class="hv2-k blue">Start Field Work</div>' +
@@ -5090,16 +5097,31 @@ function renderHome() {
       '<button type="button" class="btn hv2-quick" id="hvQuick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Quick Add Hazard</button>' +
       '<div class="hv2-s" style="margin-top:10px">No inspection in progress. Start a full inspection or snap one hazard.</div></div>';
   }
-  if (follow.length) {
-    const shown = follow.slice(0, cur ? 2 : 3);
-    html += '<div class="hv2-card hv2-fu"><div class="hv2-fuh"><b>Needs Follow-Up</b>' +
-      (follow.length > shown.length || true ? '<button type="button" class="link-btn" data-go="#/summary/open">See all (' + follow.length + ')</button>' : '') + '</div>' +
-      shown.map(g => '<button type="button" class="hv2-row" data-pid="' + esc(g.pid || '') + '" data-ck="' + esc(g.ck) + '">' +
-        '<span class="hv2-t">' + esc(g.name || 'Inspection') + '</span>' +
-        '<span class="hv2-s">Client: ' + esc(g.client || 'Not set') + '</span>' +
-        '<span class="hv2-red"><span class="dl-dot op"></span>' + g.open + ' open hazard' + (g.open === 1 ? '' : 's') + ' &middot; ' + daysAgo(g.oldestOpen) + '</span></button>').join('') +
-      '</div>';
-  }
+  /* Dec 20, 2026 (Aldo picked option 1): Home shows the same tiles as the menu, under the navy card.
+     The Needs Follow-Up list is gone - the red "N open" badge on Hazards takes you to open hazards
+     by project. Home and New Inspection tiles are left out here (you're on Home, and the big
+     blue button already starts an inspection). */
+  const L = p => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+  const T = {
+    projects: L('<path d="M3 21h18M5 21V9l5-3v15M10 21V4l9 4v13"/><path d="M13 10h3M13 14h3"/>'),
+    hazards: L('<path d="M12 3L22 20H2z"/><path d="M12 10v4.5M12 17.2v.1"/>'),
+    talks: L('<path d="M3 10v4l3 1 2 5h2l-1-5 9 4V5L9 9H5z"/><path d="M21 9.5v5"/>'),
+    trainings: L('<path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/>'),
+    insights: L('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+    settings: L('<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1c.6.5 1.3.9 2 1.2L10 21h4l.5-2.6c.7-.3 1.4-.7 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/>')
+  };
+  const HR = { projects: '#/projects', hazards: '#/summary/open', talks: '#/talks', trainings: '#/trainings', insights: '#/insights', settings: '#/settings' };
+  const nTalks = sheetsOf('talk').length, nTrain = sheetsOf('training').length, nProj = projectList().length;
+  const htile = (k, title, sub, badge) => '<button type="button" class="hg-t" data-go="' + HR[k] + '">' + (badge || '') + T[k] +
+    '<b>' + title + '</b><span>' + sub + '</span></button>';
+  html += '<div class="hg-grid">' +
+    htile('projects', 'Projects', 'Visits, clients, reports', nProj ? '<em>' + nProj + '</em>' : '') +
+    htile('hazards', 'Hazards', 'Open and closed by project', openTotal ? '<em class="op">' + openTotal + ' open</em>' : '') +
+    htile('talks', 'Toolbox Talks', 'Library, sign-in, Español', nTalks ? '<em>' + nTalks + '</em>' : '') +
+    htile('trainings', 'Training', 'Sign-in sheets', nTrain ? '<em>' + nTrain + '</em>' : '') +
+    htile('insights', 'Insights', 'Charts and printable summary') +
+    htile('settings', 'Settings', 'Profile, logo, theme') +
+    '</div>';
   html += '</div>';
 
   if (installPrompt) html += '<button type="button" class="btn btn-primary" id="installBtn" style="margin-top:16px">Install App on This Phone</button>';
