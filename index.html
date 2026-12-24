@@ -1942,6 +1942,11 @@ html body .hb-ic svg.fi { width: 30px !important; height: 30px !important; strok
 html body .hb-btn .hb-ic { background: #E3F0FA !important; } html body .hb-haz .hb-ic { background: #FBE6E6 !important; }
 html body .hb-main .hb-ic { background: #fff !important; }
 html.dark body .hb-btn:not(.hb-main) .hb-ic { background: #E3F0FA !important; } html.dark body .hb-haz .hb-ic { background: #FBE6E6 !important; }
+/* Dec 24, 2026 (Aldo): no arrow circles - on the Home squares, the Continue pill and the Settings rows. */
+html body .hb-arw, html body .st-arw, html body #hvCont .px-arw { display: none !important; }
+html body .hb-btn { grid-template-columns: 1fr !important; }
+html body #hvCont { justify-content: center; padding: 8px 22px !important; } html body #hvCont span { align-items: center; }
+html body .st-row { min-height: 62px; padding-right: 22px !important; }
 /* Dec 12, 2026: VCORE level of control */
 .ctl-pick { display: flex; flex-direction: column; gap: 8px; }
 .ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
@@ -5268,7 +5273,7 @@ function renderHome() {
       '<div class="hv2-prog"><i style="width:' + pct + '%"></i></div>' +
       '<div class="hx-meta">' + (hz.length ? hz.length + ' hazard' + (hz.length === 1 ? '' : 's') + ' logged' +
         (toFix ? ' &middot; ' + toFix + ' to finish' : ' &middot; all written up') : 'No hazards yet') + '</div>' +
-      '<div class="hx-btns"><button type="button" class="px-pill px-blue px-sm" id="hvCont"><span><b>Continue</b></span><i class="px-arw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>' +
+      '<div class="hx-btns"><button type="button" class="px-pill px-blue px-sm" id="hvCont"><span><b>Continue Inspection</b></span><i class="px-arw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>' +
       '<button type="button" class="px-round" id="hxAdd" aria-label="Quick add hazard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div></div>';
   }   // Dec 24, 2026 (Aldo): no Start Field Work card - New Inspection is the first of the four buttons
   /* Dec 20, 2026 (Aldo picked option 1): Home shows the same tiles as the menu, under the navy card.
