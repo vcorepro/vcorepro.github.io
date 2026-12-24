@@ -1852,6 +1852,21 @@ html.dark body .px-pill small, html body .px-pill small { color: inherit !import
 html body .btn, html body .action-bar button, html body .sheet .btn { border-radius: 999px !important; }
 html body .fab, html body #fab { border-radius: 50% !important; }
 html body .seg button { border-radius: 999px !important; }
+/* Dec 24, 2026 (Aldo): Settings as pill rows */
+html body .st-grp { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 16px 6px 6px; }
+html body .st-grp:first-child { margin-top: 4px; }
+html body .st-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 66px; margin-top: 8px;
+  padding: 8px 8px 8px 22px; border-radius: 999px; border: 1px solid #e3e8f2; background: #fff; font: inherit; text-align: left; color: var(--text); }
+html body .st-row span { display: flex; flex-direction: column; min-width: 0; }
+html body .st-row b { font-size: 17px; font-weight: 700; } html body .st-row small { font-size: 14px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .st-arw { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #eef3ff; }
+html body .st-arw svg, html body .st-back svg { width: 20px; height: 20px; fill: none; stroke: #2e6bff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+html body .st-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 10px; border-radius: 999px; border: 1px solid #e3e8f2;
+  background: #fff; font: inherit; font-weight: 700; color: #2e6bff; }
+html body .st-h { font-size: 22px; font-weight: 800; margin: 14px 2px 6px; color: var(--text); }
+html.dark body .st-row, html.dark body .st-back { background: #161b29; border-color: #2a3245; color: #e6e9f2; }
+html.dark body .st-arw { background: #1f2b4d; } html.dark body .st-arw svg, html.dark body .st-back svg { stroke: #8fb0ff; } html.dark body .st-back { color: #8fb0ff; }
+html.dark body .st-h { color: #e6e9f2; }
 /* Dec 12, 2026: VCORE level of control */
 .ctl-pick { display: flex; flex-direction: column; gap: 8px; }
 .ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
@@ -8182,49 +8197,78 @@ function renderSettings() {
   let logo = c.logo || '';
   setBar('Settings', '#/');
   const app = document.getElementById('app');
+  /* Dec 24, 2026 (Aldo): Settings opens as a list of pill rows - each shows its current choice
+     under the name. Tapping a row shows only that group. Every field stays on the page, so Save
+     still saves everything at once. */
+  const AR = '<i class="st-arw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>';
+  const row = (k, title, val) => '<button type="button" class="st-row" data-sec="' + k + '"><span><b>' + title + '</b><small>' + esc(val) + '</small></span>' + AR + '</button>';
+  const themeName = { auto: 'Match my phone', light: 'Light', dark: 'Dark' }[getTheme()] || 'Match my phone';
+  const fontName = (REPORT_FONTS[c.reportFont || DEFAULT_REPORT_FONT] || {}).label || '';
+  const presetName = (REPORT_PRESETS[c.reportPreset || 'hazards'] || {}).label || '';
+  const sec = (k, title, inner) => '<div class="st-sec" data-sec="' + k + '" hidden>' +
+    '<button type="button" class="st-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All settings</button>' +
+    '<div class="st-h">' + title + '</div>' + inner + '</div>';
   app.innerHTML =
-    '<button type="button" class="btn btn-secondary" id="s-backup">Backup &amp; Restore</button>' +
-    '<div class="hint">Save everything to one file, or restore it on a new phone.</div>' +
-    '<div class="last-bk">' + lastBackupText() + '</div>' +
-    '<div class="section-title">Appearance</div>' +
-    '<div class="seg" id="s-theme">' + [['auto', 'Match My Phone'], ['light', 'Light'], ['dark', 'Dark']].map(t =>
-      '<button type="button" data-v="' + t[0] + '" aria-pressed="' + (getTheme() === t[0]) + '">' + t[1] + '</button>').join('') + '</div>' +
-    '<div class="hint">Dark is easier on the eyes indoors and at night. Reports always print white.</div>' +
-    '<div class="section-title">My information</div>' +
-    '<p class="meta">Used on every new inspection and on the report cover.</p>' +
-    profileFieldsHtml(c) +
-    logoFieldHtml(logo) +
-    '<div class="section-title">Report cover</div>' +
-    '<label for="s-web">Website</label>' +
-    '<input id="s-web" type="text" autocapitalize="off" value="' + esc(c.website) + '">' +
-    '<div class="section-title">App cover page</div>' +
-    '<p class="meta">The picture on the screen you see when the app opens. Leave it empty to use the built-in drawing.</p>' +
-    '<img id="s-cover-prev" class="logo-preview" style="max-height:160px" alt="Cover photo preview"' + (c.coverPhoto ? ' src="' + c.coverPhoto + '"' : ' hidden') + '>' +
-    '<div class="btn-row">' +
-      '<label class="btn btn-secondary btn-small" style="margin:0">Choose photo' +
-        '<input id="s-cover" type="file" accept="image/*" hidden></label>' +
-      '<button type="button" class="btn btn-danger btn-small" id="s-cover-del"' + (c.coverPhoto ? '' : ' hidden') + '>Use built-in drawing</button>' +
-      '<button type="button" class="btn btn-secondary btn-small" id="s-cover-see">Preview cover</button>' +
+    '<div class="st-list">' +
+      '<div class="st-grp">You</div>' +
+      row('me', 'Profile', [c.consultantName, c.consultantTitle].filter(Boolean).join(' · ') || 'Add your name') +
+      row('logo', 'Company Logo', logo ? 'Added' : 'Not added') +
+      '<div class="st-grp">App</div>' +
+      row('look', 'Appearance', themeName) +
+      row('cover', 'App Cover Page', c.coverPhoto ? 'Your photo' : 'Built-in drawing') +
+      row('photos', 'Camera Photos', c.savePhotoCopy !== false ? 'Also saved to phone' : 'Kept in the app only') +
+      '<div class="st-grp">Reports</div>' +
+      row('report', 'Report Style', [fontName, presetName].filter(Boolean).join(' · ')) +
+      row('web', 'Report Cover', c.website ? c.website : 'No website') +
+      '<div class="st-grp">Data</div>' +
+      '<button type="button" class="st-row" id="s-backup"><span><b>Back Up and Restore</b><small>Last backup: ' + esc(backupAgeText()) + '</small></span>' + AR + '</button>' +
     '</div>' +
-    '<div class="hint">Use your own photo (one you took or have rights to). It is shrunk automatically to save space.</div>' +
-    '<div class="section-title">Report</div>' +
-    '<label for="s-font">Report font</label>' +
-    '<select id="s-font">' + Object.keys(REPORT_FONTS).map(k =>
-      '<option value="' + k + '"' + (k === (c.reportFont || DEFAULT_REPORT_FONT) ? ' selected' : '') + '>' + REPORT_FONTS[k].label + '</option>').join('') +
-    '</select>' +
-    '<div class="hint" id="s-font-prev" style="font-size:18px;margin-top:8px">Construction Safety Inspection Report &ndash; 1926.501(b)(1)</div>' +
-    '<div class="hint">Used for printed reports and sign-in sheets. Phones without this font use the closest look-alike.</div>' +
-    '<label for="s-preset">Default report contents</label>' +
-    '<select id="s-preset">' + Object.keys(REPORT_PRESETS).map(n => '<option value="' + n + '"' +
-      ((c.reportPreset || 'hazards') === n ? ' selected' : '') + '>' + esc(REPORT_PRESETS[n].label) + '</option>').join('') + '</select>' +
-    '<div class="hint">Starting choice for new reports. You can still change sections on each report.</div>' +
-    '<label class="chk-row" style="display:flex;align-items:center;gap:10px;margin-top:18px;font-weight:600">' +
-      '<input type="checkbox" id="s-photocopy" style="width:24px;height:24px"' + (c.savePhotoCopy !== false ? ' checked' : '') + '>' +
-      'Also save a copy of camera photos to my phone</label>' +
-    '<div class="hint">Photos taken with the app\'s camera are also saved to your phone\'s Downloads folder, so they show up in your gallery. Photos picked from your Library are already on your phone.</div>' +
-    '<label for="s-limits">Limitations statement (optional)</label>' +
-    '<textarea id="s-limits" rows="4" placeholder="Your own wording, printed at the end of each report">' + esc(c.limitations) + '</textarea>';
-
+    sec('look', 'Appearance',
+      '<div class="seg" id="s-theme">' + [['auto', 'Match My Phone'], ['light', 'Light'], ['dark', 'Dark']].map(t =>
+        '<button type="button" data-v="' + t[0] + '" aria-pressed="' + (getTheme() === t[0]) + '">' + t[1] + '</button>').join('') + '</div>' +
+      '<div class="hint">Dark is easier on the eyes indoors and at night. Reports always print white.</div>') +
+    sec('me', 'Profile',
+      '<p class="meta">Used on every new inspection and on the report cover.</p>' + profileFieldsHtml(c)) +
+    sec('logo', 'Company Logo', logoFieldHtml(logo)) +
+    sec('web', 'Report Cover',
+      '<label for="s-web">Website</label>' +
+      '<input id="s-web" type="text" autocapitalize="off" value="' + esc(c.website) + '">') +
+    sec('cover', 'App Cover Page',
+      '<p class="meta">The picture on the screen you see when the app opens. Leave it empty to use the built-in drawing.</p>' +
+      '<img id="s-cover-prev" class="logo-preview" style="max-height:160px" alt="Cover photo preview"' + (c.coverPhoto ? ' src="' + c.coverPhoto + '"' : ' hidden') + '>' +
+      '<div class="btn-row">' +
+        '<label class="btn btn-secondary btn-small" style="margin:0">Choose photo' +
+          '<input id="s-cover" type="file" accept="image/*" hidden></label>' +
+        '<button type="button" class="btn btn-danger btn-small" id="s-cover-del"' + (c.coverPhoto ? '' : ' hidden') + '>Use built-in drawing</button>' +
+        '<button type="button" class="btn btn-secondary btn-small" id="s-cover-see">Preview cover</button>' +
+      '</div>' +
+      '<div class="hint">Use your own photo (one you took or have rights to). It is shrunk automatically to save space.</div>') +
+    sec('report', 'Report Style',
+      '<label for="s-font">Report font</label>' +
+      '<select id="s-font">' + Object.keys(REPORT_FONTS).map(k =>
+        '<option value="' + k + '"' + (k === (c.reportFont || DEFAULT_REPORT_FONT) ? ' selected' : '') + '>' + REPORT_FONTS[k].label + '</option>').join('') +
+      '</select>' +
+      '<div class="hint" id="s-font-prev" style="font-size:18px;margin-top:8px">Construction Safety Inspection Report &ndash; 1926.501(b)(1)</div>' +
+      '<div class="hint">Used for printed reports and sign-in sheets. Phones without this font use the closest look-alike.</div>' +
+      '<label for="s-preset">Default report contents</label>' +
+      '<select id="s-preset">' + Object.keys(REPORT_PRESETS).map(n => '<option value="' + n + '"' +
+        ((c.reportPreset || 'hazards') === n ? ' selected' : '') + '>' + esc(REPORT_PRESETS[n].label) + '</option>').join('') + '</select>' +
+      '<div class="hint">Starting choice for new reports. You can still change sections on each report.</div>' +
+      '<label for="s-limits">Limitations statement (optional)</label>' +
+      '<textarea id="s-limits" rows="4" placeholder="Your own wording, printed at the end of each report">' + esc(c.limitations) + '</textarea>') +
+    sec('photos', 'Camera Photos',
+      '<label class="chk-row" style="display:flex;align-items:center;gap:10px;margin-top:6px;font-weight:600">' +
+        '<input type="checkbox" id="s-photocopy" style="width:24px;height:24px"' + (c.savePhotoCopy !== false ? ' checked' : '') + '>' +
+        'Also save a copy of camera photos to my phone</label>' +
+      '<div class="hint">Photos taken with the app\'s camera are also saved to your phone\'s Downloads folder, so they show up in your gallery. Photos picked from your Library are already on your phone.</div>');
+  // Show one group, or the list.
+  const showSec = k => {
+    app.querySelector('.st-list').hidden = !!k;
+    app.querySelectorAll('.st-sec').forEach(x => { x.hidden = x.dataset.sec !== k; });
+    window.scrollTo(0, 0);
+  };
+  app.querySelectorAll('.st-row[data-sec]').forEach(b => b.onclick = () => showSec(b.dataset.sec));
+  app.querySelectorAll('.st-back').forEach(b => b.onclick = () => showSec(''));
   document.getElementById('s-backup').onclick = () => go('#/backup');
   wireProfileFields(c);
   // Cover photo: shrink to fit 900 x 1200 and keep it as a JPEG (smaller than PNG for photos).
