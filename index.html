@@ -1794,6 +1794,60 @@ html body .drawer .mg-top { height: 50px; margin: calc(6px + env(safe-area-inset
   box-shadow: 0 2px 10px rgba(0,2,50,.06); }
 html body .drawer .mg-top .dr-close { width: 44px; height: 44px; left: 6px; }
 html.dark body .drawer .mg-top { background: #161b29; border-color: #7fa2ff; color: #e6e9f2; }
+/* Dec 24, 2026 (Aldo): profile picture at the top right of Home (replaces the ☰ menu). */
+html body header.bar .me-btn { order: 3; margin-left: auto; position: relative; width: 40px; height: 40px; min-height: 40px; padding: 0;
+  border-radius: 50%; border: 0; background: #2e6bff; color: #fff; font-weight: 800; font-size: 15px; overflow: visible; z-index: 1; }
+html body header.bar .me-btn img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; display: block; }
+html body header.bar .me-btn .mb-dot { position: absolute; top: -1px; right: -1px; }
+/* Profile panel rows */
+html body .drawer .pf-list { margin: 12px 12px 0; background: #fff; border: 1px solid #e3e8f2; border-radius: 16px; overflow: hidden; }
+html body .drawer .pf-row { display: grid; grid-template-columns: 30px 1fr; column-gap: 12px; align-items: center; width: 100%; min-height: 64px;
+  padding: 10px 16px; border: 0; border-bottom: 1px solid #eef1f7; background: transparent; text-align: left; font: inherit; color: var(--text); }
+html body .drawer .pf-row:last-child { border-bottom: 0; }
+html body .drawer .pf-row svg { grid-row: 1 / 3; width: 26px; height: 26px; fill: none; stroke: #2e6bff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+html body .drawer .pf-row b { font-size: 16px; } html body .drawer .pf-row span { font-size: 14px; color: var(--muted); }
+html.dark body .drawer .pf-list { background: #161b29; border-color: #2a3245; } html.dark body .drawer .pf-row { border-color: #2a3245; color: #e6e9f2; }
+/* In Progress card */
+html body .hx-cur .hx-top { display: flex; align-items: center; justify-content: space-between; }
+html body .hx-cur .hx-pill { font-style: normal; font-size: 13px; font-weight: 800; color: #fff; background: #d92d20; border-radius: 999px; padding: 3px 10px; }
+html body .hx-cur .hv2-t { font-size: 21px; margin-top: 4px; } html body .hx-cur .hv2-prog { margin-top: 10px; }
+html body .hx-cur .hx-meta { font-size: 14px; color: #c9d4f2; margin-top: 6px; }
+html body .hx-cur .hx-btns { display: grid; grid-template-columns: 1.6fr 1fr; gap: 10px; margin-top: 10px; }
+html body .hx-cur .hx-btns .btn { margin-top: 0 !important; min-height: 52px; }
+/* Workspace label and 3-per-row tiles */
+html body .hx-lbl { font-size: 17px; font-weight: 800; color: var(--text); margin: 14px 2px 8px; }
+html body .hx-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+html body .hx-t { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; min-height: 92px;
+  padding: 12px; border: 1px solid #e3e8f2; border-radius: 16px; background: #fff; font: inherit; color: var(--text); text-align: left; }
+html body .hx-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #e8efff; }
+html body .hx-ic svg { width: 24px; height: 24px; fill: none; stroke: #2e6bff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+html body .hx-hazards .hx-ic { background: #fde8e7; } html body .hx-hazards .hx-ic svg { stroke: #d92d20; }
+html body .hx-t b { font-size: 15px; font-weight: 700; margin-top: 8px; }
+html body .hx-t em { position: absolute; top: 10px; right: 10px; font-style: normal; font-size: 13px; font-weight: 800; min-width: 24px; height: 24px; line-height: 24px;
+  padding: 0 7px; border-radius: 999px; background: #eef1f7; color: #000232; text-align: center; }
+html body .hx-t em.op { background: #d92d20; color: #fff; }
+html.dark body .hx-t { background: #161b29; border-color: #2a3245; color: #e6e9f2; } html.dark body .hx-lbl { color: #e6e9f2; }
+html.dark body .hx-ic { background: #1f2b4d; } html.dark body .hx-ic svg { stroke: #8fb0ff; }
+html.dark body .hx-hazards .hx-ic { background: #3a1c1c; } html.dark body .hx-hazards .hx-ic svg { stroke: #ff8a80; }
+html.dark body .hx-t em { background: #2a3245; color: #e6e9f2; } html.dark body .hx-t em.op { background: #d92d20; color: #fff; }
+/* Dec 24, 2026 (Aldo liked the pill buttons): fully rounded buttons with a title, a small line
+   under it, and a round icon at the right end. A round icon-only button sits beside Continue. */
+html body .hv2-navy { border-radius: 28px !important; }
+html body .px-pill { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 64px;
+  margin-top: 10px; padding: 8px 8px 8px 22px; border-radius: 999px; border: 0; font: inherit; text-align: left; cursor: pointer; }
+html body .px-pill span { display: flex; flex-direction: column; min-width: 0; }
+html body .px-pill b { font-size: 18px; font-weight: 800; line-height: 1.2; }
+html body .px-pill small { font-size: 13px; opacity: .8; margin-top: 1px; }
+html body .px-arw { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; }
+html body .px-arw svg, html body .px-round svg { width: 22px; height: 22px; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+html body .px-blue { background: #2e6bff; color: #fff; } html body .px-blue .px-arw { background: #fff; } html body .px-blue .px-arw svg { stroke: #000232; }
+html body .px-line { background: transparent; color: #fff; border: 2px solid #fff; } html body .px-line .px-arw { background: #fff; } html body .px-line .px-arw svg { stroke: #000232; }
+html body .px-sm { min-height: 60px; margin-top: 0; }
+html body .hx-cur .hx-btns { grid-template-columns: 1fr 60px; }
+html body .px-round { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #fff; background: transparent; display: grid; place-items: center; padding: 0; }
+html body .px-round svg { stroke: #fff; width: 26px; height: 26px; }
+html body .hx-t { border-radius: 24px; } html body .hx-ic { border-radius: 50%; }
+html.dark body .px-pill small, html body .px-pill small { color: inherit !important; }
 /* Dec 12, 2026: VCORE level of control */
 .ctl-pick { display: flex; flex-direction: column; gap: 8px; }
 .ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
@@ -3134,9 +3188,11 @@ function setBar(title, backTo, onBack) {
     // Dec 8, 2026 (Aldo): a Home icon in place of the back arrow on every screen after Home
     // (the phone's own Back button goes back a screen).
     (backTo ? '<button type="button" id="backBtn" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></button>' : '') +
-    (!backTo && setupComplete() ? '<button type="button" id="menuBtn" class="menu-btn" aria-label="Menu">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>' +
-      (backupDue() ? '<i class="mb-dot" title="Backup due"></i>' : '') + '</button>' : '') +
+    // Dec 24, 2026 (Aldo): the ☰ menu is gone - Home shows your profile picture at the top right.
+    // Tapping it opens a small Profile panel (profile, Settings, backup). The dot means a backup is due.
+    (!backTo && setupComplete() ? (function () { const me = loadCompany(); return '<button type="button" id="menuBtn" class="me-btn" aria-label="Profile and backup">' +
+      (me.profilePhoto ? '<img src="' + me.profilePhoto + '" alt="">' : '<span>' + esc(initials(me.consultantName)) + '</span>') +
+      (backupDue() ? '<i class="mb-dot" title="Backup due"></i>' : '') + '</button>'; })() : '') +
     '<h1>' + esc(title) + '</h1>';
   if (backTo) document.getElementById('backBtn').onclick = () => {
     if (hvState) closeHazardViewer(true, true);   // hazard cards open: close them first
@@ -3332,21 +3388,16 @@ function openMenu() {
     const titleLine = [me.consultantName || 'Your name', me.consultantTitle].filter(Boolean).join(' · ');
     const subLine = [me.consultantCerts, me.firmName].filter(Boolean).join(' · ');
     html = '<div class="dr-panel mg-panel" role="dialog" aria-label="Menu">' +
-      '<div class="mg-top"><button type="button" class="dr-close" aria-label="Close menu">&#10005;</button><span>Menu</span></div>' +
+      '<div class="mg-top"><button type="button" class="dr-close" aria-label="Close">&#10005;</button><span>Profile</span></div>' +
       '<div class="mg-prof"><div class="mg-me"><button type="button" class="dr-av" id="drAv" aria-label="' + (me.profilePhoto ? 'Change profile photo' : 'Add profile photo') + '">' +
         (me.profilePhoto ? '<img src="' + me.profilePhoto + '" alt="">' : '<span>' + esc(initials(me.consultantName)) + '</span>') + avBadge(me) + '</button>' +
         '<input type="file" id="drAvIn" accept="image/*" hidden>' +
         '<button type="button" class="dr-me-t" data-k="settings"><b>' + esc(titleLine) + '</b>' + (subLine ? '<span>' + esc(subLine) + '</span>' : '') + '</button></div>' +
       /* Dec 12, 2026 (Aldo): no In progress line in the menu */ '' + '</div>' +
-      '<div class="mg-grid">' +
-        tile('home', 'Home', 'Start field work') +
-        tile('new', 'New Inspection', 'Pick a project and start') +
-        tile('projects', 'Projects', 'Visits and reports', nProj ? '<em>' + nProj + '</em>' : '') +
-        tile('hazards', 'Hazards', 'Open and closed', openAll ? '<em class="op">' + openAll + ' open</em>' : '') +
-        tile('talks', 'Toolbox Talks', 'Library, Español', nTalks ? '<em>' + nTalks + '</em>' : '') +
-        tile('trainings', 'Training', 'Sign-in sheets', nTrain ? '<em>' + nTrain + '</em>' : '') +
-        tile('insights', 'Insights', 'Charts, summary') +
-        tile('settings', 'Settings', 'Profile, logo, theme') +
+      // Dec 24, 2026 (Aldo): the tile grid left the menu - the same tiles are on Home.
+      '<div class="pf-list">' +
+        '<button type="button" class="pf-row" data-k="settings">' + T.settings + '<b>Settings</b><span>Profile, logo, theme</span></button>' +
+        '<button type="button" class="pf-row" id="pfRestore">' + L('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/>') + '<b>Back Up and Restore</b><span>Save or load a backup file</span></button>' +
       '</div>' +
       '<button type="button" class="mg-bk' + (backupDue() ? ' due' : '') + '" id="drBkDue"><b>' + (backupDue() ? 'Back Up Your Data' : 'Back Up Now') + '</b>' +
         '<span>Last backup: ' + esc(backupAgeText()) + '</span></button>' +
@@ -3399,6 +3450,8 @@ function openMenu() {
     go('#/insp/' + b.dataset.id);
   });
   const mc = d.querySelector('.mg-cur'); if (mc) mc.onclick = () => { closeMenu(); go('#/insp/' + mc.dataset.id); };
+  d.querySelectorAll('.pf-row[data-k="settings"]').forEach(b => b.onclick = () => { closeMenu(); go('#/settings'); });
+  const pr = d.querySelector('#pfRestore'); if (pr) pr.onclick = () => { closeMenu(); go('#/backup'); };
   const meBtn = d.querySelector('.dr-me-t[data-k="settings"]');
   if (meBtn) meBtn.onclick = () => { closeMenu(); go('#/settings'); };
   const av = d.querySelector('#drAv'), avIn = d.querySelector('#drAvIn');
@@ -5102,25 +5155,29 @@ function renderHome() {
   html += '<div class="hv2">' +
     '<div class="hv2-hi"><b>' + esc(greet) + '</b><span>' + esc(dateTxt) + '</span></div>';
   if (cur) {
+    /* Dec 24, 2026 (Aldo): In Progress card - project, address, hazard counts, a progress bar
+       (share of hazards with a finished write-up), then Continue and + Hazard side by side. */
     const hz = cur.hazards || [];
     const toFix = hz.filter(h => formatIssues(h, cur).length).length;
+    const openN = hz.filter(h => h.status !== 'corrected').length;
     const pct = hz.length ? Math.round(100 * (hz.length - toFix) / hz.length) : 0;
-    html += '<div class="hv2-card hv2-cur hv2-navy">' +
-      '<div class="hv2-k blue">In Progress</div>' +
+    const addr = String(cur.siteAddress || '').split('\n')[0];
+    html += '<div class="hv2-card hv2-cur hv2-navy hx-cur">' +
+      '<div class="hx-top"><span class="hv2-k blue">In Progress &middot; Today</span>' +
+        (openN ? '<em class="hx-pill">' + openN + ' open</em>' : '') + '</div>' +
       '<div class="hv2-t">' + esc(cur.company || 'Inspection') + '</div>' +
-      '<div class="hv2-s">Today &middot; ' + esc(clientOf(cur).name || 'No client set') + '</div>' +
-      '<div class="dl"><span class="dl-dot ' + (hz.some(h => h.status !== 'corrected') ? 'op' : hz.length ? 'ok' : 'nh') + '"></span>' +
-        (hz.length ? hz.length + ' hazard' + (hz.length === 1 ? '' : 's') : 'No hazards yet') +
-        (toFix ? ' &middot; ' + toFix + ' to finish' : '') + '</div>' +
+      '<div class="hv2-s">' + esc([addr, clientOf(cur).name].filter(Boolean).join(' · ') || 'No address set') + '</div>' +
       '<div class="hv2-prog"><i style="width:' + pct + '%"></i></div>' +
-      '<button type="button" class="btn btn-primary hv2-go" id="hvCont">Continue Inspection</button></div>';
-    // Dec 20, 2026 (Aldo picked option 1): the Open / Closed This Week number cards were removed -
-    // the Hazards tile below shows the open count.
+      '<div class="hx-meta">' + (hz.length ? hz.length + ' hazard' + (hz.length === 1 ? '' : 's') + ' logged' +
+        (toFix ? ' &middot; ' + toFix + ' to finish' : ' &middot; all written up') : 'No hazards yet') + '</div>' +
+      '<div class="hx-btns"><button type="button" class="px-pill px-blue px-sm" id="hvCont"><span><b>Continue</b></span><i class="px-arw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>' +
+      '<button type="button" class="px-round" id="hxAdd" aria-label="Quick add hazard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button></div></div>';
   } else {
     html += '<div class="hv2-card hv2-navy">' +
       '<div class="hv2-k blue">Start Field Work</div>' +
-      '<button type="button" class="btn hv2-new" id="tNew">+ New Inspection</button>' +
-      '<button type="button" class="btn hv2-quick" id="hvQuick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Quick Add Hazard</button>' +
+      // Dec 24, 2026 (Aldo): pill buttons - title, a short line under it, and a round arrow at the end.
+      '<button type="button" class="px-pill px-blue" id="tNew"><span><b>New Inspection</b><small>Pick a project and start</small></span><i class="px-arw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>' +
+      '<button type="button" class="px-pill px-line" id="hvQuick"><span><b>Quick Add Hazard</b><small>Photo first, details later</small></span><i class="px-arw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button>' +
       '</div>';   // Dec 20, 2026: helper line removed so Home fits on one screen
   }
   /* Dec 20, 2026 (Aldo picked option 1): Home shows the same tiles as the menu, under the navy card.
@@ -5138,15 +5195,17 @@ function renderHome() {
   };
   const HR = { projects: '#/projects', hazards: '#/summary/open', talks: '#/talks', trainings: '#/trainings', insights: '#/insights', settings: '#/settings' };
   const nTalks = sheetsOf('talk').length, nTrain = sheetsOf('training').length, nProj = projectList().length;
-  const htile = (k, title, sub, badge) => '<button type="button" class="hg-t" data-go="' + HR[k] + '">' + (badge || '') + T[k] +
-    '<b>' + title + '</b><span>' + sub + '</span></button>';
-  html += '<div class="hg-grid">' +
-    htile('projects', 'Projects', 'Visits and reports', nProj ? '<em>' + nProj + '</em>' : '') +
-    htile('hazards', 'Hazards', 'Open and closed', openTotal ? '<em class="op">' + openTotal + ' open</em>' : '') +
-    htile('talks', 'Toolbox Talks', 'Library, Español', nTalks ? '<em>' + nTalks + '</em>' : '') +
-    htile('trainings', 'Training', 'Sign-in sheets', nTrain ? '<em>' + nTrain + '</em>' : '') +
-    htile('insights', 'Insights', 'Charts, summary') +
-    htile('settings', 'Settings', 'Profile, logo, theme') +
+  /* Dec 24, 2026 (Aldo): three tiles per row - an icon on a colored square, the name, and a small
+     count badge. Hazards is red so it stands out. */
+  const htile = (k, title, badge) => '<button type="button" class="hx-t hx-' + k + '" data-go="' + HR[k] + '">' + (badge || '') +
+    '<i class="hx-ic">' + T[k] + '</i><b>' + title + '</b></button>';
+  html += '<div class="hx-lbl">Workspace</div><div class="hx-grid">' +
+    htile('projects', 'Projects', nProj ? '<em>' + nProj + '</em>' : '') +
+    htile('hazards', 'Hazards', openTotal ? '<em class="op">' + openTotal + '</em>' : '') +
+    htile('talks', 'Talks', nTalks ? '<em>' + nTalks + '</em>' : '') +
+    htile('trainings', 'Training', nTrain ? '<em>' + nTrain + '</em>' : '') +
+    htile('insights', 'Insights') +
+    htile('settings', 'Settings') +
     '</div>';
   html += '</div>';
 
@@ -5162,6 +5221,8 @@ function renderHome() {
   const tn = document.getElementById('tNew'); if (tn) tn.onclick = openStartSheet;   // pick a project or start a new one
   const hq = document.getElementById('hvQuick');
   if (hq) hq.onclick = () => { openStartSheet(); quickAfterStart = true; };   // after the visit is set up, go straight to Quick Add
+  const hx = document.getElementById('hxAdd');
+  if (hx) hx.onclick = () => { const c = inspections.filter(i => i.date === todayISO()).sort((x, y) => (y.updatedAt || '').localeCompare(x.updatedAt || ''))[0]; if (c) go('#/insp/' + c.id + '/hazard/quick'); };   // straight to Quick Add for today's visit
   const hc = document.getElementById('hvCont');
   if (hc) hc.onclick = () => { const c = inspections.filter(i => i.date === todayISO()).sort((x, y) => (y.updatedAt || '').localeCompare(x.updatedAt || ''))[0]; if (c) go('#/insp/' + c.id); };
   app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
