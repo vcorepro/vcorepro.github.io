@@ -2039,6 +2039,37 @@ html body .hd-wbtn { border: 0; background: transparent; padding: 0; text-align:
 html body .hd-ev { border: 0; background: transparent; font: inherit; color: inherit; padding: 0; }
 html body .hd-ev i.e { background: #fff; box-shadow: 0 0 0 1.5px #9fb6cc; } html body .hd-ev i.r { background: #CE2427; box-shadow: 0 0 0 1.5px #CE2427; }
 html.dark body .hd-ringw b { color: #e6e9f2; } html.dark body .hd-ev i.e { background: #161b29; }
+/* Dec 24, 2026 (Aldo): profile-style Home */
+html body .hp { margin: 0 -16px; padding: calc(10px + env(safe-area-inset-top)) 16px 20px; min-height: 100vh;
+  background: linear-gradient(180deg, #1E7CBD 0%, #2685c6 22%, #6aaedc 42%, #EEF4FA 62%); display: flex; flex-direction: column; align-items: center; }
+html body .hp-top { align-self: stretch; display: flex; justify-content: space-between; }
+html body .hp-ic { position: relative; width: 42px; height: 42px; border: 0; background: transparent; padding: 0; display: grid; place-items: center; }
+html body .hp-ic svg { width: 25px; height: 25px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+html body .hp-ic .mb-dot { position: absolute; top: 5px; right: 5px; border-color: #1E7CBD; }
+html body .hp-av { width: 104px; height: 104px; margin-top: 2px; padding: 0; border: 0; background: #E3F0FA; display: grid; place-items: center;
+  border-radius: 50%; box-shadow: 0 0 0 4px rgba(255,255,255,.35); font: inherit; font-size: 34px; font-weight: 800; color: #041032; overflow: hidden; }
+html body .hp-av img { width: 100%; height: 100%; object-fit: cover; }
+html body .hp-name { font-size: 24px; font-weight: 800; color: #fff; margin-top: 10px; text-align: center; }
+html body .hp-sub { font-size: 15px; color: #e3f0fa; margin-top: 2px; text-align: center; }
+html body .hp-line { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; border: 0; background: transparent; color: #041032; font: inherit; font-size: 15px; max-width: 100%; }
+html body .hp-line span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .hp-line svg { flex: none; width: 18px; height: 18px; fill: none; stroke: #041032; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+html body .hp-grid { align-self: stretch; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+html body .hp-t { position: relative; height: 132px; border-radius: 20px; border: 1px solid #D3E3F1; background: #fff; padding: 16px; font: inherit; color: #041032;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; box-shadow: 0 6px 18px rgba(4,16,50,.08); }
+html body .hp-t i svg { width: 30px; height: 30px; fill: none; stroke: #1E7CBD; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+html body .hp-t b { font-size: 17px; font-weight: 700; }
+html body .hp-t em { position: absolute; top: 12px; right: 12px; font-style: normal; font-size: 12px; font-weight: 800; min-width: 22px; height: 22px; line-height: 22px;
+  padding: 0 6px; border-radius: 999px; background: #1E7CBD; color: #fff; text-align: center; }
+html body .hp-t em.op { background: #CE2427; } html body .hp-t em.due { background: #CAB200; color: #041032; }
+html body .hp-main { background: #1E7CBD; border-color: #1E7CBD; color: #fff; } html body .hp-main i svg { stroke: #fff; }
+html body .hp-haz i svg { stroke: #CE2427; }
+html body .hp-out { background: transparent; box-shadow: none; border: 1.5px dashed #9fb6cc; color: #3a4560; } html body .hp-out i svg { stroke: #5b6478; }
+html.dark body .hp { background: linear-gradient(180deg, #1E7CBD 0%, #1a5f92 22%, #12304c 42%, #0b0f1a 62%); }
+html.dark body .hp-line, html.dark body .hp-line svg { color: #e6e9f2; stroke: #e6e9f2; }
+html.dark body .hp-t:not(.hp-main):not(.hp-out) { background: #161b29; border-color: #2a3245; color: #e6e9f2; }
+html.dark body .hp-out { color: #aab3c8; border-color: #3a4560; } html.dark body .hp-out i svg { stroke: #aab3c8; }
+html body .hp-ic#htMore svg { fill: none !important; stroke: #fff !important; }
 /* Dec 12, 2026: VCORE level of control */
 .ctl-pick { display: flex; flex-direction: column; gap: 8px; }
 .ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
@@ -5427,53 +5458,36 @@ function renderHome() {
         at: new Date((i.date || today) + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
         st: (i.hazards || []).some(h => h.status !== 'corrected') ? 'r' : '', go: '#/insp/' + i.id }));
   }
-  html += '<div class="hd">' +
-    '<div class="hd-band">' +
-      '<button type="button" class="hd-av" id="htMe" aria-label="Profile">' +
-        (me.profilePhoto ? '<img src="' + me.profilePhoto + '" alt="">' : '<span>' + esc(initials(me.consultantName)) + '</span>') + '</button>' +
-      '<div class="hd-hi"><b>' + esc(greet) + '</b><small>' + esc(me.consultantTitle || dateTxt) + '</small></div>' +
-      '<button type="button" class="hd-ic" id="htBk" aria-label="Back up your data">' + SHIELD + (backupDue() ? '<i class="mb-dot"></i>' : '') + '</button>' +
-      '<button type="button" class="hd-ic" id="htMore" aria-label="More">' + DOTS + '</button>' +
+  /* Dec 24, 2026 (Aldo): profile-style Home - your picture in a hexagon, name, job title and a line
+     for today's visit (or your last one), then six square tiles in a 2 x 3 grid. Back Up is the
+     outlined tile at the bottom right. */
+  const I = d => '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
+  const tile = (id, cls, icon, label, badge, go) => '<button type="button" class="hp-t ' + cls + '"' + (id ? ' id="' + id + '"' : '') +
+    (go ? ' data-go="' + go + '"' : '') + '>' + (badge || '') + '<i>' + icon + '</i><b>' + label + '</b></button>';
+  const subLine = cur
+    ? { id: 'hvCont', txt: 'In progress: ' + (cur.company || 'Inspection') }
+    : last ? { id: 'hpLast', txt: 'Last visit: ' + (last.company || 'Inspection') } : null;
+  html += '<div class="hp">' +
+    '<div class="hp-top">' +
+      '<span></span>' +   // left side empty (the Back Up tile does the backup)
+      '<button type="button" class="hp-ic" id="htMore" aria-label="Profile and more">' +
+        I('<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/>') + '</button>' +
     '</div>' +
-    '<div class="hd-body">' +
-      // 2. Needs Your Attention - what an inspector should see first thing in the morning:
-      //    open hazards to follow up, write-ups still to finish, and how long the oldest one has been open.
-      '<button type="button" class="hd-card hd-stats" id="hdStats">' +
-        '<div class="hd-st-l"><div class="hd-ct">' + (aOpen || aFinish ? 'Needs Your Attention' : 'All Caught Up') + '</div>' +
-          '<div class="hd-n op"><b>' + two(aOpen) + '</b><i>open hazards</i></div>' +
-          '<div class="hd-n"><b>' + two(aFinish) + '</b><i>write-ups to finish</i></div>' +
-          '<div class="hd-n ok"><b>' + two(aDays) + '</b><i>days, oldest open</i></div></div>' +
-        '<div class="hd-ringw"><svg class="hd-ring" viewBox="0 0 120 120" aria-hidden="true">' + ring(50, aAll ? aClosed / aAll : 0, '#1E7CBD', 12) + '</svg>' +
-          '<span><b>' + (aAll ? Math.round(100 * aClosed / aAll) : 0) + '%</b><small>closed</small></span></div>' +
-      '</button>' +
-      // 3. Start / continue card. With nothing in progress, it points to the next follow-up (oldest open hazard).
-      '<div class="hd-card hd-wel">' +
-        '<button type="button" class="hd-tile" id="' + (cur ? 'hvCont' : 'tNew') + '">' + CLIP + '<span>' + (cur ? 'Continue' : 'New') + '</span></button>' +
-        (cur
-          ? '<div class="hd-wt"><b>In Progress</b><small><strong>' + esc(cur.company || 'Inspection') + '</strong></small>' +
-              (cur.createdAt ? '<small>Started at <strong>' + esc(tm(cur.createdAt)) + '</strong></small>' : '') +
-              '<small>' + (cur.hazards || []).length + ' logged &middot; <strong class="hd-red">' + (cur.hazards || []).filter(h => h.status !== 'corrected').length + ' open</strong></small></div>'
-          : nextF
-            ? '<button type="button" class="hd-wt hd-wbtn" id="hdNext"><b>Next Follow-Up</b><small><strong>' + esc(nextF.name || 'Project') + '</strong></small>' +
-                '<small><strong class="hd-red">' + nextF.open + ' open</strong> &middot; oldest ' + daysAgo(nextF.oldestOpen) + '</small>' +
-                (nextF.client ? '<small>Client: ' + esc(nextF.client) + '</small>' : '') + '</button>'
-            : '<div class="hd-wt"><b>Nothing to Follow Up</b><small>No open hazards on any project.</small><small>Tap <strong>New</strong> to start a site visit.</small></div>') +
-        (cur ? '<button type="button" class="hd-cam" id="hxAdd" aria-label="Quick add hazard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>' : '') +
-      '</div>' +
-      // 4. Timeline: today's visit steps (Details, Hazards, Training, Report), or your last 3 site visits.
-      (steps.length ? '<div class="hd-card hd-act"><div class="hd-ct">' + (cur ? 'Today\'s Visit' : 'Recent Site Visits') + '</div><div class="hd-tl">' +
-        steps.map(x => '<button type="button" class="hd-ev" data-go="' + x.go + '"><i class="' + (x.st || '') + '"></i><b>' + esc(x.t) + '</b>' + (x.at ? '<small>' + esc(x.at) + '</small>' : '') + '</button>').join('') +
-        '</div></div>' : '') +
-      // 5. Safety tip
-      '<div class="hd-card hd-tip"><b>' + esc(tip[0]) + '</b><small>29 CFR ' + tip[1] + ' &middot; Safety tip</small></div>' +
+    '<button type="button" class="hp-av" id="htMe" aria-label="Profile">' +
+      (me.profilePhoto ? '<img src="' + me.profilePhoto + '" alt="">' : '<span>' + esc(initials(me.consultantName)) + '</span>') + '</button>' +
+    '<div class="hp-name">' + esc(me.consultantName || 'Your Name') + '</div>' +
+    '<div class="hp-sub">' + esc([me.consultantTitle, me.consultantCerts].filter(Boolean).join(' · ') || greet) + '</div>' +
+    (subLine ? '<button type="button" class="hp-line" id="' + subLine.id + '">' +
+      I('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>') +
+      '<span>' + esc(subLine.txt) + '</span>' + I('<path d="M9 6l6 6-6 6"/>') + '</button>' : '') +
+    '<div class="hp-grid">' +
+      tile('tNew', 'hp-main', I('<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M12 9.5v7M8.5 13h7"/>'), 'New Inspection') +
+      tile('', '', I('<path d="M3 21h18M5 21V9l5-3v15M10 21V4l9 4v13"/><path d="M13 10h3M13 14h3"/>'), 'Projects', nProj ? '<em>' + nProj + '</em>' : '', '#/projects') +
+      tile('', 'hp-haz', I('<path d="M12 3L22 20H2z"/><path d="M12 10v4.5M12 17.2v.1"/>'), 'Hazards', openTotal ? '<em class="op">' + openTotal + '</em>' : '', '#/summary/open') +
+      tile('', '', I('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M21 9.5v5"/>'), 'Training', nTrain ? '<em>' + nTrain + '</em>' : '', '#/trainings') +
+      tile('', '', I('<path d="M3 10v4l3 1 2 5h2l-1-5 9 4V5L9 9H5z"/><path d="M21 9.5v5"/>'), 'Toolbox Talks', nTalks ? '<em>' + nTalks + '</em>' : '', '#/talks') +
+      tile('', 'hp-out', I('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/>'), 'Back Up', backupDue() ? '<em class="due">Due</em>' : '', '#/backup') +
     '</div>' +
-    // 6. Bottom bar
-    '<nav class="hd-nav" aria-label="Main">' +
-      '<button type="button" class="on" data-go="#/">' + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>' +
-      '<button type="button" data-go="#/projects">' + T.projects + '<span>Projects</span></button>' +
-      '<button type="button" data-go="#/trainings">' + T.trainings + '<span>Training</span></button>' +
-      '<button type="button" data-go="#/summary/open">' + T.hazards + (openTotal ? '<em>' + openTotal + '</em>' : '') + '<span>Hazards</span></button>' +
-    '</nav>' +
   '</div>';
   html += '</div>';
 
@@ -5493,6 +5507,7 @@ function renderHome() {
   const htb = document.getElementById('htBk'); if (htb) htb.onclick = () => go('#/backup');
   const hmo = document.getElementById('htMore'); if (hmo) hmo.onclick = () => openMenu();
   const hst = document.getElementById('hdStats'); if (hst) hst.onclick = () => go('#/summary/open');
+  const hpl = document.getElementById('hpLast'); if (hpl && last) hpl.onclick = () => go('#/insp/' + last.id);
   const hnx = document.getElementById('hdNext'); if (hnx && follow[0]) hnx.onclick = () => { const g = follow[0]; if (!g.pid) return; pjClientPick = ''; boardStatus = 'open'; boardEmp = ''; boardIdx = 0; boardClient = g.ck; go('#/project/' + g.pid + '/board'); };
   [['hbProj', '#/projects'], ['hbTrain', '#/trainings'], ['hbHaz', '#/summary/open']].forEach(([id, r]) => { const e = document.getElementById(id); if (e) e.onclick = () => go(r); });
   const hx = document.getElementById('hxAdd');
