@@ -2098,6 +2098,14 @@ html:not(.dark) body .hp-t:not(.hp-main):not(.hp-out) { background: #fff !import
 html:not(.dark) body .hp-out { background: #fff !important; border: 1.5px dashed #c3cad8 !important; color: #4a5563 !important; box-shadow: none !important; } html body .hp-out i svg { stroke: #4a5563 !important; }
 html.dark body .hp { background: #0b0f1a !important; }
 html.dark body .hp-out { background: transparent !important; border-color: #3a4560 !important; color: #a3acbd !important; } html.dark body .hp-out i svg { stroke: #a3acbd !important; }
+/* Dec 24, 2026 (Aldo): Home tiles use the phone's own color emoji (realistic icons) - centered, with
+   the name under it. Emoji are built into every phone, so this adds nothing to the file size. Each phone
+   shows its own emoji style (Android = Google's, iPhone = Apple's). */
+html body .hp-t { align-items: center !important; justify-content: center !important; text-align: center !important; gap: 10px; }
+html body .hp-t i { display: block; line-height: 1; }
+html body .hp-emo { font-size: 46px; line-height: 1; font-family: "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif; }
+html body .hp-t b { font-size: 17px !important; }
+html body .hp-out .hp-emo { opacity: .85; }
 /* Dec 12, 2026: VCORE level of control */
 .ctl-pick { display: flex; flex-direction: column; gap: 8px; }
 .ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
@@ -5509,12 +5517,12 @@ function renderHome() {
       I('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>') +
       '<span>' + esc(subLine.txt) + '</span>' + I('<path d="M9 6l6 6-6 6"/>') + '</button>' : '') +
     '<div class="hp-grid">' +
-      tile('tNew', 'hp-main', I('<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M12 9.5v7M8.5 13h7"/>'), 'New Inspection') +
-      tile('', '', I('<path d="M3 21h18M5 21V9l5-3v15M10 21V4l9 4v13"/><path d="M13 10h3M13 14h3"/>'), 'Projects', nProj ? '<em>' + nProj + '</em>' : '', '#/projects') +
-      tile('', 'hp-haz', I('<path d="M12 3L22 20H2z"/><path d="M12 10v4.5M12 17.2v.1"/>'), 'Hazards', openTotal ? '<em class="op">' + openTotal + '</em>' : '', '#/summary/open') +
-      tile('', '', I('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M21 9.5v5"/>'), 'Training', nTrain ? '<em>' + nTrain + '</em>' : '', '#/trainings') +
-      tile('', '', I('<path d="M3 10v4l3 1 2 5h2l-1-5 9 4V5L9 9H5z"/><path d="M21 9.5v5"/>'), 'Toolbox Talks', nTalks ? '<em>' + nTalks + '</em>' : '', '#/talks') +
-      tile('', 'hp-out', I('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/>'), 'Back Up', backupDue() ? '<em class="due">Due</em>' : '', '#/backup') +
+      tile('tNew', 'hp-main', '<span class="hp-emo">📋</span>', 'New Inspection') +
+      tile('', '', '<span class="hp-emo">🏗️</span>', 'Projects', nProj ? '<em>' + nProj + '</em>' : '', '#/projects') +
+      tile('', 'hp-haz', '<span class="hp-emo">⚠️</span>', 'Hazards', openTotal ? '<em class="op">' + openTotal + '</em>' : '', '#/summary/open') +
+      tile('', '', '<span class="hp-emo">🎓</span>', 'Training', nTrain ? '<em>' + nTrain + '</em>' : '', '#/trainings') +
+      tile('', '', '<span class="hp-emo">🧰</span>', 'Toolbox Talks', nTalks ? '<em>' + nTalks + '</em>' : '', '#/talks') +
+      tile('', 'hp-out', '<span class="hp-emo">💾</span>', 'Back Up', backupDue() ? '<em class="due">Due</em>' : '', '#/backup') +
     '</div>' +
   '</div>';
   html += '</div>';
