@@ -1848,6 +1848,10 @@ html body .px-round { width: 60px; height: 60px; border-radius: 50%; border: 2px
 html body .px-round svg { stroke: #fff; width: 26px; height: 26px; }
 html body .hx-t { border-radius: 24px; } html body .hx-ic { border-radius: 50%; }
 html.dark body .px-pill small, html body .px-pill small { color: inherit !important; }
+/* Dec 24, 2026 (Aldo): buttons on every screen are fully rounded pills, to match Home. */
+html body .btn, html body .action-bar button, html body .sheet .btn { border-radius: 999px !important; }
+html body .fab, html body #fab { border-radius: 50% !important; }
+html body .seg button { border-radius: 999px !important; }
 /* Dec 12, 2026: VCORE level of control */
 .ctl-pick { display: flex; flex-direction: column; gap: 8px; }
 .ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
