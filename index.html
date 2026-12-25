@@ -2124,6 +2124,71 @@ html body .hp-t i svg { width: 26px !important; height: 26px !important; }
 html.dark body .hp-title { color: #eef1f7; }
 html.dark body .hp-t i { border-color: #2a3245; }
 html.dark body .hp-hero, html.dark body .hp-hero small, html.dark body .hp-hero em { color: #fff !important; }
+/* Dec 24, 2026 (Aldo): centered Dashboard title; swipeable dashboard cards */
+html body .hp-top { position: relative; justify-content: center !important; }
+html body .hp-top .hp-ic#htMore { position: absolute; left: 0; right: auto; top: 50%; transform: translateY(-50%); }
+html body .hp-title { text-align: center; }
+html body .hh-track { align-self: stretch; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; margin: 0 -16px; padding: 4px 16px 14px; scroll-padding: 0 16px; }
+html body .hh-track::-webkit-scrollbar { display: none; }
+html body .hh-track .hp-hero { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
+html body .hh-n { position: absolute; top: 28px; left: 74px; font-size: 13px; font-weight: 700; background: rgba(255,255,255,.22); padding: 3px 10px; border-radius: 999px; }
+html body .hh-big em { font-style: normal; font-size: 13px; font-weight: 700; margin-left: 8px; padding: 3px 9px; border-radius: 999px; background: rgba(0,2,50,.18); align-self: center; }
+html body .hh-sub2 { font-size: 13px; opacity: .9; margin-top: 2px; }
+html body .hh-pager { display: flex; justify-content: center; gap: 6px; margin: -4px 0 2px; }
+html body .hh-pager i { width: 7px; height: 7px; border-radius: 999px; background: #c9d4e8; transition: width .2s; }
+html body .hh-pager i.on { width: 20px; background: #5A8BFF; }
+html body .hh-clear { background: radial-gradient(circle at 85% 15%, rgba(255,255,255,.45), transparent 45%), linear-gradient(135deg, #2f9e55 0%, #46b66b 55%, #2f9e55 100%) !important;
+  box-shadow: 0 10px 26px rgba(36,136,0,.22) !important; }
+html.dark body .hh-pager i { background: #2a3245; }
+/* Dec 24, 2026 (Aldo): Reports screen */
+html body .rp-search { width: 100%; min-height: 50px; border-radius: 999px; padding: 0 20px; margin: 4px 0 8px; }
+html body .rp-count { font-size: 14px; color: var(--muted); margin: 4px 4px 8px; }
+html body .rp-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; margin-bottom: 10px; border-radius: 18px;
+  border: 1px solid #e3e8f2; background: #fff; font: inherit; text-align: left; color: var(--text); }
+html body .rp-ic { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #e3e8f2; display: grid; place-items: center; }
+html body .rp-ic svg { width: 24px; height: 24px; fill: none; stroke: #2966ff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+html body .rp-t { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+html body .rp-t b { font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+html body .rp-t small { font-size: 14px; color: var(--muted); margin-top: 1px; }
+html body .rp-tag { font-style: normal; font-size: 12px; font-weight: 700; margin-top: 6px; padding: 2px 10px; border-radius: 999px; border: 1.5px solid; }
+html body .rp-tag.r { color: #d92d20; } html body .rp-tag.g { color: #248800; } html body .rp-tag.y { color: #a68a00; }
+html body .rp-go { flex: none; font-size: 14px; font-weight: 700; color: #000232; background: #8AAEFF; border-radius: 999px; padding: 8px 14px; }
+html.dark body .rp-row { background: #161b29; border-color: #2a3245; } html.dark body .rp-ic { border-color: #2a3245; }
+/* Dec 24, 2026 (Aldo): Invoices screens */
+html body .hp-gear .mb-dot { position: absolute; top: 4px; right: 4px; }
+html body .iv-boxes { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin: 4px 0 12px; }
+html body .iv-box { background: #fff; border: 1px solid #e3e8f2; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; }
+html body .iv-box b { font-size: 24px; font-weight: 800; color: #d92d20; } html body .iv-box.ok b { color: #248800; } html body .iv-box span { font-size: 14px; color: var(--muted); }
+html body .iv-amt { flex: none; font-weight: 800; font-size: 16px; color: var(--text); }
+html body .iv-head { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; }
+html body .iv-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+html body .iv-chips .chip { border-radius: 999px; min-height: 40px; padding: 0 14px; border: 1.5px solid #8AAEFF; background: #fff; color: #000232; font: inherit; font-weight: 700; font-size: 14px; }
+html body .iv-item { background: #fff; border: 1px solid #e3e8f2; border-radius: 16px; padding: 10px 12px; margin-bottom: 8px; }
+html body .iv-item .iv-d { width: 100%; margin: 0 0 8px; }
+html body .iv-nums { display: grid; grid-template-columns: 1fr 1.3fr auto 40px; gap: 8px; align-items: end; }
+html body .iv-nums label { font-size: 12px; margin: 0; } html body .iv-nums input { margin: 2px 0 0; width: 100%; }
+html body .iv-a { font-size: 15px; padding-bottom: 12px; text-align: right; min-width: 74px; }
+html body .iv-x { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #e3e8f2; background: #fff; color: #6b7280; margin-bottom: 4px; }
+html body .iv-total { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 6px; border-top: 2px solid #000232; margin: 6px 0 4px; }
+html body .iv-total span { font-weight: 700; } html body .iv-total b { font-size: 26px; font-weight: 800; }
+html body .iv-del { color: #d92d20 !important; margin: 18px 0 8px; }
+html.dark body .iv-box, html.dark body .iv-item, html.dark body .iv-x, html.dark body .iv-chips .chip { background: #161b29; border-color: #2a3245; color: #e6e9f2; }
+html.dark body .iv-total { border-color: #e6e9f2; }
+/* printed invoice (white page) */
+.iv-print { color: #111; } .iv-p-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.iv-p-logo { max-width: 180px; max-height: 70px; object-fit: contain; display: block; margin-bottom: 6px; }
+.iv-p-firm { font-size: 13px; line-height: 1.4; } .iv-p-title { text-align: right; }
+.iv-p-title h1 { margin: 0; font-size: 30px; letter-spacing: .08em; color: #000232; }
+.iv-p-paid { display: inline-block; margin-top: 6px; border: 2px solid #248800; color: #248800; font-weight: 800; padding: 2px 10px; transform: rotate(-4deg); }
+.iv-p-info { margin: 14px 0 10px auto; max-width: 260px; }
+.iv-p-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0 14px; } .iv-p-two h3, .iv-print h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #555; margin: 0 0 4px; }
+.iv-p-two p { margin: 0; font-size: 14px; line-height: 1.4; }
+.iv-p-items { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 14px; }
+.iv-p-items th { text-align: left; border-bottom: 2px solid #000232; padding: 6px 4px; font-size: 12px; text-transform: uppercase; }
+.iv-p-items td { border-bottom: 1px solid #ddd; padding: 7px 4px; } .iv-p-items th:nth-child(n+2), .iv-p-items td:nth-child(n+2) { text-align: right; white-space: nowrap; }
+.iv-p-items tfoot td { border: 0; border-top: 2px solid #000232; font-weight: 800; font-size: 16px; padding-top: 8px; }
+.iv-p-thanks { margin-top: 18px; font-style: italic; }
 /* Dec 12, 2026: VCORE level of control */
 .ctl-pick { display: flex; flex-direction: column; gap: 8px; }
 .ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
@@ -5523,36 +5588,62 @@ function renderHome() {
     : last ? { id: 'hpLast', txt: 'Last visit: ' + (last.company || 'Inspection') } : null;
   html += '<div class="hp">' +
     '<div class="hp-top">' +
+      /* Dec 24, 2026 (Aldo): settings gear at the top left (opens the panel with Settings, Insights and
+         Back Up); the profile-card icon at the top right was removed. */
+      '<button type="button" class="hp-ic hp-gear" id="htMore" aria-label="Settings and more">' + (backupDue() ? '<i class="mb-dot" title="Backup due"></i>' : '') +
+        I('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>') + '</button>' +
       '<div class="hp-title">Dashboard</div>' +
-      '<button type="button" class="hp-ic" id="htMore" aria-label="Profile and more">' +
-        I('<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/>') + '</button>' +
     '</div>' +
-    /* Dec 24, 2026 (Aldo): big dashboard card in place of the profile. During a visit it shows today's
-       inspection (tap = continue); otherwise it shows open hazards across all projects (tap = open list). */
+    /* Dec 24, 2026 (Aldo): swipeable dashboard cards. Swipe left for the next open hazard (oldest first).
+       A hazard drops off as soon as it is closed (abated). During a visit, the first card is today's
+       inspection. With nothing open, one "All Caught Up" card shows. Uses the phone's own sideways
+       scrolling with snap, so it works with one thumb and needs no extra code library. */
     (function () {
-      const ch = cur ? (cur.hazards || []) : [];
-      const tot = cur ? ch.length : aAll, op = cur ? ch.filter(h => h.status !== 'corrected').length : aOpen;
-      const fin = cur ? ch.filter(h => formatIssues(h, cur).length).length : aFinish;
-      const pct = tot ? (tot - op) / tot : 0;
-      const dots = [0, 1, 2, 3, 4].map(k => '<i class="' + (pct >= (k + 1) / 5 ? 'on' : (pct > k / 5 ? 'half' : '')) + '"></i>').join('');
-      return '<button type="button" class="hp-hero" id="' + (cur ? 'hvCont' : 'hdStats') + '">' +
-        '<span class="hh-ic">' + I('<path d="M12 3L22 20H2z"/><path d="M12 10v4.5M12 17.2v.1"/>') + '</span>' +
-        '<span class="hh-go">' + I('<path d="M7 17L17 7M9 7h8v8"/>') + '</span>' +
-        '<span class="hh-k">' + (cur ? esc(cur.company || 'Today\'s Inspection') : 'Open Hazards') + '</span>' +
-        '<span class="hh-big"><b>' + (cur ? tot : op) + '</b><small>' + (cur ? 'logged today' : 'open') + '</small></span>' +
-        '<span class="hh-dots">' + dots + '<em>' + Math.round(pct * 100) + '% closed</em></span>' +
-        '<span class="hh-sub">' + (cur
-          ? '<strong>' + op + '</strong> open &middot; <strong>' + fin + '</strong> to finish'
-          : (op ? 'Oldest open <strong>' + aDays + ' days</strong> &middot; <strong>' + fin + '</strong> to finish' : 'All caught up')) + '</span>' +
-      '</button>';
+      const WARN = I('<path d="M12 3L22 20H2z"/><path d="M12 10v4.5M12 17.2v.1"/>');
+      const GO = '<span class="hh-go">' + I('<path d="M7 17L17 7M9 7h8v8"/>') + '</span>';
+      const openList = allHz.filter(x => x.h.status !== 'corrected')
+        .sort((x, y) => (x.i.date || '').localeCompare(y.i.date || ''));
+      const daysOpen = d => Math.max(0, Math.floor((Date.now() - new Date((d || today) + 'T12:00:00')) / 864e5));
+      const cards = [];
+      if (cur) {
+        const ch = cur.hazards || [], op = ch.filter(h => h.status !== 'corrected').length;
+        const fin = ch.filter(h => formatIssues(h, cur).length).length;
+        cards.push('<button type="button" class="hp-hero" data-go="#/insp/' + cur.id + '">' +
+          '<span class="hh-ic">' + I('<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/>') + '</span>' + GO +
+          '<span class="hh-k">In Progress &middot; ' + esc(cur.company || 'Inspection') + '</span>' +
+          '<span class="hh-big"><b>' + ch.length + '</b><small>logged today</small></span>' +
+          '<span class="hh-sub"><strong>' + op + '</strong> open &middot; <strong>' + fin + '</strong> to finish &middot; tap to continue</span></button>');
+      }
+      openList.forEach((x, k) => {
+        const h = x.h, i = x.i, d = daysOpen(i.date);
+        const title = h.interimHazard || h.interimCategory || (h.observation || 'Open hazard').split('.')[0];
+        cards.push('<button type="button" class="hp-hero" data-go="#/insp/' + i.id + '/hazard/' + h.id + '">' +
+          '<span class="hh-ic">' + WARN + '</span>' + GO +
+          '<span class="hh-n">' + (k + 1) + ' of ' + openList.length + ' open</span>' +
+          '<span class="hh-k">' + esc(title) + '</span>' +
+          '<span class="hh-big"><b>' + d + '</b><small>day' + (d === 1 ? '' : 's') + ' open</small><em>' + esc(h.standard || '') + '</em></span>' +
+          '<span class="hh-sub">' + esc([i.company, h.location].filter(Boolean).join(' · ')) + '</span>' +
+          (h.attributedTo ? '<span class="hh-sub2">Attributed to ' + esc(h.attributedTo) + '</span>' : '') + '</button>');
+      });
+      if (!cards.length) {
+        cards.push('<button type="button" class="hp-hero hh-clear" data-go="#/summary/open">' +
+          '<span class="hh-ic">' + I('<path d="M5 12.5l4.5 4.5L19 7.5"/>') + '</span>' +
+          '<span class="hh-k">All Hazards Abated</span>' +
+          '<span class="hh-big"><b>0</b><small>open hazards</small></span>' +
+          '<span class="hh-sub">' + (aAll ? 'All ' + aAll + ' hazard' + (aAll === 1 ? '' : 's') + ' found have been closed.' : 'No hazards logged yet.') + '</span>' +
+          '<span class="hh-sub2">Tap New Inspection to start your next site visit.</span></button>');
+      }
+      return '<div class="hh-track" id="hhTrack">' + cards.join('') + '</div>' +
+        (cards.length > 1 ? '<div class="hh-pager" id="hhPager">' + cards.map((c, k) => '<i class="' + (k ? '' : 'on') + '"></i>').join('') + '</div>' : '');
     })() +
     '<div class="hp-grid">' +
       tile('tNew', 'hp-main', I('<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M12 9.5v7M8.5 13h7"/>'), 'New Inspection') +
       tile('', '', I('<path d="M3 21h18M5 21V9l5-3v15M10 21V4l9 4v13"/><path d="M13 10h3M13 14h3"/>'), 'Projects', nProj ? '<em>' + nProj + '</em>' : '', '#/projects') +
-      tile('', 'hp-haz', I('<path d="M12 3L22 20H2z"/><path d="M12 10v4.5M12 17.2v.1"/>'), 'Hazards', openTotal ? '<em class="op">' + openTotal + '</em>' : '', '#/summary/open') +
       tile('', '', I('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M21 9.5v5"/>'), 'Training', nTrain ? '<em>' + nTrain + '</em>' : '', '#/trainings') +
       tile('', '', I('<path d="M3 10v4l3 1 2 5h2l-1-5 9 4V5L9 9H5z"/><path d="M21 9.5v5"/>'), 'Toolbox Talks', nTalks ? '<em>' + nTalks + '</em>' : '', '#/talks') +
-      tile('', 'hp-out', I('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/>'), 'Back Up', backupDue() ? '<em class="due">Due</em>' : '', '#/backup') +
+      tile('', '', I('<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7M9 8h3"/>'), 'Reports', inspections.length ? '<em>' + inspections.length + '</em>' : '', '#/reports') +
+      tile('', '', I('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>'), 'Invoices',
+        (function () { const u = inspections.filter(i => i.invoice && i.invoice.status !== 'paid').length; return u ? '<em class="due">' + u + ' unpaid</em>' : ''; })(), '#/invoices') +
     '</div>' +
   '</div>';
   html += '</div>';
@@ -5573,6 +5664,16 @@ function renderHome() {
   const htb = document.getElementById('htBk'); if (htb) htb.onclick = () => go('#/backup');
   const hmo = document.getElementById('htMore'); if (hmo) hmo.onclick = () => openMenu();
   const hst = document.getElementById('hdStats'); if (hst) hst.onclick = () => go('#/summary/open');
+  // Dashboard cards: keep the dots under the cards in step with the swipe; tap a card to open it.
+  const trk = document.getElementById('hhTrack');
+  if (trk) {
+    trk.querySelectorAll('.hp-hero[data-go]').forEach(c => c.onclick = () => go(c.dataset.go));
+    const pg = document.getElementById('hhPager');
+    if (pg) trk.addEventListener('scroll', () => {
+      const k = Math.round(trk.scrollLeft / trk.clientWidth);
+      pg.querySelectorAll('i').forEach((d, j) => d.classList.toggle('on', j === k));
+    }, { passive: true });
+  }
   const hpl = document.getElementById('hpLast'); if (hpl && last) hpl.onclick = () => go('#/insp/' + last.id);
   const hnx = document.getElementById('hdNext'); if (hnx && follow[0]) hnx.onclick = () => { const g = follow[0]; if (!g.pid) return; pjClientPick = ''; boardStatus = 'open'; boardEmp = ''; boardIdx = 0; boardClient = g.ck; go('#/project/' + g.pid + '/board'); };
   [['hbProj', '#/projects'], ['hbTrain', '#/trainings'], ['hbHaz', '#/summary/open']].forEach(([id, r]) => { const e = document.getElementById(id); if (e) e.onclick = () => go(r); });
@@ -10234,6 +10335,193 @@ function insSections(d) {
     '<div class="section-title">Top 5 Standards Cited</div><div class="card ins-card">' + insBars(d.stds) + INS_LEGEND + '</div>';
 }
 
+/* ---------------------------------------------------------------------------------------------
+   Dec 24, 2026 (Aldo): INVOICES (simple, optional).
+   - One invoice per site visit, saved on the visit itself as insp.invoice, so it goes into backups
+     with everything else:  { no, date, terms, billTo, items: [{ d, q, r }], status: 'unpaid'|'paid',
+     paidOn, notes }
+   - Rates and terms are set once (Invoices > Rates & Terms) and saved in My Company as co.billing:
+     { next, insp, hourly, mileage, train, terms, pay }
+   - Prints or saves as PDF with your logo. No payment processing and no tax line (sales tax on
+     consulting varies by state; ask an accountant). Use QuickBooks or Wave to track payments.
+   --------------------------------------------------------------------------------------------- */
+const INV_TERMS = [['receipt', 'Due on Receipt', 0], ['net15', 'Net 15', 15], ['net30', 'Net 30', 30]];
+function billing() {
+  const b = loadCompany().billing || {};
+  return { next: +b.next || 1001, insp: +b.insp || 0, hourly: +b.hourly || 0, mileage: +b.mileage || 0, train: +b.train || 0,
+    terms: b.terms || 'net30', pay: b.pay || '' };
+}
+function money(n) { return (Number(n) || 0).toLocaleString('en-US', { style: 'currency', currency: 'USD' }); }
+function invTotal(inv) { return (inv.items || []).reduce((t, it) => t + (Number(it.q) || 0) * (Number(it.r) || 0), 0); }
+function invDue(inv) {
+  const t = INV_TERMS.find(x => x[0] === inv.terms) || INV_TERMS[2];
+  const d = new Date((inv.date || todayISO()) + 'T12:00:00'); d.setDate(d.getDate() + t[2]);
+  return d.toISOString().slice(0, 10);
+}
+function fmtDate(iso) { return iso ? new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''; }
+
+function renderInvoices() {
+  setBar('Invoices', '#/');
+  const app = document.getElementById('app');
+  const list = inspections.filter(i => i.invoice).sort((x, y) => (y.invoice.date || '').localeCompare(x.invoice.date || '') || (+y.invoice.no || 0) - (+x.invoice.no || 0));
+  const unpaid = list.filter(i => i.invoice.status !== 'paid');
+  app.innerHTML =
+    '<div class="iv-boxes"><div class="iv-box"><b>' + money(unpaid.reduce((t, i) => t + invTotal(i.invoice), 0)) + '</b><span>Unpaid (' + unpaid.length + ')</span></div>' +
+    '<div class="iv-box ok"><b>' + (list.length - unpaid.length) + '</b><span>Paid</span></div></div>' +
+    (list.length ? list.map(i => {
+      const v = i.invoice, paid = v.status === 'paid';
+      return '<button type="button" class="rp-row iv-row" data-id="' + i.id + '">' +
+        '<span class="rp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>' +
+        '<span class="rp-t"><b>#' + esc(v.no) + ' &middot; ' + esc(clientOf(i).name || 'Client') + '</b><small>' + esc([i.company, fmtDate(v.date)].filter(Boolean).join(' · ')) + '</small>' +
+        '<em class="rp-tag ' + (paid ? 'g">Paid' : 'r">Unpaid') + '</em></span><span class="iv-amt">' + money(invTotal(v)) + '</span></button>';
+    }).join('') : '<div class="empty"><p><strong>No invoices yet.</strong></p><p>Tap <strong>+ New Invoice</strong> and pick a site visit. Set your rates first under <strong>Rates &amp; Terms</strong>.</p></div>');
+  app.querySelectorAll('.iv-row').forEach(b => b.onclick = () => go('#/invoice/' + b.dataset.id));
+  setActions([makeButton('Rates & Terms', 'btn-secondary', () => go('#/invoices/rates')),
+    makeButton('+ New Invoice', 'btn-primary', () => go('#/invoices/new'))]);
+}
+
+function renderInvoiceNew() {
+  setBar('Pick a Site Visit', '#/invoices');
+  const app = document.getElementById('app');
+  const list = inspections.filter(i => !i.invoice).sort((x, y) => (y.date || '').localeCompare(x.date || ''));
+  app.innerHTML = '<p class="meta">The invoice fills in the client, project, site and report number from the visit you pick.</p>' +
+    (list.length ? list.map(i => '<button type="button" class="rp-row iv-pick" data-id="' + i.id + '"><span class="rp-t"><b>' + esc(i.company || 'Inspection') + '</b><small>' +
+      esc([fmtDate(i.date), clientOf(i).name].filter(Boolean).join(' · ')) + '</small></span><span class="rp-go">Invoice</span></button>').join('')
+      : '<div class="empty"><p><strong>Every site visit already has an invoice.</strong></p></div>');
+  app.querySelectorAll('.iv-pick').forEach(b => b.onclick = () => {
+    const i = findInspection(b.dataset.id); if (!i) return;
+    const bl = billing(), co = loadCompany();
+    i.invoice = { no: String(bl.next), date: todayISO(), terms: bl.terms,
+      billTo: [clientOf(i).name, i.preparedFor].filter(Boolean).join('\n'),
+      items: bl.insp ? [{ d: 'Site safety inspection', q: 1, r: bl.insp }] : [], status: 'unpaid', paidOn: '', notes: bl.pay };
+    co.billing = Object.assign({}, co.billing, { next: bl.next + 1 }); saveCompany(co);
+    saveInspections(); location.replace('#/invoice/' + i.id);
+  });
+  setActions([]);
+}
+
+function renderInvoiceRates() {
+  setBar('Rates & Terms', '#/invoices');
+  const app = document.getElementById('app'), b = billing();
+  const num = (id, label, v, hint) => '<label for="' + id + '">' + label + '</label><input id="' + id + '" type="text" inputmode="decimal" value="' + (v || '') + '" placeholder="0.00">' + (hint ? '<div class="hint">' + hint + '</div>' : '');
+  app.innerHTML = '<p class="meta">Set these once. Each new invoice starts with them; you can still change any line.</p>' +
+    '<label for="ir-next">Next invoice number</label><input id="ir-next" type="text" inputmode="numeric" value="' + b.next + '">' +
+    num('ir-insp', 'Site inspection fee ($)', b.insp, 'Added as the first line of every new invoice.') +
+    num('ir-hourly', 'Hourly rate ($)', b.hourly) + num('ir-mile', 'Mileage rate ($ per mile)', b.mileage) + num('ir-train', 'Training session fee ($)', b.train) +
+    '<label for="ir-terms">Payment terms</label><select id="ir-terms">' + INV_TERMS.map(t => '<option value="' + t[0] + '"' + (t[0] === b.terms ? ' selected' : '') + '>' + t[1] + '</option>').join('') + '</select>' +
+    '<label for="ir-pay">Payment instructions</label><textarea id="ir-pay" rows="3" placeholder="e.g., Pay by check to VCORE Occupational Safety, or by Zelle to ...">' + esc(b.pay) + '</textarea>';
+  setActions([makeButton('Cancel', 'btn-secondary', () => go('#/invoices')), makeButton('Save', 'btn-primary', () => {
+    const v = id => document.getElementById(id).value.trim(), n = id => Math.max(0, parseFloat(v(id).replace(/[$,]/g, '')) || 0);
+    const co = loadCompany();
+    co.billing = { next: Math.max(1, parseInt(v('ir-next'), 10) || 1001), insp: n('ir-insp'), hourly: n('ir-hourly'), mileage: n('ir-mile'), train: n('ir-train'),
+      terms: v('ir-terms'), pay: v('ir-pay') };
+    saveCompany(co); showToast('Rates saved.'); go('#/invoices');
+  })]);
+}
+
+function renderInvoiceEdit(i) {
+  setBar('Invoice #' + (i.invoice.no || ''), '#/invoices');
+  const app = document.getElementById('app'), v = i.invoice, bl = billing();
+  const itemRow = (it, k) => '<div class="iv-item" data-k="' + k + '"><input class="iv-d" type="text" value="' + esc(it.d) + '" placeholder="Description">' +
+    '<div class="iv-nums"><label>Qty<input class="iv-q" type="text" inputmode="decimal" value="' + esc(it.q) + '"></label>' +
+    '<label>Rate<input class="iv-r" type="text" inputmode="decimal" value="' + esc(it.r) + '"></label>' +
+    '<b class="iv-a">' + money((Number(it.q) || 0) * (Number(it.r) || 0)) + '</b><button type="button" class="iv-x" aria-label="Remove line">&#10005;</button></div></div>';
+  const draw = () => {
+    app.innerHTML =
+      '<div class="iv-head"><div><label for="iv-no">Invoice #</label><input id="iv-no" type="text" value="' + esc(v.no) + '"></div>' +
+        '<div><label for="iv-date">Date</label><input id="iv-date" type="date" value="' + esc(v.date) + '"></div></div>' +
+      '<label for="iv-terms">Terms</label><select id="iv-terms">' + INV_TERMS.map(t => '<option value="' + t[0] + '"' + (t[0] === v.terms ? ' selected' : '') + '>' + t[1] + '</option>').join('') + '</select>' +
+      '<div class="hint">Due ' + esc(fmtDate(invDue(v))) + '</div>' +
+      '<label for="iv-bill">Bill to</label><textarea id="iv-bill" rows="2">' + esc(v.billTo) + '</textarea>' +
+      '<div class="hint">For: ' + esc([i.company, (i.siteAddress || '').split('\n')[0], i.reportNumber ? 'Report ' + i.reportNumber : ''].filter(Boolean).join(' · ')) + '</div>' +
+      '<div class="section-title">Line Items</div>' +
+      '<div class="iv-chips">' +
+        '<button type="button" class="chip" data-add="insp">+ Site Inspection</button><button type="button" class="chip" data-add="hours">+ Hours</button>' +
+        '<button type="button" class="chip" data-add="miles">+ Mileage</button><button type="button" class="chip" data-add="train">+ Training</button>' +
+        '<button type="button" class="chip" data-add="other">+ Other</button></div>' +
+      '<div id="iv-items">' + (v.items || []).map(itemRow).join('') + '</div>' +
+      '<div class="iv-total"><span>Total</span><b id="iv-tot">' + money(invTotal(v)) + '</b></div>' +
+      '<label>Status</label><div class="seg" id="iv-status"><button type="button" data-v="unpaid" aria-pressed="' + (v.status !== 'paid') + '">Unpaid</button>' +
+        '<button type="button" data-v="paid" aria-pressed="' + (v.status === 'paid') + '">Paid</button></div>' +
+      (v.status === 'paid' ? '<div class="hint">Paid ' + esc(fmtDate(v.paidOn)) + '</div>' : '') +
+      '<label for="iv-notes">Payment instructions / notes</label><textarea id="iv-notes" rows="3">' + esc(v.notes) + '</textarea>' +
+      '<button type="button" class="link-btn iv-del" id="iv-del">Delete this invoice</button>';
+    const read = () => {
+      const g = id => document.getElementById(id).value;
+      v.no = g('iv-no').trim(); v.date = g('iv-date') || todayISO(); v.terms = g('iv-terms'); v.billTo = g('iv-bill'); v.notes = g('iv-notes');
+      v.items = [...app.querySelectorAll('.iv-item')].map(r => ({ d: r.querySelector('.iv-d').value,
+        q: parseFloat(r.querySelector('.iv-q').value.replace(/[$,]/g, '')) || 0, r: parseFloat(r.querySelector('.iv-r').value.replace(/[$,]/g, '')) || 0 }));
+    };
+    app.oninput = e => { read();
+      const row = e.target.closest('.iv-item'); if (row) row.querySelector('.iv-a').textContent = money(v.items[+row.dataset.k].q * v.items[+row.dataset.k].r);
+      document.getElementById('iv-tot').textContent = money(invTotal(v)); };
+    app.querySelector('#iv-terms').onchange = () => { read(); draw(); };
+    app.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { read();
+      const add = { insp: ['Site safety inspection', 1, bl.insp], hours: ['Consulting time (hours)', 1, bl.hourly], miles: ['Mileage (miles)', 0, bl.mileage],
+        train: ['Safety training session', 1, bl.train], other: ['', 1, 0] }[b.dataset.add];
+      v.items.push({ d: add[0], q: add[1], r: add[2] }); draw(); });
+    app.querySelectorAll('.iv-x').forEach(b => b.onclick = () => { read(); v.items.splice(+b.closest('.iv-item').dataset.k, 1); draw(); });
+    app.querySelectorAll('#iv-status button').forEach(b => b.onclick = () => { read(); v.status = b.dataset.v; v.paidOn = v.status === 'paid' ? (v.paidOn || todayISO()) : ''; draw(); });
+    app.querySelector('#iv-del').onclick = () => { if (!confirm('Delete invoice #' + v.no + '? This cannot be undone.')) return; delete i.invoice; saveInspections(); go('#/invoices'); };
+    setActions([makeButton('Print / PDF', 'btn-secondary', () => { read(); saveInspections(); go('#/invoice/' + i.id + '/print'); }),
+      makeButton('Save', 'btn-primary', () => { read(); saveInspections(); showToast('Invoice saved.'); go('#/invoices'); })]);
+  };
+  draw();
+}
+
+function renderInvoicePrint(i) {
+  setBar('Invoice #' + (i.invoice.no || ''), '#/invoice/' + i.id);
+  const v = i.invoice, co = loadCompany(), app = document.getElementById('app');
+  const termsLabel = (INV_TERMS.find(t => t[0] === v.terms) || INV_TERMS[2])[1];
+  app.innerHTML = '<div class="report iv-print" style="font-family:' + reportFontCss() + '">' +
+    '<div class="iv-p-top"><div>' + (co.logo ? '<img class="iv-p-logo" src="' + co.logo + '" alt="Logo">' : '') +
+      '<div class="iv-p-firm"><strong>' + esc(co.firmName || '') + '</strong><br>' + esc(co.address || '').replace(/\n/g, '<br>') +
+      (co.phone ? '<br>' + esc(co.phone) : '') + (co.email ? '<br>' + esc(co.email) : '') + '</div></div>' +
+      '<div class="iv-p-title"><h1>INVOICE</h1>' + (v.status === 'paid' ? '<div class="iv-p-paid">PAID ' + esc(fmtDate(v.paidOn)) + '</div>' : '') + '</div></div>' +
+    '<table class="r-info iv-p-info"><tbody>' +
+      '<tr><td>Invoice #</td><td>' + esc(v.no) + '</td></tr><tr><td>Date</td><td>' + esc(fmtDate(v.date)) + '</td></tr>' +
+      '<tr><td>Terms</td><td>' + esc(termsLabel) + '</td></tr><tr><td>Due</td><td>' + esc(fmtDate(invDue(v))) + '</td></tr>' +
+      (i.reportNumber ? '<tr><td>Report #</td><td>' + esc(i.reportNumber) + '</td></tr>' : '') + '</tbody></table>' +
+    '<div class="iv-p-two"><div><h3>Bill To</h3><p>' + esc(v.billTo || '').replace(/\n/g, '<br>') + '</p></div>' +
+      '<div><h3>Project</h3><p>' + esc(i.company || '') + '<br>' + esc(i.siteAddress || '').replace(/\n/g, '<br>') + '<br>Site visit ' + esc(fmtDate(i.date)) + '</p></div></div>' +
+    '<table class="iv-p-items"><thead><tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>' +
+      (v.items || []).map(it => '<tr><td>' + esc(it.d) + '</td><td>' + esc(it.q) + '</td><td>' + money(it.r) + '</td><td>' + money((+it.q || 0) * (+it.r || 0)) + '</td></tr>').join('') +
+    '</tbody><tfoot><tr><td colspan="3">Total</td><td>' + money(invTotal(v)) + '</td></tr></tfoot></table>' +
+    (v.notes ? '<h3>Payment Instructions</h3><p>' + esc(v.notes).replace(/\n/g, '<br>') + '</p>' : '') +
+    '<p class="iv-p-thanks">Thank you for your business.</p>' +
+    '<div class="r-foot">Powered by' + (VCORE_WORDMARK_SRC.indexOf('data:image') === 0 ? '<img src="' + VCORE_WORDMARK_SRC + '" alt="VCORE">' : ' <strong>VCORE</strong>') + '</div></div>';
+  setActions([makeButton('Back', 'btn-secondary', () => go('#/invoice/' + i.id)), makeButton('Print / Save PDF', 'btn-primary', () => window.print())]);
+}
+
+/* Dec 24, 2026 (Aldo): Reports - every site visit, newest first, one tap to its report.
+   A search box finds a visit by project, client or date. */
+let rpQuery = '';
+function renderReports() {
+  setBar('Reports', '#/');
+  const app = document.getElementById('app');
+  const list = inspections.slice().sort((x, y) => (y.date || '').localeCompare(x.date || '') || (y.updatedAt || '').localeCompare(x.updatedAt || ''));
+  const draw = () => {
+    const q = rpQuery.trim().toLowerCase();
+    const rows = list.filter(i => !q || [i.company, clientOf(i).name, i.siteAddress, i.date].join(' ').toLowerCase().includes(q));
+    document.getElementById('rpList').innerHTML = rows.length ? rows.map(i => {
+      const hz = i.hazards || [], op = hz.filter(h => h.status !== 'corrected').length;
+      const tag = !hz.length ? '<em class="rp-tag y">No Hazards</em>' : op ? '<em class="rp-tag r">' + op + ' Open</em>' : '<em class="rp-tag g">All Closed</em>';
+      const dt = i.date ? new Date(i.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+      return '<button type="button" class="rp-row" data-id="' + i.id + '">' +
+        '<span class="rp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7M9 8h3"/></svg></span>' +
+        '<span class="rp-t"><b>' + esc(i.company || 'Inspection') + '</b><small>' + esc([dt, clientOf(i).name].filter(Boolean).join(' · ')) + '</small>' + tag + '</span>' +
+        '<span class="rp-go">Report</span></button>';
+    }).join('') : '<div class="empty"><p><strong>' + (q ? 'No visits match your search.' : 'No reports yet.') + '</strong></p><p>' +
+      (q ? 'Try a project name, client or date.' : 'Start a New Inspection from Home; its report shows up here.') + '</p></div>';
+    document.querySelectorAll('#rpList .rp-row').forEach(b => b.onclick = () => go('#/insp/' + b.dataset.id + '/report'));
+  };
+  app.innerHTML = '<input id="rpSearch" class="rp-search" type="search" placeholder="Search project, client or date" value="' + esc(rpQuery) + '">' +
+    '<div class="rp-count">' + list.length + ' site visit' + (list.length === 1 ? '' : 's') + '</div><div id="rpList"></div>';
+  document.getElementById('rpSearch').oninput = e => { rpQuery = e.target.value; draw(); };
+  draw();
+  setActions([]);
+}
+
 function renderInsights() {
   setBar('Insights', '#/');
   const app = document.getElementById('app');
@@ -10589,6 +10877,13 @@ function render() {
   if (view === 'backup') return renderBackup();
   if (view === 'inspections') return location.replace('#/projects');   // Dec 6, 2026: My Inspections folded into Projects
   if (view === 'insights') return id === 'print' ? renderInsightsPrint() : renderInsights();
+  if (view === 'reports') return renderReports();
+  if (view === 'invoices') return id === 'new' ? renderInvoiceNew() : id === 'rates' ? renderInvoiceRates() : renderInvoices();
+  if (view === 'invoice') {
+    const ii = findInspection(id);
+    if (!ii || !ii.invoice) { showToast('That invoice was not found.', true); return location.replace('#/invoices'); }
+    return parts[2] === 'print' ? renderInvoicePrint(ii) : renderInvoiceEdit(ii);
+  }
   if (view === 'trainings') return renderTrainingList('training');
   if (view === 'talks') return renderTrainingList('talk');
   if (view === 'library') { const L = id && findLib(id); return L ? renderTalkLibTopic(L) : renderTalkLib(); }
