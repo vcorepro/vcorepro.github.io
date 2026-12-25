@@ -2098,6 +2098,32 @@ html:not(.dark) body .hp-t:not(.hp-main):not(.hp-out) { background: #fff !import
 html:not(.dark) body .hp-out { background: #fff !important; border: 1.5px dashed #c3cad8 !important; color: #4a5563 !important; box-shadow: none !important; } html body .hp-out i svg { stroke: #4a5563 !important; }
 html.dark body .hp { background: #0b0f1a !important; }
 html.dark body .hp-out { background: transparent !important; border-color: #3a4560 !important; color: #a3acbd !important; } html.dark body .hp-out i svg { stroke: #a3acbd !important; }
+/* Dec 24, 2026 (Aldo): dashboard card at the top of Home (replaces the profile) */
+html body .hp-top { align-items: center; margin-bottom: 10px; }
+html body .hp-title { font-size: 24px; font-weight: 800; color: #000232; }
+html body .hp-hero { align-self: stretch; position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left; font: inherit;
+  min-height: 196px; padding: 18px 18px 16px; border: 0; border-radius: 30px; color: #fff; overflow: hidden;
+  background: radial-gradient(circle at 85% 15%, rgba(255,255,255,.45), transparent 45%), linear-gradient(135deg, #5A8BFF 0%, #7aa2ff 50%, #5A8BFF 100%);
+  box-shadow: 0 10px 26px rgba(41,102,255,.22); }
+html body .hh-ic, html body .hh-go { position: absolute; top: 16px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; }
+html body .hh-ic { left: 16px; border: 1.5px solid rgba(255,255,255,.7); } html body .hh-go { right: 16px; background: #fff; }
+html body .hh-ic svg, html body .hh-go svg { width: 22px; height: 22px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html body .hh-ic svg { stroke: #fff; } html body .hh-go svg { stroke: #000232; }
+html body .hh-k { margin-top: 62px; font-size: 18px; font-weight: 600; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .hh-big { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; }
+html body .hh-big b { font-size: 46px; font-weight: 800; line-height: 1.05; } html body .hh-big small { font-size: 15px; opacity: .9; }
+html body .hh-dots { position: absolute; right: 18px; bottom: 44px; display: flex; align-items: center; gap: 6px; }
+html body .hh-dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.35); }
+html body .hh-dots i.half { background: rgba(255,255,255,.7); } html body .hh-dots i.on { background: #fff; }
+html body .hh-dots em { font-style: normal; font-size: 12px; margin-left: 4px; opacity: .95; }
+html body .hh-sub { font-size: 14px; margin-top: 4px; opacity: .95; } html body .hh-sub strong { font-weight: 800; }
+html body .hp-grid { margin-top: 12px !important; }
+html body .hp-t i { width: 48px; height: 48px; border-radius: 50%; border: 1px solid #e3e8f2; display: grid; place-items: center; }
+html body .hp-main i { border-color: rgba(0,2,50,.25); }
+html body .hp-t i svg { width: 26px !important; height: 26px !important; }
+html.dark body .hp-title { color: #eef1f7; }
+html.dark body .hp-t i { border-color: #2a3245; }
+html.dark body .hp-hero, html.dark body .hp-hero small, html.dark body .hp-hero em { color: #fff !important; }
 /* Dec 12, 2026: VCORE level of control */
 .ctl-pick { display: flex; flex-direction: column; gap: 8px; }
 .ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
@@ -5497,17 +5523,29 @@ function renderHome() {
     : last ? { id: 'hpLast', txt: 'Last visit: ' + (last.company || 'Inspection') } : null;
   html += '<div class="hp">' +
     '<div class="hp-top">' +
-      '<span></span>' +   // left side empty (the Back Up tile does the backup)
+      '<div class="hp-title">Dashboard</div>' +
       '<button type="button" class="hp-ic" id="htMore" aria-label="Profile and more">' +
         I('<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/>') + '</button>' +
     '</div>' +
-    '<button type="button" class="hp-av" id="htMe" aria-label="Profile">' +
-      (me.profilePhoto ? '<img src="' + me.profilePhoto + '" alt="">' : '<span>' + esc(initials(me.consultantName)) + '</span>') + '</button>' +
-    '<div class="hp-name">' + esc(me.consultantName || 'Your Name') + '</div>' +
-    '<div class="hp-sub">' + esc([me.consultantTitle, me.consultantCerts].filter(Boolean).join(' · ') || greet) + '</div>' +
-    (subLine ? '<button type="button" class="hp-line" id="' + subLine.id + '">' +
-      I('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>') +
-      '<span>' + esc(subLine.txt) + '</span>' + I('<path d="M9 6l6 6-6 6"/>') + '</button>' : '') +
+    /* Dec 24, 2026 (Aldo): big dashboard card in place of the profile. During a visit it shows today's
+       inspection (tap = continue); otherwise it shows open hazards across all projects (tap = open list). */
+    (function () {
+      const ch = cur ? (cur.hazards || []) : [];
+      const tot = cur ? ch.length : aAll, op = cur ? ch.filter(h => h.status !== 'corrected').length : aOpen;
+      const fin = cur ? ch.filter(h => formatIssues(h, cur).length).length : aFinish;
+      const pct = tot ? (tot - op) / tot : 0;
+      const dots = [0, 1, 2, 3, 4].map(k => '<i class="' + (pct >= (k + 1) / 5 ? 'on' : (pct > k / 5 ? 'half' : '')) + '"></i>').join('');
+      return '<button type="button" class="hp-hero" id="' + (cur ? 'hvCont' : 'hdStats') + '">' +
+        '<span class="hh-ic">' + I('<path d="M12 3L22 20H2z"/><path d="M12 10v4.5M12 17.2v.1"/>') + '</span>' +
+        '<span class="hh-go">' + I('<path d="M7 17L17 7M9 7h8v8"/>') + '</span>' +
+        '<span class="hh-k">' + (cur ? esc(cur.company || 'Today\'s Inspection') : 'Open Hazards') + '</span>' +
+        '<span class="hh-big"><b>' + (cur ? tot : op) + '</b><small>' + (cur ? 'logged today' : 'open') + '</small></span>' +
+        '<span class="hh-dots">' + dots + '<em>' + Math.round(pct * 100) + '% closed</em></span>' +
+        '<span class="hh-sub">' + (cur
+          ? '<strong>' + op + '</strong> open &middot; <strong>' + fin + '</strong> to finish'
+          : (op ? 'Oldest open <strong>' + aDays + ' days</strong> &middot; <strong>' + fin + '</strong> to finish' : 'All caught up')) + '</span>' +
+      '</button>';
+    })() +
     '<div class="hp-grid">' +
       tile('tNew', 'hp-main', I('<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M12 9.5v7M8.5 13h7"/>'), 'New Inspection') +
       tile('', '', I('<path d="M3 21h18M5 21V9l5-3v15M10 21V4l9 4v13"/><path d="M13 10h3M13 14h3"/>'), 'Projects', nProj ? '<em>' + nProj + '</em>' : '', '#/projects') +
