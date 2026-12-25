@@ -757,11 +757,11 @@
   @media print { body.bg-site::before, body.bg-insp::before { display: none; } }
 
   /* ---------- Projects (Dec 2, 2026) ---------- */
-  .pj-badge { flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--blue, #2A63FA); color: #fff;
+  .pj-badge { flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--blue, #465B9D); color: #fff;
               display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; }
   .pj-search { width: 100%; box-sizing: border-box; font-size: 17px; padding: 12px 14px; border: 2px solid #9AA6BF;
                border-radius: 10px; background: #fff; margin: 4px 0 2px; }
-  .pj-go { flex: none; color: var(--blue, #2A63FA); font-weight: 700; font-size: 15px; }
+  .pj-go { flex: none; color: var(--blue, #465B9D); font-weight: 700; font-size: 15px; }
   .pj-info { padding: 12px 14px; line-height: 1.5; }
   .pj-k { display: inline-block; min-width: 84px; margin-right: 6px; font-weight: 700; color: var(--navy); }
   .pj-tiles { display: flex; gap: 8px; margin-top: 10px; }
@@ -792,11 +792,11 @@
                margin: 0 8px 8px 0; border: 2px solid #9AA6BF; border-radius: 22px; background: #fff; color: var(--navy);
                font-size: 16px; font-weight: 700; cursor: pointer; text-align: left; }
   .pick-chip small { font-size: 12px; font-weight: 500; color: var(--muted); }
-  .pick-chip.on { border-color: var(--blue, #2A63FA); background: #E9EDFC; }
+  .pick-chip.on { border-color: var(--blue, #465B9D); background: #E9EDFC; }
   .pick-chip { position: relative; }
   .pick-chip.on { padding-right: 30px; }
-  .pick-chip.on::after { content: '\2713'; position: absolute; right: 11px; top: 50%; transform: translateY(-50%); color: var(--blue, #2A63FA); font-size: 16px; }
-  .pick-new { border-style: dashed; color: var(--blue, #2A63FA); justify-content: center; }
+  .pick-chip.on::after { content: '\2713'; position: absolute; right: 11px; top: 50%; transform: translateY(-50%); color: var(--blue, #465B9D); font-size: 16px; }
+  .pick-new { border-style: dashed; color: var(--blue, #465B9D); justify-content: center; }
   .sub-pick { padding: 12px 14px 4px; }
   .sp-row { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line, #dde3ee); cursor: pointer; margin: 0; }
   .sp-row:first-of-type { border-top: 0; }
@@ -1001,7 +1001,7 @@
   .pick-chip { min-height: 50px !important; border: 1.5px solid var(--line) !important; border-radius: 16px !important;
                padding: 8px 14px !important; font-size: 18px !important; line-height: 1.2; justify-content: center; }
   .pick-chip small { font-size: 15px !important; }
-  .pick-chip.on { border-color: var(--blue, #2A63FA) !important; background: #E9EDFC !important; padding-right: 34px !important; }
+  .pick-chip.on { border-color: var(--blue, #465B9D) !important; background: #E9EDFC !important; padding-right: 34px !important; }
   /* "+ New contact" looks exactly like "+ Add subcontractor": full width, solid outline, centered navy label */
   .pick-new { display: flex !important; width: 100%; margin-right: 0 !important; align-items: center !important;
               border-style: solid !important; color: var(--navy) !important; font-weight: 700; }
@@ -1061,7 +1061,7 @@
   .rb-txt { font-size: 18px; font-weight: 700; color: var(--navy); min-height: 24px; }
   .rb-sub { font-size: 15px; color: var(--muted); margin-top: 4px; }
   .rb-bar { height: 8px; border-radius: 4px; background: #e3e6ef; margin-top: 14px; overflow: hidden; }
-  .rb-bar i { display: block; height: 100%; width: 0; background: var(--blue, #2A63FA); border-radius: 4px; transition: width .4s ease-out; }
+  .rb-bar i { display: block; height: 100%; width: 0; background: var(--blue, #465B9D); border-radius: 4px; transition: width .4s ease-out; }
   @keyframes rbLine  { to { width: var(--w); } }
   @keyframes rbPop   { to { opacity: 1; transform: scale(1); } }
   @keyframes rbStamp { to { opacity: 1; transform: scale(1); } }
@@ -1300,7 +1300,7 @@ html.dark .hb-pic { background: #232a3d; }
 html.dark .hb-cat { background: #1f2a4a; color: #dfe6ff; }
 html.dark .hb-now { background: #2b2214; } html.dark .hb-now .hb-k { color: #ffb35c; }
 html.dark .hb-now.ok { background: #13281c; } html.dark .hb-now.ok .hb-k { color: #4ad48a; }
-html.dark .hb-act button { color: #7fa2ff; } html.dark .hb-act .hb-close { color: #4ad48a; }
+html.dark .hb-act button { color: #C9D1F6; } html.dark .hb-act .hb-close { color: #4ad48a; }
 /* Dec 7, 2026: hazard card viewer (tap a hazard row; swipe for next/previous) */
 body.hv-on { overflow: hidden; }
 .hv { position: fixed; inset: 0; z-index: 900; background: var(--bg); display: flex; flex-direction: column; }
@@ -1328,7 +1328,7 @@ body.hv-on { overflow: hidden; }
 .hv-nav:disabled { opacity: .3; }
 html.dark .hv { background: #0b0f1a; } html.dark .hv-head { background: #161E2D; }
 html.dark .hv-foot { background: #161b29; border-color: #2a3245; }
-html.dark .hv-nav { background: #161b29; border-color: #7fa2ff; color: #7fa2ff; }
+html.dark .hv-nav { background: #161b29; border-color: #C9D1F6; color: #C9D1F6; }
 /* Dec 7, 2026: Hazard Board + hazard card viewer matched to the app's approved sizes:
    20 bold headings, 18 for reading and buttons, 15 small gray; Title Case labels; open/closed ovals are outlines. */
 .hb-t { font-size: 20px !important; font-weight: 700 !important; }
@@ -1362,7 +1362,7 @@ html.dark .hb-st.ok { color: #4ad48a !important; border-color: #4ad48a; }
 .dr-fu-go { margin: 8px -14px 0; padding: 10px 14px; border-top: 1px solid var(--line, #dde3ee); text-align: center; font-size: 18px; font-weight: 700; color: var(--blue); }
 html.dark .dr-fu { background: #161b29; border-color: #2a3245; border-left-color: #ff6b5e; }
 html.dark .dr-fu-hz::before { background: #ff6b5e; }
-html.dark .dr-fu-go { color: #7fa2ff; border-color: #2a3245; }
+html.dark .dr-fu-go { color: #C9D1F6; border-color: #2a3245; }
 .dr-fu { width: calc(100% - 24px); margin: 0 12px 10px; box-sizing: border-box; padding-bottom: 12px; }
 .dr-fu .hb-st { position: static; display: inline-block; }
 html.dark .dr-sec { color: #e6e9f2 !important; }
@@ -1471,7 +1471,7 @@ html.dark .card.in-list > .in-row { border-bottom-color: #2a3245 !important; }
 .dl { display: flex; align-items: center; gap: 7px; font-size: 16px; margin: 4px 0 1px; color: var(--text); }
 .dl-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: #161E2D; }
 .dl-dot.op { background: #c0261c; } .dl-dot.ok { background: #1f8a4c; } .dl-dot.nh { background: #F2C200; }
-html.dark .dl-dot.op { background: #ff6b5e; } html.dark .dl-dot.ok { background: #4ad48a; } html.dark .dl-dot.nv { background: #7fa2ff; }
+html.dark .dl-dot.op { background: #ff6b5e; } html.dark .dl-dot.ok { background: #4ad48a; } html.dark .dl-dot.nv { background: #C9D1F6; }
 .srch { display: flex; align-items: center; gap: 10px; background: #e9edf5; border-radius: 999px; padding: 4px 18px; margin: 4px 0 0; }
 .srch svg { width: 22px; height: 22px; stroke: #333; fill: none; stroke-width: 2; flex: none; }
 .srch input { flex: 1; border: 0 !important; background: transparent !important; box-shadow: none !important; font-size: 18px; padding: 12px 0 !important; min-height: 0 !important; outline: none; }
@@ -1593,12 +1593,12 @@ body.home-v2 .home-bg.hv2-bg .home-img { position: absolute; inset: 0; width: 10
 .hv2-red { display: flex; align-items: center; gap: 7px; font-size: 16px; color: #c0261c; margin-top: 4px; }
 body.home-v2 .powered.home-pw { z-index: 2; }
 /* dark mode: no picture, dark see-through cards */
-html.dark body.home-v2 header.bar { background: rgba(22,27,41,.85) !important; border-color: #7fa2ff; }
+html.dark body.home-v2 header.bar { background: rgba(22,27,41,.85) !important; border-color: #C9D1F6; }
 html.dark body.home-v2 header.bar h1 { color: #e6e9f2 !important; } html.dark body.home-v2 header.bar .menu-btn svg { stroke: #e6e9f2 !important; }
 html.dark .hv2-veil { background: rgba(8,8,8,.4); }
 html.dark .hv2-card { background: rgba(22,27,41,.85); border-color: #2a3245; }
-html.dark .hv2-hi span, html.dark .hv2-s, html.dark .hv2-k { color: #9aa3b8; } html.dark .hv2-k.blue { color: #7fa2ff; }
-html.dark .hv2 .hv2-new { background: #465B9D; } html.dark .hv2 .hv2-quick { background: transparent; color: #e6e9f2; border-color: #7fa2ff; }
+html.dark .hv2-hi span, html.dark .hv2-s, html.dark .hv2-k { color: #9aa3b8; } html.dark .hv2-k.blue { color: #C9D1F6; }
+html.dark .hv2 .hv2-new { background: #465B9D; } html.dark .hv2 .hv2-quick { background: transparent; color: #e6e9f2; border-color: #C9D1F6; }
 html.dark .hv2-row { border-bottom-color: #2a3245; } html.dark .hv2-red { color: #ff6b5e; } html.dark .hv2-num b.op { color: #ff6b5e; } html.dark .hv2-num b.ok { color: #4ad48a; }
 /* Dec 9, 2026: everything on Home sits above the picture and frosted layer (the backup reminder was hidden under it) */
 body.home-v2 #app > *:not(.home-bg):not(.hv2-veil):not(.home-pw) { position: relative; z-index: 1; }
@@ -1634,24 +1634,24 @@ html body header.bar button { color: #161E2D !important; }
 .dr-head > span { text-transform: none !important; }
 .dr-head .dr-close { color: #161E2D !important; }
 .hv { top: 76px; }
-html.dark body header.bar { background: #161b29 !important; border-color: #7fa2ff !important; }
+html.dark body header.bar { background: #161b29 !important; border-color: #C9D1F6 !important; }
 html.dark body header.bar h1, html.dark body header.bar button { color: #e6e9f2 !important; }
 html.dark body header.bar .menu-btn svg, html.dark body header.bar #backBtn svg { stroke: #e6e9f2 !important; }
-html.dark .dr-head { background: #161b29 !important; color: #e6e9f2 !important; border-bottom-color: #7fa2ff; } html.dark .dr-head .dr-close { color: #e6e9f2 !important; }
-html.dark body .drawer .dr-head.dr-head, html.dark body .dr-head.dr-head.dr-head { background: #161b29 !important; color: #e6e9f2 !important; border-bottom: 1.5px solid #7fa2ff !important; }
+html.dark .dr-head { background: #161b29 !important; color: #e6e9f2 !important; border-bottom-color: #C9D1F6; } html.dark .dr-head .dr-close { color: #e6e9f2 !important; }
+html.dark body .drawer .dr-head.dr-head, html.dark body .dr-head.dr-head.dr-head { background: #161b29 !important; color: #e6e9f2 !important; border-bottom: 1.5px solid #C9D1F6 !important; }
 /* Dec 9, 2026: inspection progress bar */
 .ip-prog { padding: 14px 16px !important; }
 .ip-top { display: flex; justify-content: space-between; align-items: baseline; } .ip-top b { font-size: 18px; } .ip-top span { font-size: 16px; font-weight: 700; color: #465B9D; }
 .ip-bar { height: 10px; background: #e9edf5; border-radius: 5px; margin-top: 10px; overflow: hidden; } .ip-bar i { display: block; height: 100%; background: #465B9D; border-radius: 5px; transition: width .3s; }
 .ip-sub { font-size: 15px; color: var(--muted); margin-top: 8px; }
-html.dark .ip-bar { background: #2a3245; } html.dark .ip-top span { color: #7fa2ff; }
+html.dark .ip-bar { background: #2a3245; } html.dark .ip-top span { color: #C9D1F6; }
 /* Dec 9, 2026: fill the space around the floating header (page-colored shadow) so content doesn't show above/beside it while scrolling */
 html body header.bar { box-shadow: 0 2px 10px rgba(0,2,50,.06), 0 0 0 10px var(--bg, #F4F6FD), 0 -24px 0 10px var(--bg, #F4F6FD) !important; }
 html.dark body header.bar { box-shadow: 0 0 0 10px #0b0f1a, 0 -24px 0 10px #0b0f1a !important; }
 /* Dec 10, 2026: Spanish Toolbox Talks */
 .seg { display: flex; gap: 8px; flex-wrap: wrap; } .seg button { flex: 1; min-height: 48px; border: 1.5px solid #161E2D; background: #fff; color: #161E2D; border-radius: 12px; font: inherit; font-size: 16px; font-weight: 700; }
 .seg button[aria-pressed="true"] { background: #161E2D; color: #fff; }
-html.dark .seg button { background: transparent; color: #e6e9f2; border-color: #7fa2ff; } html.dark .seg button[aria-pressed="true"] { background: #465B9D; border-color: #465B9D; }
+html.dark .seg button { background: transparent; color: #e6e9f2; border-color: #C9D1F6; } html.dark .seg button[aria-pressed="true"] { background: #465B9D; border-color: #465B9D; }
 .es-btn { width: 100%; margin: 12px 0 0; display: flex; justify-content: space-between; align-items: center; } .es-btn span { font-size: 15px; font-weight: 600; color: var(--muted); }
 .es-pt textarea { width: 100%; } .es-en { font-size: 15px; color: var(--muted); background: #F4F6FD; border-radius: 8px; padding: 8px 10px; margin: 2px 0 6px; }
 html.dark .es-en { background: #1c2333; }
@@ -1697,7 +1697,7 @@ html.dark .mg-top, html.dark .mg-me, html.dark .mg-cur { background: #161b29; bo
 html.dark .mg-top { color: #e6e9f2; } html.dark .mg-top .dr-close { color: #e6e9f2 !important; } html.dark .mg-cur svg, html.dark .mg-t svg { stroke: #c9d1e4; }
 html.dark .drawer .mg-grid .mg-t { background: #161b29 !important; border-color: #2a3245 !important; color: #e6e9f2; } html.dark .mg-grid { border-color: #2a3245; }
 html.dark .mg-t em { background: #2a3245; color: #c9d1e4; } html.dark .mg-t em.op { background: #3a1d1d; color: #ff6b5e; }
-html.dark .mg-bk { background: transparent; color: #e6e9f2; border-color: #7fa2ff; } html.dark .mg-bk.due { background: #465B9D; border-color: #465B9D; }
+html.dark .mg-bk { background: transparent; color: #e6e9f2; border-color: #C9D1F6; } html.dark .mg-bk.due { background: #465B9D; border-color: #465B9D; }
 html body .drawer .mg-grid .dr-item.mg-t.mg-t.mg-t { background: #fff !important; border: 1px solid #dde3ee !important; border-radius: 12px !important;
   padding: 14px !important; margin: 0 !important; min-height: 116px; box-shadow: none !important; justify-content: flex-start; gap: 0; }
 html.dark body .drawer .mg-grid .dr-item.mg-t.mg-t.mg-t { background: #161b29 !important; border-color: #2a3245 !important; }
@@ -1725,17 +1725,17 @@ html body .drawer .mg-prof { margin: 14px 14px 0; border: 1.5px solid #161E2D; b
 html body .drawer .mg-prof .mg-me { padding: 14px 16px 12px; background: transparent; }
 html body .drawer .mg-prof .mg-cur { padding: 0 16px 14px; background: transparent; }
 html body .drawer .mg-grid { border-top: 0; }
-html.dark body .drawer .mg-prof { background: transparent; border-color: #7fa2ff; }
+html.dark body .drawer .mg-prof { background: transparent; border-color: #C9D1F6; }
 html.dark body .drawer .mg-prof .mg-me, html.dark body .drawer .mg-prof .mg-cur { background: transparent; }
 /* Dec 12, 2026 (Aldo picked "Navy and blue"): navy name box, VCORE blue icons, blue backup button */
-html body .drawer .mg-prof { background: #161E2D !important; border-color: #161E2D !important; }
-html body .drawer .mg-prof .dr-me-t b { color: #fff !important; } html body .drawer .mg-prof .dr-me-t span { color: #c9d1e4 !important; }
-html body .drawer .mg-prof .dr-av { background: #465B9D !important; }
+html body .drawer .mg-prof { background: #fff !important; border-color: #DFE3F7 !important; }
+html body .drawer .mg-prof .dr-me-t b { color: #161E2D !important; font-weight: 500 !important; } html body .drawer .mg-prof .dr-me-t span { color: #5b6478 !important; }
+html body .drawer .mg-prof .dr-av { background: #E9EDFC !important; color: #465B9D !important; }
 html body .drawer .mg-t svg { stroke: #465B9D !important; }
 html body .drawer .mg-bk, html body .drawer .mg-bk.due { background: #465B9D !important; border-color: #465B9D !important; color: #fff !important; }
 html body .drawer .mg-bk span { color: #dfe7ff !important; }
 html.dark body .drawer .mg-prof { background: #1a2547 !important; border-color: #1a2547 !important; }
-html.dark body .drawer .mg-t svg { stroke: #7fa2ff !important; }
+html.dark body .drawer .mg-t svg { stroke: #C9D1F6 !important; }
 /* Dec 12, 2026 (Aldo): "Navy and blue" across the app - the main card on Home is navy like the menu's
    name box, buttons on it are VCORE blue, and line icons in rows and cards are VCORE blue. */
 html body .hv2-card.hv2-navy { background: #161E2D !important; border: 0 !important; border-left: 0 !important; color: #fff; }
@@ -1746,7 +1746,7 @@ html body .hv2-navy .btn-primary, html body .hv2 .hv2-navy .hv2-new { background
 html body .hv2 .hv2-navy .hv2-quick { background: transparent !important; color: #fff !important; border: 2px solid #fff !important; }
 html.dark body .hv2-card.hv2-navy { background: #1a2547 !important; }
 html body .in-row svg, html body .dr-item:not(.mg-t) svg, html body .tl-entry > svg { stroke: #465B9D; color: #465B9D; }
-html.dark body .in-row svg, html.dark body .dr-item:not(.mg-t) svg, html.dark body .tl-entry > svg { stroke: #7fa2ff; color: #7fa2ff; }
+html.dark body .in-row svg, html.dark body .dr-item:not(.mg-t) svg, html.dark body .tl-entry > svg { stroke: #C9D1F6; color: #C9D1F6; }
 /* Dec 12, 2026 (Aldo): one rounded-corner look everywhere - lists sit in the same white rounded card
    as Needs Follow-Up on Home (16px corners, thin border), and the menu tiles, name box and backup button
    use the same 16px corners. Rows inside keep their thin divider lines. */
@@ -1766,7 +1766,7 @@ html body .hg-t { position: relative; display: flex; flex-direction: column; ali
 .hg-t em { position: absolute; right: 10px; top: 10px; font-style: normal; font-size: 13px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #eef1f7; color: #3d4559; }
 .hg-t em.op { background: #fdecea; color: #c0261c; }
 .hg-t:active { background: #E9EDFC; }
-html.dark body .hg-t { background: #161b29; border-color: #2a3245; color: #e6e9f2; } html.dark .hg-t svg { stroke: #7fa2ff; }
+html.dark body .hg-t { background: #161b29; border-color: #2a3245; color: #e6e9f2; } html.dark .hg-t svg { stroke: #C9D1F6; }
 html.dark .hg-t em { background: #2a3245; color: #c9d1e4; } html.dark .hg-t em.op { background: #3a1d1d; color: #ff6b5e; }
 /* Dec 20, 2026 (Aldo): smaller header on every screen so Home fits on one phone screen.
    Same white rounded box with the navy outline; less padding and a slightly smaller title.
@@ -1793,7 +1793,7 @@ html body .drawer .mg-top { height: 50px; margin: calc(6px + env(safe-area-inset
   border: 1.5px solid #161E2D; border-radius: 16px; background: #fff; font-size: 19px; font-weight: 700;
   box-shadow: 0 2px 10px rgba(0,2,50,.06); }
 html body .drawer .mg-top .dr-close { width: 44px; height: 44px; left: 6px; }
-html.dark body .drawer .mg-top { background: #161b29; border-color: #7fa2ff; color: #e6e9f2; }
+html.dark body .drawer .mg-top { background: #161b29; border-color: #C9D1F6; color: #e6e9f2; }
 /* Dec 24, 2026 (Aldo): profile picture at the top right of Home (replaces the ☰ menu). */
 html body header.bar .me-btn { order: 3; margin-left: auto; position: relative; width: 40px; height: 40px; min-height: 40px; padding: 0;
   border-radius: 50%; border: 0; background: #465B9D; color: #fff; font-weight: 800; font-size: 15px; overflow: visible; z-index: 1; }
@@ -1965,7 +1965,7 @@ html body.home-v2 .powered.home-pw { display: none !important; }
 html body.home-v2 #app, html body.home-v2 main { padding-top: 0 !important; }
 html body .hd { margin: 0 -16px; padding-bottom: 92px; }
 html body .hd-band { display: flex; align-items: center; gap: 10px; padding: calc(16px + env(safe-area-inset-top)) 16px 54px;
-  background: linear-gradient(160deg, #465B9D, #6F95F0); color: #fff; border-radius: 0 0 28px 28px; }
+  background: linear-gradient(160deg, #465B9D, #6577B8); color: #fff; border-radius: 0 0 28px 28px; }
 html body .hd-av { flex: none; width: 50px; height: 50px; border-radius: 50%; border: 2px solid #fff; background: #161E2D; color: #fff; font: inherit; font-weight: 800; font-size: 17px; padding: 0; overflow: hidden; display: grid; place-items: center; }
 html body .hd-av img { width: 100%; height: 100%; object-fit: cover; display: block; }
 html body .hd-hi { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -2005,12 +2005,12 @@ html body .hd-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; 
   padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); background: #161E2D; border-radius: 22px 22px 0 0; }
 html body .hd-nav button { position: relative; border: 0; background: transparent; color: #aab8d6; font: inherit; font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; }
 html body .hd-nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-html body .hd-nav button.on { color: #fff; } html body .hd-nav button.on svg { stroke: #5fb0ea; }
+html body .hd-nav button.on { color: #fff; } html body .hd-nav button.on svg { stroke: #C9D1F6; }
 html body .hd-nav em { position: absolute; top: 0; left: 55%; font-style: normal; font-size: 11px; font-weight: 800; background: #d92d20; color: #fff; border-radius: 999px; padding: 1px 6px; }
 html.dark body .hd-card { background: #161b29; border-color: #2a3245; color: #e6e9f2; } html.dark body .hd-ct, html.dark body .hd-n b, html.dark body .hd-n i { color: #e6e9f2; }
 html.dark body .hd-wt small { color: #aab3c8; } html.dark body .hd-tip { background: linear-gradient(120deg, #1c2a44, #1E5a88); } html.dark body .hd-tip small { color: #c9d4f2; }
 html.dark body .hd-tile { background: #E9EDFC; } html.dark body .hd-trk { stroke: #2a3245; }
-html.dark body .hd-n.op b, html.dark body .hd-n.op i { color: #ff6b6b; } html.dark body .hd-n.ok b, html.dark body .hd-n.ok i { color: #5fb0ea; } html.dark body .hd-cam { background: transparent; }
+html.dark body .hd-n.op b, html.dark body .hd-n.op i { color: #ff6b6b; } html.dark body .hd-n.ok b, html.dark body .hd-n.ok i { color: #C9D1F6; } html.dark body .hd-cam { background: transparent; }
 /* Dec 24, 2026 (Aldo): the blue band runs down behind the first cards and fades into the page,
    so the white cards sit on top of it instead of below a hard edge. */
 html body .hd-band { padding-bottom: 330px !important; border-radius: 0 !important;
@@ -2022,7 +2022,7 @@ html.dark body .hd-card { border-color: #2a3245 !important; }
 /* Dec 24, 2026 (Aldo): the bottom blends like the top - the page fades back into blue behind the
    last cards, and the bottom bar continues it down to navy (no hard edge). */
 html body .hd::after { content: ''; position: fixed; left: 0; right: 0; bottom: 0; height: 300px; z-index: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(238,244,250,0) 0%, #c9d7ff 30%, #8fb0ff 55%, #465B9D 78%, #6F95F0 100%); }
+  background: linear-gradient(180deg, rgba(238,244,250,0) 0%, #c9d7ff 30%, #8fb0ff 55%, #465B9D 78%, #6577B8 100%); }
 html body .hd-body { z-index: 1; }
 html body .hd-nav { background: linear-gradient(180deg, rgba(20,91,141,0) 0%, #0f4a75 35%, #161E2D 100%) !important; border-radius: 0 !important;
   padding-top: 18px !important; }
@@ -2079,7 +2079,7 @@ html body .hp-ic svg, html body .hp-ic#htMore svg { stroke: #161E2D !important; 
 html body .hp-av { background: #E9EDFC !important; box-shadow: 0 0 0 4px #C9D1F6 !important; color: #161E2D !important; }
 html body .hp-t:not(.hp-main):not(.hp-out) { border-color: #DFE3F7; }
 html body .hp-out { background: rgba(255,255,255,.55) !important; border: 1.5px dashed #ffffff !important; color: #161E2D !important; } html body .hp-out i svg { stroke: #161E2D !important; }
-html.dark body .hp { background: linear-gradient(180deg, #0b0f1a 0%, #0b0f1a 22%, #141f44 50%, #1f3f99 78%, #6F95F0 100%) !important; }
+html.dark body .hp { background: linear-gradient(180deg, #0b0f1a 0%, #0b0f1a 22%, #141f44 50%, #1f3f99 78%, #6577B8 100%) !important; }
 html.dark body .hp-name { color: #eef1f7 !important; } html.dark body .hp-sub { color: #a3acbd !important; }
 html.dark body .hp-ic svg, html.dark body .hp-ic#htMore svg { stroke: #eef1f7 !important; }
 html.dark body .hp-av { background: #1c2540 !important; color: #eef1f7 !important; box-shadow: 0 0 0 4px #2a3245 !important; }
@@ -2103,7 +2103,7 @@ html body .hp-top { align-items: center; margin-bottom: 10px; }
 html body .hp-title { font-size: 24px; font-weight: 800; color: #161E2D; }
 html body .hp-hero { align-self: stretch; position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left; font: inherit;
   min-height: 196px; padding: 18px 18px 16px; border: 0; border-radius: 30px; color: #fff; overflow: hidden;
-  background: radial-gradient(circle at 85% 15%, rgba(255,255,255,.45), transparent 45%), linear-gradient(135deg, #5A8BFF 0%, #7aa2ff 50%, #5A8BFF 100%);
+  background: radial-gradient(circle at 85% 15%, rgba(255,255,255,.45), transparent 45%), linear-gradient(135deg, #6577B8 0%, #6577B8 50%, #6577B8 100%);
   box-shadow: 0 10px 26px rgba(41,102,255,.22); }
 html body .hh-ic, html body .hh-go { position: absolute; top: 16px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; }
 html body .hh-ic { left: 16px; border: 1.5px solid rgba(255,255,255,.7); } html body .hh-go { right: 16px; background: #fff; }
@@ -2137,7 +2137,7 @@ html body .hh-big em { font-style: normal; font-size: 13px; font-weight: 700; ma
 html body .hh-sub2 { font-size: 13px; opacity: .9; margin-top: 2px; }
 html body .hh-pager { display: flex; justify-content: center; gap: 6px; margin: -4px 0 2px; }
 html body .hh-pager i { width: 7px; height: 7px; border-radius: 999px; background: #c9d4e8; transition: width .2s; }
-html body .hh-pager i.on { width: 20px; background: #5A8BFF; }
+html body .hh-pager i.on { width: 20px; background: #6577B8; }
 html body .hh-clear { background: radial-gradient(circle at 85% 15%, rgba(255,255,255,.45), transparent 45%), linear-gradient(135deg, #2f9e55 0%, #46b66b 55%, #2f9e55 100%) !important;
   box-shadow: 0 10px 26px rgba(36,136,0,.22) !important; }
 html.dark body .hh-pager i { background: #2a3245; }
@@ -2198,7 +2198,7 @@ html body .hp-t.c-talk { --ac: #0284c7; --tint: #e3f2fb; } html body .hp-t.c-rep
 html body .hp-t i { border: 0 !important; border-radius: 14px !important; background: var(--tint) !important; width: 46px !important; height: 46px !important; }
 html body .hp-t i svg.duo { width: 26px !important; height: 26px !important; color: var(--ac); stroke: var(--ac) !important; fill: none; stroke-width: 1.7 !important; stroke-linecap: round; stroke-linejoin: round; }
 html body .hp-t:not(.hp-main) { background: #fff !important; border: 1px solid #edf0f6 !important; box-shadow: 0 6px 18px rgba(16,24,64,.06) !important; }
-html body .hp-t b { color: #0f1535 !important; font-weight: 700 !important; }
+html body .hp-t b { color: #161E2D !important; font-weight: 700 !important; }
 html body .hp-t em { background: var(--ac) !important; color: #fff !important; }
 html body .hp-main { background: linear-gradient(140deg, #465B9D 0%, #6a5cff 100%) !important; border: 0 !important; box-shadow: 0 10px 22px rgba(80,90,255,.28) !important; }
 html body .hp-main b { color: #fff !important; } html body .hp-main i { background: rgba(255,255,255,.2) !important; }
@@ -2218,7 +2218,7 @@ html body .hp-hero.hh-haz { background: radial-gradient(circle at 88% 12%, rgba(
 html body .hp-hero.hh-cur { background: radial-gradient(circle at 88% 12%, rgba(255,255,255,.18), transparent 42%), linear-gradient(140deg, #0b1650 0%, #1a2a7a 60%, #24358f 100%) !important;
   box-shadow: 0 12px 28px rgba(0,2,50,.28) !important; }
 html body .hh-haz .hh-big em { background: rgba(0,0,0,.18) !important; }
-html body .hh-pager i.on { background: #0f1535 !important; }
+html body .hh-pager i.on { background: #161E2D !important; }
 html.dark body .hh-pager i.on { background: #eef1f7 !important; }
 /* Dec 24, 2026 (Aldo): dashboard cards in construction hazard colors - safety orange into red for
    open hazards, safety orange for today's visit. Nothing open stays green. */
@@ -2233,10 +2233,10 @@ html body .hh-cur .hh-ic { border-color: rgba(42,20,0,.45) !important; } html bo
    orange for today's visit, green when nothing is open). */
 html body .hp-hero { --g: linear-gradient(140deg, #ff8a1f 0%, #f4511e 50%, #d92d20 100%); --c: #e8431f; --t: #fff1ea;
   background: linear-gradient(#fff, #fff) padding-box, var(--g) border-box !important; border: 2.5px solid transparent !important;
-  color: #0f1535 !important; box-shadow: 0 8px 22px rgba(15,21,53,.08) !important; }
+  color: #161E2D !important; box-shadow: 0 8px 22px rgba(15,21,53,.08) !important; }
 html body .hp-hero.hh-cur { --g: linear-gradient(140deg, #ffb020 0%, #ff8a1f 55%, #f4681e 100%); --c: #e8770c; --t: #fff4e3; }
 html body .hp-hero.hh-clear { --g: linear-gradient(140deg, #46b66b 0%, #2f9e55 100%); --c: #248f4a; --t: #e7f6ec; }
-html body .hp-hero .hh-k, html body .hp-hero .hh-sub, html body .hp-hero .hh-sub2, html body .hp-hero .hh-big small { color: #0f1535 !important; }
+html body .hp-hero .hh-k, html body .hp-hero .hh-sub, html body .hp-hero .hh-sub2, html body .hp-hero .hh-big small { color: #161E2D !important; }
 html body .hp-hero .hh-sub, html body .hp-hero .hh-sub2, html body .hp-hero .hh-big small { color: #4a5563 !important; opacity: 1 !important; }
 html body .hp-hero .hh-big b { color: var(--c) !important; }
 html body .hp-hero .hh-ic { border: 0 !important; background: var(--t) !important; } html body .hp-hero .hh-ic svg { stroke: var(--c) !important; }
@@ -2319,6 +2319,62 @@ html body .section-title, html body .st-h, html body .hp-lbl { font-weight: 600 
 html body .st-row b, html body .rp-t b, html body .card b, html body .iv-total b { font-weight: 500 !important; }
 html body .btn, html body .action-bar button { font-weight: 500 !important; }
 html body .ins-t b, html body .iv-box b, html body .hv2-k { font-weight: 500 !important; }
+/* Dec 24, 2026 (Aldo): consistency pass - every screen uses the same look as Home. */
+/* Profile panel matches the app: lavender page, white top bar like other screens, white cards, navy primary button */
+html:not(.dark) body .drawer .dr-panel, html:not(.dark) body .drawer .mg-panel { background: linear-gradient(180deg, #E9EDFC 0%, #F4F6FD 45%, #F8F9FE 100%) !important; }
+html body .drawer .mg-top { background: rgba(255,255,255,.9) !important; border: 1px solid #DFE3F7 !important; color: #161E2D !important; font-weight: 500 !important; box-shadow: none !important; }
+html body .drawer .mg-top .dr-close { color: #161E2D !important; }
+html body .dr-panel .dr-me, html body .drawer .dr-me { background: #fff !important; border: 1px solid #DFE3F7 !important; border-left: 1px solid #DFE3F7 !important; color: #161E2D !important; box-shadow: 0 4px 14px rgba(70,91,157,.06) !important; }
+html body .drawer .dr-me *, html body .drawer .dr-me b { color: #161E2D !important; }
+html body .drawer .dr-me .dr-av, html body .drawer .dr-me i { background: #E9EDFC !important; color: #465B9D !important; }
+html body .drawer .pf-list { background: #fff !important; border-color: #DFE3F7 !important; }
+html body .drawer .pf-row b { font-weight: 500 !important; color: #161E2D !important; } html body .drawer .pf-row svg { stroke: #465B9D !important; }
+html body .drawer .mg-bk, html body .drawer .dr-bk-btn, html body .drawer [class*="mg-bk"] { background: linear-gradient(135deg, #161E2D 0%, #3b4357 100%) !important; color: #fff !important; border: 0 !important; }
+html body .drawer .mg-bk * { color: #fff !important; }
+/* small action pills in lists (Report, Invoice, New visit) */
+html body .rp-go { background: #E9EDFC !important; color: #465B9D !important; font-weight: 500 !important; }
+/* filter chips and segmented buttons: navy when picked, white when not */
+html body .fc, html body .seg button, html body .chip { font-weight: 500; }
+html body .fc[aria-pressed="true"], html body .seg button[aria-pressed="true"] { background: #161E2D !important; color: #fff !important; border-color: #161E2D !important; }
+/* headings everywhere use the same weight */
+html body h2, html body h3, html body .section-title { color: #161E2D; font-weight: 600 !important; }
+html.dark body .drawer .dr-panel, html.dark body .drawer .mg-panel { background: #161E2D !important; }
+html.dark body .drawer .mg-top, html.dark body .drawer .dr-me, html.dark body .drawer .pf-list { background: #1e2738 !important; border-color: #2b3549 !important; color: #EEF1FB !important; }
+html.dark body .drawer .dr-me *, html.dark body .drawer .pf-row b, html.dark body .drawer .mg-top .dr-close { color: #EEF1FB !important; }
+html body .drawer .mg-bk.due, html body .drawer .mg-bk.mg-bk { background: linear-gradient(135deg, #161E2D 0%, #3b4357 100%) !important; color: #fff !important; }
+html body .drawer .mg-prof { background: #fff !important; color: #161E2D !important; border: 1px solid #DFE3F7 !important; box-shadow: 0 4px 14px rgba(70,91,157,.06) !important; }
+html body .drawer .mg-me b, html body .drawer .mg-me span, html body .drawer .mg-me .dr-me-t { color: #161E2D !important; font-weight: 500; }
+html body .drawer .mg-me .dr-av { background: #E9EDFC !important; color: #465B9D !important; }
+html.dark body .drawer .mg-prof, html.dark body .drawer .mg-me { background: #1e2738 !important; border-color: #2b3549 !important; } html.dark body .drawer .mg-me b, html.dark body .drawer .mg-me span { color: #EEF1FB !important; }
+/* Dec 24, 2026 (Aldo): one card style on every page, matching the home tiles.
+   20px corners, solid white, soft lavender border, light shadow. Pills (settings rows, buttons) keep their pill shape. */
+html body .card, html body .card.card, html body .rp-row, html body .iv-box, html body fieldset.group,
+html body .t3, html body .ins-t, html body .sheet-list, html body .drawer .mg-prof, html body .drawer .pf-list,
+html body .quick-sum, html body .tl-entry, html body .hz-list, html body .in-list, html body .pj-link {
+  border-radius: 20px !important; border: 1px solid #DFE3F7 !important; background: #fff !important;
+  box-shadow: 0 4px 14px rgba(70,91,157,.07) !important; }
+html body .pj-link { background: #E9EDFC !important; box-shadow: none !important; }
+html body .st-row { background: #fff !important; border: 1px solid #DFE3F7 !important; box-shadow: 0 4px 14px rgba(70,91,157,.07) !important; }
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]), html body select, html body textarea { border-color: #DFE3F7 !important; }
+html.dark body .card, html.dark body .card.card, html.dark body .rp-row, html.dark body .iv-box, html.dark body fieldset.group,
+html.dark body .t3, html.dark body .ins-t, html.dark body .sheet-list, html.dark body .drawer .mg-prof, html.dark body .drawer .pf-list,
+html.dark body .quick-sum, html.dark body .tl-entry, html.dark body .hz-list, html.dark body .in-list, html.dark body .st-row {
+  background: #1e2738 !important; border-color: #2b3549 !important; box-shadow: none !important; }
+html.dark body .pj-link { background: #232d42 !important; border-color: #2b3549 !important; }
+/* Dec 24, 2026 (Aldo): list rows (projects, visits, open hazards, inspection hazards, talks, training) are each their own card, like Reports. */
+html body #app .card.in-list.in-list, html body #app .card.hz-list.hz-list, html.dark body #app .card.in-list.in-list, html.dark body #app .card.hz-list.hz-list {
+  background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; overflow: visible !important; }
+html body #app .card.in-list.in-list > .in-row.in-row, html body #app .card.in-list.in-list > .in-row.in-row:nth-of-type(n), html body #app .card.hz-list.hz-list > .hz-row.hz-row, html body #app .card.hz-list.hz-list > .hz-row.hz-row:nth-of-type(n), html body #app .card.in-list.in-list > .in-row.in-row:last-child, html body #app .card.hz-list.hz-list > .hz-row.hz-row:last-child {
+  background: #fff !important; background-image: none !important; border: 1px solid #DFE3F7 !important; border-radius: 20px !important;
+  box-shadow: 0 4px 14px rgba(70,91,157,.07) !important; margin: 0 0 10px !important; padding: 14px 16px !important; }
+html body #app .card.in-list.in-list > .in-row.in-row:active, html body #app .card.hz-list.hz-list > .hz-row.hz-row:active { background: #F4F6FD !important; }
+html.dark body #app .card.in-list.in-list > .in-row.in-row, html.dark body #app .card.in-list.in-list > .in-row.in-row:nth-of-type(n), html.dark body #app .card.hz-list.hz-list > .hz-row.hz-row, html.dark body #app .card.hz-list.hz-list > .hz-row.hz-row:nth-of-type(n), html.dark body #app .card.in-list.in-list > .in-row.in-row:last-child, html.dark body #app .card.hz-list.hz-list > .hz-row.hz-row:last-child { background: #1e2738 !important; border-color: #2b3549 !important; box-shadow: none !important; }
+/* Dec 24, 2026: dark mode top bar matches the dark cards (the frosted white bar was showing as a light strip). */
+html.dark body header.bar.bar.bar { background: #1e2738 !important; border-color: #2b3549 !important; box-shadow: none !important; }
+html.dark body header.bar.bar.bar h1, html.dark body header.bar.bar.bar button { color: #EEF1FB !important; }
+html.dark body header.bar.bar.bar svg { stroke: #EEF1FB !important; }
+html.dark body input:not([type=checkbox]):not([type=radio]):not([type=range]), html.dark body select, html.dark body textarea { border-color: #2b3549 !important; }
+html.dark body .rp-go.rp-go { background: #2b3549 !important; color: #C9D1F6 !important; }
 /* Dec 12, 2026: VCORE level of control */
 .ctl-pick { display: flex; flex-direction: column; gap: 8px; }
 .ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
@@ -2328,7 +2384,7 @@ html body .ins-t b, html body .iv-box b, html body .hv2-k { font-weight: 500 !im
 .ctl-pick button[aria-pressed="true"] { background: #161E2D; border-color: #161E2D; color: #fff; }
 .ctl-pick button[aria-pressed="true"] b { background: #465B9D; color: #fff; } .ctl-pick button[aria-pressed="true"] small { color: #c9d1e4; }
 html.dark .ctl-pick button { background: #161b29; border-color: #2a3245; } html.dark .ctl-pick button b { background: #22305a; color: #8fb0ff; }
-html.dark .ctl-pick button[aria-pressed="true"] { background: #1a2547; border-color: #7fa2ff; }
+html.dark .ctl-pick button[aria-pressed="true"] { background: #1a2547; border-color: #C9D1F6; }
 .ctl-line { margin-top: 8px; font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .ctl-tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 3px; border-radius: 999px; background: #E9EDFC; color: #161E2D; font-size: 13.5px; font-weight: 700; }
 .ctl-tag b { min-width: 24px; height: 22px; padding: 0 4px; border-radius: 999px; background: #465B9D; color: #fff; display: grid; place-items: center; font-size: 11.5px; font-family: Georgia, serif; }
@@ -10273,7 +10329,7 @@ function renderSignIn(t) {
   cv.width = Math.round(cssW * ratio); cv.height = Math.round(cssH * ratio);
   const g = cv.getContext('2d');
   g.scale(ratio, ratio);
-  g.lineWidth = 2.6; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#000032';
+  g.lineWidth = 2.6; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#161E2D';
   let drawing = false, hasInk = false, last = null;
   const pos = e => {
     const r = cv.getBoundingClientRect();
