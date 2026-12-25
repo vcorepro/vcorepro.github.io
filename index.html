@@ -2304,6 +2304,42 @@ html.dark body .hp-hero .hh-big em { color: #C9D1F6 !important; } html.dark body
 html body .action-bar .btn.btn-primary.btn-primary, html body .btn.btn-primary.btn-primary, html body button.btn-primary.btn-primary { color: #fff !important; }
 html body .hp-t.hp-main.hp-main b, html body .hp-t.hp-main.hp-main { color: #fff !important; }
 html body .hp-t.hp-main i svg.duo { color: #fff !important; stroke: #fff !important; }
+/* Dec 24, 2026 (Aldo): lighter font weights, like the design he picked - big numbers and titles in
+   Inter Regular/Medium, names in Medium, Semibold only for small labels. Reports are not affected. */
+html body #app b, html body #app strong, html body header.bar b { font-weight: 600; }
+html body header.bar.bar h1 { font-weight: 500 !important; letter-spacing: -.01em; }
+html body .hp-title { font-weight: 500 !important; letter-spacing: -.015em; }
+html body .hp-hero .hh-big b { font-weight: 400 !important; letter-spacing: -.03em; }
+html body .hp-hero .hh-k { font-weight: 500 !important; }
+html body .hp-hero .hh-sub strong { font-weight: 600 !important; }
+html body .hp-hero .hh-n, html body .hp-hero .hh-big em { font-weight: 500 !important; }
+html body .hp-t b, html body .hp-t.hp-main.hp-main b { font-weight: 500 !important; }
+html body .hp-t em { font-weight: 600 !important; }
+html body .section-title, html body .st-h, html body .hp-lbl { font-weight: 600 !important; }
+html body .st-row b, html body .rp-t b, html body .card b, html body .iv-total b { font-weight: 500 !important; }
+html body .btn, html body .action-bar button { font-weight: 500 !important; }
+html body .ins-t b, html body .iv-box b, html body .hv2-k { font-weight: 500 !important; }
+/* Dec 24, 2026 (Aldo): exact palette - Sky Lavender #C9D1F6 page, Cloud White #FFFFFF cards (solid),
+   Horizon Blue #465B9D accents, Midnight Navy #161E2D text and main buttons. New Inspection is a
+   white card like the others. Red/green stay only for hazard status (open/closed). */
+html:not(.dark) body, html:not(.dark) body main, html:not(.dark) body #app { background: #C9D1F6 !important; }
+html body .hp-t, html body .hp-t:not(.hp-main), html body .hp-t.hp-main.hp-main, html body .hp-hero, html body .hp-hero.hh-haz, html body .hp-hero.hh-cur, html body .hp-hero.hh-clear,
+html body .card, html body .st-row, html body .rp-row, html body .iv-box, html body .iv-item, html body header.bar.bar, html body .btn-secondary, html body .action-bar .btn-secondary,
+html body input, html body select, html body textarea, html body .pf-list, html body .st-back, html body .iv-x, html body .iv-chips .chip {
+  background: #FFFFFF !important; border-color: #FFFFFF !important; }
+html body .hp-t, html body .hp-hero, html body .card, html body .st-row, html body .rp-row { box-shadow: 0 6px 18px rgba(22,30,45,.06) !important; }
+html body .hp-t.hp-main.hp-main, html body .hp-t.hp-main.hp-main b { color: #161E2D !important; }
+html body .hp-t i, html body .hp-t.hp-main i { background: #C9D1F6 !important; }
+html body .hp-t i svg.duo, html body .hp-t.hp-main i svg.duo { color: #465B9D !important; stroke: #465B9D !important; }
+html body .hp-t em { background: #C9D1F6 !important; color: #161E2D !important; }
+html body .hp-hero .hh-ic, html body .hp-hero .hh-n, html body .hp-hero .hh-big em { background: #C9D1F6 !important; }
+html body .hp-hero .hh-big em { color: #161E2D !important; }
+html body .hp-hero .hh-go { background: #161E2D !important; }
+html body .btn-primary, html body .btn.btn-primary.btn-primary, html body .action-bar .btn-primary { background: #161E2D !important; color: #FFFFFF !important; }
+html body .hh-pager i { background: #FFFFFF !important; } html body .hh-pager i.on { background: #465B9D !important; }
+html body .hp-title, html body header.bar.bar h1, html body .hp-ic svg { color: #161E2D !important; }
+html body .iv-chips .chip { border-color: #465B9D !important; }
+html body .hp-hero.hh-cur { --c: #465B9D !important; } html body .hh-cur .hh-ic svg { stroke: #465B9D !important; }
 /* Dec 12, 2026: VCORE level of control */
 .ctl-pick { display: flex; flex-direction: column; gap: 8px; }
 .ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
