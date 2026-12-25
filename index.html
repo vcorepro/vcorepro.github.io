@@ -1311,8 +1311,8 @@ body.hv-on { overflow: hidden; }
 .hv-stage { flex: 1; overflow-y: auto; padding: 14px; touch-action: pan-y; }
 .hv-slide.in-r { animation: hvInR .22s ease-out; } .hv-slide.in-l { animation: hvInL .22s ease-out; }
 .hv-slide.bump { animation: hvBump .25s ease; }
-@keyframes hvInR { from { transform: translateX(40%); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes hvInL { from { transform: translateX(-40%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes hvInR { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes hvInL { from { transform: translateX(-100%); } to { transform: none; } }
 @keyframes hvBump { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
 .hv-pic { height: 44vh; max-height: 420px; cursor: default; }   /* Dec 8, 2026 (Aldo): back to the full-size wide photo */
 .hv-card:not(:has(.hv-pic img)) .hv-pic { height: 56px; }
@@ -1457,7 +1457,7 @@ html.dark .hb-st.nh { color: #FFD600 !important; border-color: #FFD600 !importan
 header.bar #backBtn { order: 0 !important; margin-left: -4px !important; margin-right: auto !important; }
 .hv-slide { display: flex; flex-direction: column; gap: 16px; padding-bottom: 40vh; }
 .hv-item.bump { animation: hvBump .25s ease; }
-.hv-item.in-r { animation: hvInR .22s ease-out; } .hv-item.in-l { animation: hvInL .22s ease-out; }
+.hv-item.in-r { animation: hvInR .2s ease-out; } .hv-item.in-l { animation: hvInL .2s ease-out; }
 .hv-stage { overflow-x: hidden; }
 /* Dec 8, 2026: plain lists (no boxes or stripes), search pill, drop-down chips, bottom tab bar */
 .card.in-list > .in-row, .card.in-list > .in-row.alt, .card.in-list > .in-row:nth-of-type(even), .card.in-list > .in-row + .in-row,
@@ -6345,8 +6345,7 @@ function openHazardViewerItems(items, i) {
     const edge = (dx > 0 && hvState.i === 0) || (dx < 0 && hvState.i === hvState.items.length - 1);
     const shown = edge ? dx / 4 : dx;                       // first/last card: only a little give
     card.style.transition = 'none';
-    card.style.transform = 'translateX(' + shown + 'px) rotate(' + (shown / 40) + 'deg)';
-    card.style.opacity = String(Math.max(.4, 1 - Math.abs(shown) / 600));
+    card.style.transform = 'translateX(' + shown + 'px)';   // Dec 24, 2026 (Aldo): flat slide - no tilt, no fade
   }, { passive: true });
   stage.addEventListener('touchend', () => {
     if (x0 === null) return;
@@ -6355,15 +6354,14 @@ function openHazardViewerItems(items, i) {
     const step = dx < 0 ? 1 : -1, j = hvState.i + step;
     const c = card;
     if (Math.abs(dx) > 60 && j >= 0 && j < hvState.items.length) {
-      c.style.transition = 'transform .16s ease-out, opacity .16s';
-      c.style.transform = 'translateX(' + (dx < 0 ? -110 : 110) + '%) rotate(' + (dx < 0 ? -6 : 6) + 'deg)';
-      c.style.opacity = '0';
+      c.style.transition = 'transform .18s ease-out';
+      c.style.transform = 'translateX(' + (dx < 0 ? -105 : 105) + '%)';   // slides straight off, level
       setTimeout(() => {
         c.style.transition = 'none'; c.style.transform = ''; c.style.opacity = '';
         hvScrollTo(j, false);
         const n = stage.querySelector('.hv-item[data-k="' + j + '"]');
         if (n) { n.classList.remove('in-r', 'in-l'); void n.offsetWidth; n.classList.add(step > 0 ? 'in-r' : 'in-l'); }
-      }, 160);
+      }, 180);
     } else {                                                 // not far enough: spring back
       c.style.transition = 'transform .2s ease, opacity .2s';
       c.style.transform = ''; c.style.opacity = '';
