@@ -2700,6 +2700,13 @@ html body #app .hp-hero.nbp .nbp-tag svg { flex: none; }
 html body #app .hp-hero.nbp .nbp-hint { display: inline-flex; align-self: flex-start; align-items: center; gap: 4px; margin-top: 6px; padding: 5px 11px 5px 7px; border-radius: 999px; background: rgba(255,255,255,.92); color: #111827; font-size: 13px; font-weight: 600; }
 html body #app .hp-hero.nbp .nbp-hint svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: nbpHint 1.2s ease-in-out infinite; }
 @keyframes nbpHint { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-4px); } }
+/* Dec 26, 2026 (Aldo): small offline note under "Dashboard" */
+html body #app .hp .hp-proj { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 2px; }
+html body #app .hp .hp-off { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: #4B5563; }
+html body #app .hp .hp-off i { width: 7px; height: 7px; border-radius: 50%; background: #16A34A; display: inline-block; }
+html body #app .hp .hp-off.is-off { color: #92400E; } html body #app .hp .hp-off.is-off i { background: #D97706; }
+html.dark body #app .hp .hp-off { color: #B6BDCB; } html.dark body #app .hp .hp-off i { background: #4ADE80; }
+html.dark body #app .hp .hp-off.is-off { color: #FBBF24; } html.dark body #app .hp .hp-off.is-off i { background: #FBBF24; }
 /* Dec 12, 2026: VCORE level of control */
 .ctl-pick { display: flex; flex-direction: column; gap: 8px; }
 .ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
@@ -5978,6 +5985,18 @@ const HOME_SKYLINE = (function () {
 })();
 
 let quickAfterStart = false;   // Dec 9, 2026: Home's Quick Add Hazard - open Quick Add once the new visit is saved
+/* Dec 26, 2026 (Aldo): offline note on Home. Records are always saved on the phone, so the app
+   works with no signal; this line just says so. Updates when the signal drops or comes back. */
+function updateOfflineNote() {
+  const el = document.getElementById('hpOff');
+  if (!el) return;
+  const off = navigator.onLine === false;
+  el.className = 'hp-off' + (off ? ' is-off' : '');
+  el.innerHTML = '<i></i>' + (off ? 'Offline · saved on this phone' : 'Online');
+}
+window.addEventListener('online', updateOfflineNote);
+window.addEventListener('offline', updateOfflineNote);
+
 /* Dec 26, 2026 (Aldo): one-time swipe hint for the Home hazard cards. The first time Home shows more
    than one open hazard, the first card says "Swipe left for the next hazard" and the cards slide a
    little to the left and back so you can see they move. After the first swipe the hint is gone for
@@ -6147,7 +6166,10 @@ function renderHome() {
       '<button type="button" class="hp-ic hp-gear" id="htMore" aria-label="Settings and more">' + (backupDue() ? '<i class="mb-dot" title="Backup due"></i>' : '') +
         I('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>') + '</button>' +
       /* Dec 26, 2026 (Aldo): "Current Project" header (today's visit, else the most recent one); gear in a box at the right. */
-      '<div class="hp-proj"><b class="hp-dash">Dashboard</b></div>' +   // Dec 26, 2026 (Aldo): "Dashboard" title on the left
+      '<div class="hp-proj"><b class="hp-dash">Dashboard</b>' +
+        /* Dec 26, 2026 (Aldo): small offline note under the title. Online: "Online" (the app
+           and your records are on this phone). No signal: "Offline · saved on this phone". */
+        '<span class="hp-off" id="hpOff"></span></div>' +   // Dec 26, 2026 (Aldo): "Dashboard" title on the left
     '</div>' +
     /* Dec 24, 2026 (Aldo): swipeable dashboard cards. Swipe left for the next open hazard (oldest first).
        A hazard drops off as soon as it is closed (abated). During a visit, the first card is today's
@@ -6296,7 +6318,8 @@ function renderHome() {
   app.querySelectorAll('[data-soon]').forEach(b => b.onclick = () => showToast('Coming soon'));
   const track = app.querySelector('.hh-track');
   if (track) showPhotos(track);   // Dec 26, 2026 (Aldo): hazard photos as the Home card background
-  if (track) setupSwipeHint(track);   // Dec 26, 2026 (Aldo): one-time swipe hint and nudge
+  if (track) setupSwipeHint(track);
+  updateOfflineNote();   // Dec 26, 2026 (Aldo)   // Dec 26, 2026 (Aldo): one-time swipe hint and nudge
   fitSiteTools();   // Dec 26, 2026 (Aldo): stretch the Site Tools boxes to fill the screen down to the New Inspection bar
 }
 
