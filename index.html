@@ -2697,6 +2697,9 @@ html body #app .hp-hero.nbp .nbp-cnt { position: absolute; top: 14px; right: 12p
 /* Dec 26, 2026 (Aldo): wider peek of the next card so the swipe is easy to spot */
 html body #app .hp-hero.nbp .nbp-tag { max-width: calc(100% - 96px); line-height: 1.25; }
 html body #app .hp-hero.nbp .nbp-tag svg { flex: none; }
+html body #app .hp-hero.nbp .nbp-hint { display: inline-flex; align-self: flex-start; align-items: center; gap: 4px; margin-top: 6px; padding: 5px 11px 5px 7px; border-radius: 999px; background: rgba(255,255,255,.92); color: #111827; font-size: 13px; font-weight: 600; }
+html body #app .hp-hero.nbp .nbp-hint svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: nbpHint 1.2s ease-in-out infinite; }
+@keyframes nbpHint { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-4px); } }
 /* Dec 12, 2026: VCORE level of control */
 .ctl-pick { display: flex; flex-direction: column; gap: 8px; }
 .ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
@@ -5975,6 +5978,34 @@ const HOME_SKYLINE = (function () {
 })();
 
 let quickAfterStart = false;   // Dec 9, 2026: Home's Quick Add Hazard - open Quick Add once the new visit is saved
+/* Dec 26, 2026 (Aldo): one-time swipe hint for the Home hazard cards. The first time Home shows more
+   than one open hazard, the first card says "Swipe left for the next hazard" and the cards slide a
+   little to the left and back so you can see they move. After the first swipe the hint is gone for
+   good on this phone (saved in vcore.swipeHint.v1). The "1 of 3" counter stays as the reminder. */
+function swipeHintDone() { try { return localStorage.getItem('vcore.swipeHint.v1') === '1'; } catch (e) { return true; } }
+function setupSwipeHint(track) {
+  const hint = track.querySelector('.nbp-hint');
+  if (!hint) return;
+  const done = () => {
+    try { localStorage.setItem('vcore.swipeHint.v1', '1'); } catch (e) {}
+    track.querySelectorAll('.nbp-hint').forEach(el => el.remove());
+    track.removeEventListener('scroll', onScroll);
+  };
+  const onScroll = () => { if (track.scrollLeft > 40 && !track.dataset.nudging) done(); };
+  track.addEventListener('scroll', onScroll, { passive: true });
+  // Nudge: slide 70px left, then back, once, shortly after Home opens
+  setTimeout(() => {
+    if (!document.body.contains(track) || track.scrollLeft > 0) return;
+    track.dataset.nudging = '1';
+    track.style.scrollSnapType = 'none';
+    track.scrollTo({ left: 70, behavior: 'smooth' });
+    setTimeout(() => {
+      track.scrollTo({ left: 0, behavior: 'smooth' });
+      setTimeout(() => { track.style.scrollSnapType = ''; delete track.dataset.nudging; }, 500);
+    }, 550);
+  }, 900);
+}
+
 /* Dec 26, 2026 (Aldo): Site Tools boxes grow taller so the grid fills the empty space between
    the last row and the sticky New Inspection bar. Measured in JavaScript because phone screens
    differ in height. Boxes never shrink below their normal size, so short screens still scroll. */
@@ -6169,7 +6200,10 @@ function renderHome() {
             (openList.length > 1 ? '<span class="nbp-cnt">' + (k + 1) + ' of ' + openList.length + '</span>' : '') +
             '<span class="nbp-txt"><span class="nbp-t">' + esc(title) + '</span>' +
               '<span class="nbp-s">' + (h.standard ? '<b>' + esc(h.standard) + '</b> · ' : '') +
-              esc([h.location || i.company, d + ' day' + (d === 1 ? '' : 's') + ' open'].filter(Boolean).join(' · ')) + '</span></span>' +
+              esc([h.location || i.company, d + ' day' + (d === 1 ? '' : 's') + ' open'].filter(Boolean).join(' · ')) + '</span>' +
+              /* Dec 26, 2026 (Aldo): one-time hint on the first hazard card, until the first swipe */
+              (k === 0 && openList.length > 1 && !swipeHintDone() ? '<span class="nbp-hint">' + I('<path d="M15 6l-6 6 6 6"/>') + 'Swipe left for the next hazard</span>' : '') +
+              '</span>' +
           '</span>' +
           foot(openList.length) + '</div>');
       });
@@ -6262,6 +6296,7 @@ function renderHome() {
   app.querySelectorAll('[data-soon]').forEach(b => b.onclick = () => showToast('Coming soon'));
   const track = app.querySelector('.hh-track');
   if (track) showPhotos(track);   // Dec 26, 2026 (Aldo): hazard photos as the Home card background
+  if (track) setupSwipeHint(track);   // Dec 26, 2026 (Aldo): one-time swipe hint and nudge
   fitSiteTools();   // Dec 26, 2026 (Aldo): stretch the Site Tools boxes to fill the screen down to the New Inspection bar
 }
 
