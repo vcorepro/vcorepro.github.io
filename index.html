@@ -2405,6 +2405,208 @@ html.dark body #app .rh-row { color: #EEF1FB; border-top-color: #2b3549; }
 html.dark body #app .rh-row:active { background: #232d42; }
 html.dark body #app .rh-t b { color: #EEF1FB; } html.dark body #app .rh-t small { color: #9AA3B5; }
 html.dark body #app .rh-n { background: #2b3549; color: #C9D1F6; }
+/* Dec 26, 2026 (Aldo): "Needs Attention" dashboard card and tile count lines, from his design. */
+html body #app .hp-hero.na.na { display: flex !important; flex-direction: column; align-items: stretch; text-align: left; gap: 0; padding: 16px 18px 12px !important; min-height: 0 !important; }
+html body #app .hp-hero.na .na-lab { font-size: 14px; font-weight: 500; color: #3b4357; }
+html body #app .hp-hero.na .na-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+html body #app .hp-hero.na .na-ic { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none; position: static !important; }
+html body #app .hp-hero.na .na-ic svg { width: 20px; height: 20px; stroke: #C2554F; fill: none; stroke-width: 2; }
+html body #app .hp-hero.na .na-ic.b svg { stroke: #465B9D; } html body #app .hp-hero.na .na-ic.g svg { stroke: #1B7A43; }
+html body #app .hp-hero.na .na-chip { font-size: 13px; font-weight: 500; background: #fff; border-radius: 999px; padding: 4px 11px; }
+html body #app .hp-hero.na .na-chip.r { color: #A8433E; } html body #app .hp-hero.na .na-chip.a { color: #8A5A12; }
+html body #app .hp-hero.na .na-chip.b { color: #465B9D; } html body #app .hp-hero.na .na-chip.g { color: #1B7A43; }
+html body #app .hp-hero.na .na-link { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: #161E2D; }
+html body #app .hp-hero.na .na-link svg { width: 15px; height: 15px; stroke: #161E2D; fill: none; stroke-width: 2; }
+html body #app .hp-hero.na .na-t { font-size: 18px; font-weight: 500; color: #161E2D; margin-top: 12px; }
+html body #app .hp-hero.na .na-big { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+html body #app .hp-hero.na .na-big b { font-size: 44px; font-weight: 300; line-height: 1.05; color: #161E2D; }
+html body #app .hp-hero.na .na-big small { font-size: 15px; font-weight: 500; color: #3b4357; }
+html body #app .hp-hero.na .na-big em { font-style: normal; font-size: 12.5px; color: #3b4357; background: rgba(255,255,255,.85); border-radius: 999px; padding: 3px 10px; margin-left: 4px; }
+html body #app .hp-hero.na .na-sub { font-size: 14px; font-weight: 500; color: #3b4357; margin-top: 4px; }
+html body #app .hp-hero.na .na-foot { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(70,91,157,.18); font-size: 14px; font-weight: 500; color: #161E2D; min-height: 32px; }
+html body #app .hp-hero.na .na-foot i { font-style: normal; font-size: 12px; font-weight: 600; background: #fff; border-radius: 999px; padding: 1px 8px; color: #161E2D; }
+html body #app .hp-hero.na .na-foot svg { width: 16px; height: 16px; stroke: #3b4357; fill: none; stroke-width: 2; margin-left: auto; }
+html body #app .hp-hero.na .hh-go, html body #app .hp-hero.na .hh-n { display: none !important; }
+html body #app .hp-t .hp-sub { display: block; font-size: 13px; font-weight: 400; color: #5B6478; margin-top: 2px; text-align: left; }
+html body #app .hp-t.hp-main .hp-sub { color: rgba(255,255,255,.85); }
+html.dark body #app .hp-hero.na .na-lab, html.dark body #app .hp-hero.na .na-sub, html.dark body #app .hp-hero.na .na-big small { color: #C9D1F6; }
+html.dark body #app .hp-hero.na .na-t, html.dark body #app .hp-hero.na .na-big b, html.dark body #app .hp-hero.na .na-link, html.dark body #app .hp-hero.na .na-foot { color: #EEF1FB; }
+html.dark body #app .hp-hero.na .na-link svg, html.dark body #app .hp-hero.na .na-foot svg { stroke: #EEF1FB; }
+html.dark body #app .hp-hero.na .na-ic, html.dark body #app .hp-hero.na .na-chip, html.dark body #app .hp-hero.na .na-foot i, html.dark body #app .hp-hero.na .na-big em { background: #3D4764; color: #EEF1FB; }
+html.dark body #app .hp-hero.na .na-chip.r { color: #FFB4AE; } html.dark body #app .hp-hero.na .na-chip.a { color: #F5C866; } html.dark body #app .hp-hero.na .na-chip.g { color: #8FE0B0; } html.dark body #app .hp-hero.na .na-chip.b { color: #C9D1F6; }
+html.dark body #app .hp-hero.na .na-ic svg { stroke: #FFB4AE; } html.dark body #app .hp-hero.na .na-foot { border-top-color: rgba(201,209,246,.2); }
+html.dark body #app .hp-t .hp-sub { color: #9AA3B5; }
+/* Dec 26, 2026 (Aldo): shorter tiles like his design - icon, then the name right under it, then the count line. */
+html body #app .hp-grid .hp-t.hp-t { min-height: 104px !important; height: auto !important; padding: 12px 14px 12px !important; display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: flex-start !important; gap: 0 !important; }
+html body #app .hp-grid .hp-t.hp-t > i { flex: none !important; width: 38px !important; height: 38px !important; min-height: 38px !important; border-radius: 12px !important; margin: 0 0 10px !important; position: static !important; }
+html body #app .hp-grid .hp-t.hp-t > i svg { width: 21px !important; height: 21px !important; }
+html body #app .hp-grid .hp-t.hp-t > b { font-size: 16.5px !important; margin: 0 !important; position: static !important; line-height: 1.2 !important; }
+html body #app .hp-grid .hp-t.hp-t .hp-sub { font-size: 13px !important; margin-top: 3px !important; }
+/* Dec 26, 2026 (Aldo): Home format from his design - Current Project header, banner card, Inspection Tools heading.
+   Colors stay VCORE's soft palette. */
+html body #app .hp-top.hp-top2 { display: flex !important; flex-direction: row-reverse !important; align-items: center !important; justify-content: space-between !important; gap: 12px; padding-bottom: 12px !important; border-bottom: 1px solid #DFE3F7; margin-bottom: 4px; }
+html body #app .hp-top2 .hp-gear { position: relative !important; left: auto !important; right: auto !important; top: auto !important; width: 46px !important; height: 46px !important; border-radius: 14px !important; background: #fff !important; border: 1px solid #DFE3F7 !important; display: grid !important; place-items: center; flex: none; }
+html body #app .hp-proj { flex: 1; min-width: 0; text-align: left; }
+html body #app .hp-proj small { display: block; font-size: 13px; font-weight: 500; color: #5B6478; }
+html body #app .hp-proj b { display: block; font-size: 19px; font-weight: 600; color: #161E2D; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body #app .hp-hero.nb.nb { padding: 0 !important; overflow: hidden; background: #fff !important; border: 1px solid #DFE3F7 !important; box-shadow: 0 4px 14px rgba(70,91,157,.08) !important; cursor: pointer; }
+html body #app .hp-hero.nb .nb-band { display: flex; align-items: center; gap: 10px; padding: 12px 16px; font-size: 15px; }
+html body #app .hp-hero.nb .nb-band svg { width: 20px; height: 20px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+html body #app .hp-hero.nb .nb-band b { font-weight: 600; }
+html body #app .hp-hero.nb .nb-band em { margin-left: auto; font-style: normal; font-size: 13px; font-weight: 500; background: #fff; border-radius: 999px; padding: 3px 11px; }
+html body #app .hp-hero.nb .nb-band.r { background: #FBE9E8; color: #A8433E; } html body #app .hp-hero.nb .nb-band.r svg { stroke: #A8433E; }
+html body #app .hp-hero.nb .nb-band.b { background: linear-gradient(135deg, #E3E8FC, #C9D1F6); color: #465B9D; } html body #app .hp-hero.nb .nb-band.b svg { stroke: #465B9D; }
+html body #app .hp-hero.nb .nb-band.g { background: #E3F2EA; color: #1B7A43; } html body #app .hp-hero.nb .nb-band.g svg { stroke: #1B7A43; }
+html body #app .hp-hero.nb .nb-body { display: flex; flex-direction: column; padding: 14px 16px 14px; }
+html body #app .hp-hero.nb .nb-t { font-size: 22px; font-weight: 600; color: #161E2D; line-height: 1.2; }
+html body #app .hp-hero.nb .nb-sub { font-size: 15px; color: #5B6478; margin-top: 4px; }
+html body #app .hp-hero.nb .nb-btn { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; height: 48px; padding: 0 16px; border-radius: 14px; background: linear-gradient(135deg, #161E2D, #3b4357); color: #fff; font-size: 16px; font-weight: 500; }
+html body #app .hp-hero.nb .nb-btn svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; }
+html body #app .hp-hero.nb .na-foot { margin: 0 !important; padding: 12px 16px !important; border-top: 1px solid #DFE3F7 !important; color: #465B9D !important; }
+html body #app .hp-hero.nb .na-foot i { background: #E9EDFC !important; color: #465B9D !important; }
+html body #app .hp-hero.nb .na-foot svg { stroke: #465B9D !important; }
+html body #app .hp-sec { font-size: 16px; font-weight: 600; color: #161E2D; margin: 16px 2px 8px; text-align: left; }
+html.dark body #app .hp-top.hp-top2 { border-bottom-color: #2b3549; }
+html.dark body #app .hp-top2 .hp-gear { background: #1e2738 !important; border-color: #2b3549 !important; }
+html.dark body #app .hp-proj small { color: #9AA3B5; } html.dark body #app .hp-proj b, html.dark body #app .hp-sec { color: #EEF1FB; }
+html.dark body #app .hp-hero.nb.nb { background: #1e2738 !important; border-color: #2b3549 !important; box-shadow: none !important; }
+html.dark body #app .hp-hero.nb .nb-t { color: #EEF1FB; } html.dark body #app .hp-hero.nb .nb-sub { color: #9AA3B5; }
+html.dark body #app .hp-hero.nb .nb-band.r { background: #3a2530; color: #FFB4AE; } html.dark body #app .hp-hero.nb .nb-band.r svg { stroke: #FFB4AE; }
+html.dark body #app .hp-hero.nb .nb-band.b { background: #2b3654; color: #C9D1F6; } html.dark body #app .hp-hero.nb .nb-band.b svg { stroke: #C9D1F6; }
+html.dark body #app .hp-hero.nb .nb-band.g { background: #1f3a2c; color: #8FE0B0; } html.dark body #app .hp-hero.nb .nb-band.g svg { stroke: #8FE0B0; }
+html.dark body #app .hp-hero.nb .nb-band em { background: #161E2D; }
+html.dark body #app .hp-hero.nb .nb-btn { background: linear-gradient(135deg, #5A6CAE, #465B9D); }
+html.dark body #app .hp-hero.nb .na-foot { border-top-color: #2b3549 !important; color: #9AAAE6 !important; } html.dark body #app .hp-hero.nb .na-foot i { background: #2b3549 !important; color: #C9D1F6 !important; } html.dark body #app .hp-hero.nb .na-foot svg { stroke: #9AAAE6 !important; }
+html body #app .hp .hp-top.hp-top2 { padding: 14px 0 12px !important; margin-top: 0 !important; height: auto !important; min-height: 0 !important; }
+html body #app .hp .hp-top2 .hp-gear.hp-gear { transform: none !important; margin: 0 !important; }
+html body #app .hp .hp-sec.hp-sec { display: block !important; width: 100% !important; text-align: left !important; }
+/* Dec 26, 2026 (Aldo): New Inspection bar + Site Tools list on Home. */
+html body #app .hp-newbar { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 14px; padding: 12px 16px; min-height: 64px; border: 0; border-radius: 18px; background: linear-gradient(135deg, #5A6CAE 0%, #465B9D 100%); color: #fff; font: inherit; text-align: left; box-shadow: 0 8px 20px rgba(70,91,157,.28); cursor: pointer; }
+html body #app .hp-newbar .nbx { width: 40px; height: 40px; border-radius: 12px; background: #fff; display: grid; place-items: center; flex: none; }
+html body #app .hp-newbar .nbx svg { width: 22px; height: 22px; stroke: #465B9D; fill: none; stroke-width: 2.4; stroke-linecap: round; }
+html body #app .hp-newbar b { flex: 1; font-size: 18px; font-weight: 600; color: #fff; }
+html body #app .hp-newbar > svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2.2; }
+html body #app .hp-newbar:active { filter: brightness(.95); }
+html body #app .hp-list { display: flex; flex-direction: column; gap: 10px; }
+html body #app .hp-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 10px 16px; background: #fff; border: 1px solid #DFE3F7; border-radius: 18px; box-shadow: 0 4px 14px rgba(70,91,157,.07); font: inherit; text-align: left; color: #161E2D; cursor: pointer; }
+html body #app .hp-row:active { background: #F4F6FD; }
+html body #app .hp-row .hr-ic { width: 38px; height: 38px; border-radius: 12px; background: #E9EDFC; display: grid; place-items: center; flex: none; }
+html body #app .hp-row .hr-ic svg { width: 21px; height: 21px; stroke: #465B9D; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+html body #app .hp-row .hr-t { flex: 1; min-width: 0; }
+html body #app .hp-row .hr-t b { display: block; font-size: 17px; font-weight: 600; color: #161E2D; }
+html body #app .hp-row .hr-t small { display: block; font-size: 13.5px; color: #5B6478; margin-top: 1px; }
+html body #app .hp-row > svg { width: 18px; height: 18px; stroke: #5B6478; fill: none; stroke-width: 2; flex: none; }
+html.dark body #app .hp-row { background: #1e2738; border-color: #2b3549; box-shadow: none; color: #EEF1FB; }
+html.dark body #app .hp-row:active { background: #232d42; }
+html.dark body #app .hp-row .hr-ic { background: #2b3549; } html.dark body #app .hp-row .hr-ic svg { stroke: #C9D1F6; }
+html.dark body #app .hp-row .hr-t b { color: #EEF1FB; } html.dark body #app .hp-row .hr-t small { color: #9AA3B5; } html.dark body #app .hp-row > svg { stroke: #9AA3B5; }
+html.dark body #app .hp-newbar { box-shadow: none; }
+/* Dec 26, 2026 (Aldo): "Field Queue" card format - heading with today's date, priority tag (no banner), outlined View Issue button. */
+html body #app .hp-fq { display: flex; align-items: baseline; justify-content: space-between; margin: 14px 2px 8px; }
+html body #app .hp-fq b { font-size: 18px; font-weight: 600; color: #161E2D; }
+html body #app .hp-fq span { font-size: 14px; font-weight: 500; color: #5B6478; }
+html body #app .hp-hero.nb .nb-tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; margin: 16px 16px 0; padding: 5px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 600; }
+html body #app .hp-hero.nb .nb-tag svg { width: 16px; height: 16px; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+html body #app .hp-hero.nb .nb-tag.r { background: #FBE9E8; color: #A8433E; } html body #app .hp-hero.nb .nb-tag.r svg { stroke: #A8433E; }
+html body #app .hp-hero.nb .nb-tag.a { background: #FCF1DF; color: #8A5A12; } html body #app .hp-hero.nb .nb-tag.a svg { stroke: #8A5A12; }
+html body #app .hp-hero.nb .nb-tag.b { background: #E9EDFC; color: #465B9D; } html body #app .hp-hero.nb .nb-tag.b svg { stroke: #465B9D; }
+html body #app .hp-hero.nb .nb-tag.g { background: #E3F2EA; color: #1B7A43; } html body #app .hp-hero.nb .nb-tag.g svg { stroke: #1B7A43; }
+html body #app .hp-hero.nb .nb-body { padding-top: 10px !important; }
+html body #app .hp-hero.nb .nb-btn { background: #fff !important; color: #161E2D !important; border: 1.5px solid #161E2D; }
+html body #app .hp-hero.nb .nb-btn svg { stroke: #161E2D !important; }
+html.dark body #app .hp-fq b { color: #EEF1FB; } html.dark body #app .hp-fq span { color: #9AA3B5; }
+html.dark body #app .hp-hero.nb .nb-tag.r { background: #3a2530; color: #FFB4AE; } html.dark body #app .hp-hero.nb .nb-tag.r svg { stroke: #FFB4AE; }
+html.dark body #app .hp-hero.nb .nb-tag.a { background: #3d3020; color: #F5C866; } html.dark body #app .hp-hero.nb .nb-tag.a svg { stroke: #F5C866; }
+html.dark body #app .hp-hero.nb .nb-tag.b { background: #2b3654; color: #C9D1F6; } html.dark body #app .hp-hero.nb .nb-tag.b svg { stroke: #C9D1F6; }
+html.dark body #app .hp-hero.nb .nb-tag.g { background: #1f3a2c; color: #8FE0B0; } html.dark body #app .hp-hero.nb .nb-tag.g svg { stroke: #8FE0B0; }
+html.dark body #app .hp-hero.nb .nb-btn { background: transparent !important; color: #EEF1FB !important; border-color: #C9D1F6; }
+html.dark body #app .hp-hero.nb .nb-btn svg { stroke: #EEF1FB !important; }
+/* Dec 26, 2026: full-width rows, heading spread apart, and tighter spacing so Home fits one screen. */
+html body #app .hp .hp-fq.hp-fq { display: flex !important; width: 100% !important; justify-content: space-between !important; text-align: left !important; margin: 10px 2px 8px !important; }
+html body #app .hp .hp-list.hp-list { width: 100% !important; align-self: stretch !important; gap: 8px !important; }
+html body #app .hp .hp-list .hp-row.hp-row { width: 100% !important; min-height: 54px !important; padding: 8px 14px !important; }
+html body #app .hp .hp-list .hp-row .hr-ic { width: 34px !important; height: 34px !important; }
+html body #app .hp .hp-newbar.hp-newbar { width: 100% !important; margin-top: 12px !important; min-height: 58px !important; padding: 9px 16px !important; }
+html body #app .hp .hp-sec.hp-sec { margin: 12px 2px 6px !important; }
+html body #app .hp .hp-top.hp-top2 { padding: 10px 0 10px !important; }
+html body #app .hp-hero.nb .nb-tag { margin-top: 14px !important; }
+html body #app .hp-hero.nb .nb-body { padding: 8px 16px 12px !important; }
+html body #app .hp-hero.nb .nb-btn { margin-top: 10px !important; height: 44px !important; }
+html body #app .hp-hero.nb .na-foot { padding: 9px 16px !important; min-height: 0 !important; }
+html body #app .hp .hp-list.hp-list { gap: 6px !important; }
+html body #app .hp .hp-list .hp-row.hp-row { min-height: 50px !important; padding: 6px 14px !important; }
+html body #app .hp .hp-newbar.hp-newbar { min-height: 54px !important; padding: 7px 16px !important; margin-top: 10px !important; }
+html body #app .hp .hp-newbar .nbx { width: 36px !important; height: 36px !important; }
+html body #app .hp .hp-fq.hp-fq { margin: 8px 2px 6px !important; }
+html body #app .hp .hp-sec.hp-sec { margin: 10px 2px 6px !important; }
+html body #app .hp-hero.nb .nb-t { font-size: 21px !important; }
+html body #app .hp-hero.nb .nb-tag { margin-top: 12px !important; }
+html body #app .hp-hero.nb .nb-btn { height: 42px !important; }
+/* Dec 26, 2026 (Aldo): Site Tools as small boxes, three per row. */
+html body #app .hp .hp-list.hp-g3 { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
+html body #app .hp .hp-g3 .hp-row.hp-row { flex-direction: column !important; align-items: flex-start !important; justify-content: flex-start !important; gap: 8px !important; min-height: 104px !important; padding: 12px 12px !important; border-radius: 18px !important; }
+html body #app .hp .hp-g3 .hp-row .hr-ic { width: 38px !important; height: 38px !important; }
+html body #app .hp .hp-g3 .hp-row .hr-t b { font-size: 15px !important; line-height: 1.2 !important; }
+html body #app .hp .hp-g3 .hp-row .hr-t small { font-size: 12.5px !important; }
+html body #app .hp .hp-g3 .hp-row.hp-new3 { background: linear-gradient(145deg, #5A6CAE, #465B9D) !important; border-color: #465B9D !important; box-shadow: 0 8px 20px rgba(70,91,157,.28) !important; }
+html body #app .hp .hp-g3 .hp-new3 .hr-ic { background: #fff !important; }
+html body #app .hp .hp-g3 .hp-new3 .hr-ic svg { stroke: #465B9D !important; stroke-width: 2.4 !important; }
+html body #app .hp .hp-g3 .hp-new3 .hr-t b { color: #fff !important; }
+html.dark body #app .hp .hp-g3 .hp-row.hp-new3 { box-shadow: none !important; }
+/* Dec 26, 2026 (Aldo): Home styled exactly like his "Sticky Bottom Thumb-Zone" design - same colors.
+   (Home only; other screens keep the VCORE palette for now.) */
+html:not(.dark) body.home-v2, html:not(.dark) body.home-v2 #app { background: #F7F8FA !important; background-image: none !important; }
+html body #app .hp .hp-top.hp-top2 { border-bottom: 0 !important; padding: 12px 0 4px !important; }
+html body #app .hp .hp-dash { font-size: 24px !important; font-weight: 700 !important; color: #111827 !important; }
+html body #app .hp .hp-top2 .hp-gear.hp-gear { width: 42px !important; height: 42px !important; border-radius: 12px !important; background: #fff !important; border: 1px solid #E5E7EB !important; box-shadow: 0 1px 2px rgba(17,24,39,.06) !important; }
+html body #app .hp .hp-top2 .hp-gear svg { stroke: #374151 !important; }
+html body #app .hp .hp-top2 .hp-gear .mb-dot { background: #F59E0B !important; }
+html body #app .hp .hp-fq b { font-size: 17px !important; color: #111827 !important; } html body #app .hp .hp-fq span { color: #6B7280 !important; font-size: 13.5px !important; }
+html body #app .hp-hero.nb.nb { background: #fff !important; border: 1px solid #E5E7EB !important; border-radius: 16px !important; box-shadow: 0 2px 8px rgba(17,24,39,.06) !important; }
+html body #app .hp-hero.nb .nb-tag.r { background: #FDE2E2 !important; color: #B91C1C !important; border-radius: 8px !important; padding: 4px 10px !important; font-weight: 500 !important; }
+html body #app .hp-hero.nb .nb-tag.r svg { stroke: #B91C1C !important; }
+html body #app .hp-hero.nb .nb-tag.a { background: #FEF3C7 !important; color: #92400E !important; border-radius: 8px !important; }
+html body #app .hp-hero.nb .nb-t { color: #111827 !important; font-weight: 700 !important; font-size: 21px !important; }
+html body #app .hp-hero.nb .nb-sub { color: #6B7280 !important; font-size: 14.5px !important; }
+html body #app .hp-hero.nb .nb-btn { background: #111827 !important; color: #fff !important; border: 0 !important; border-radius: 10px !important; justify-content: center !important; gap: 8px; font-weight: 600 !important; height: 46px !important; }
+html body #app .hp-hero.nb .nb-btn svg { stroke: #fff !important; }
+html body #app .hp-hero.nb .na-foot { color: #2563EB !important; border-top-color: #E5E7EB !important; font-size: 14px !important; }
+html body #app .hp-hero.nb .na-foot i { background: #E0E7FF !important; color: #1D4ED8 !important; }
+html body #app .hp-hero.nb .na-foot svg { stroke: #6B7280 !important; }
+html body #app .hp .hp-sec.hp-sec { font-size: 17px !important; color: #111827 !important; margin: 18px 2px 10px !important; }
+html body #app .hp .hp-list.hp-g2 { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; width: 100% !important; }
+html body #app .hp .hp-g2 .hp-row.hp-row { flex-direction: row !important; align-items: center !important; gap: 12px !important; min-height: 64px !important; padding: 10px 12px !important; background: #fff !important; border: 1px solid #E5E7EB !important; border-radius: 12px !important; box-shadow: 0 1px 2px rgba(17,24,39,.05) !important; }
+html body #app .hp .hp-g2 .hp-row .hr-ic { width: 40px !important; height: 40px !important; border-radius: 10px !important; }
+html body #app .hp .hp-g2 .hp-row .hr-ic svg { width: 21px !important; height: 21px !important; stroke-width: 1.8 !important; }
+html body #app .hp .hp-g2 .c-blue .hr-ic { background: #DBEAFE !important; } html body #app .hp .hp-g2 .c-blue .hr-ic svg { stroke: #2563EB !important; }
+html body #app .hp .hp-g2 .c-violet .hr-ic { background: #EDE9FE !important; } html body #app .hp .hp-g2 .c-violet .hr-ic svg { stroke: #7C3AED !important; }
+html body #app .hp .hp-g2 .c-teal .hr-ic { background: #CCFBF1 !important; } html body #app .hp .hp-g2 .c-teal .hr-ic svg { stroke: #0D9488 !important; }
+html body #app .hp .hp-g2 .c-gray .hr-ic { background: #F3F4F6 !important; } html body #app .hp .hp-g2 .c-gray .hr-ic svg { stroke: #4B5563 !important; }
+html body #app .hp .hp-g2 .hp-row .hr-t b { font-size: 15px !important; font-weight: 600 !important; color: #111827 !important; line-height: 1.2 !important; }
+html body #app .hp .hp-g2 .hp-row .hr-t small { font-size: 12.5px !important; color: #6B7280 !important; }
+body.home-v2 .action-bar { background: #fff !important; border-top: 1px solid #E5E7EB !important; box-shadow: none !important; }
+body.home-v2 .action-bar .btn.hp-ni.hp-ni { background: #2563EB !important; color: #fff !important; border: 0 !important; border-radius: 12px !important; font-weight: 600 !important; width: 100% !important; box-shadow: 0 4px 12px rgba(37,99,235,.25) !important; }
+/* dark (his Variation 2 colors) */
+html.dark body.home-v2, html.dark body.home-v2 #app { background: #0F1626 !important; background-image: none !important; }
+html.dark body #app .hp .hp-dash, html.dark body #app .hp .hp-fq b, html.dark body #app .hp .hp-sec.hp-sec { color: #F3F4F6 !important; }
+html.dark body #app .hp .hp-top2 .hp-gear.hp-gear { background: #182133 !important; border-color: #2A3447 !important; } html.dark body #app .hp .hp-top2 .hp-gear svg { stroke: #E5E7EB !important; }
+html.dark body #app .hp-hero.nb.nb { background: #182133 !important; border-color: #2A3447 !important; box-shadow: none !important; }
+html.dark body #app .hp-hero.nb .nb-t { color: #F3F4F6 !important; } html.dark body #app .hp-hero.nb .nb-sub, html.dark body #app .hp .hp-fq span { color: #9CA3AF !important; }
+html.dark body #app .hp-hero.nb .nb-tag.r { background: #3B1C22 !important; color: #F87171 !important; } html.dark body #app .hp-hero.nb .nb-tag.r svg { stroke: #F87171 !important; }
+html.dark body #app .hp-hero.nb .nb-btn { background: #2563EB !important; }
+html.dark body #app .hp-hero.nb .na-foot { color: #60A5FA !important; border-top-color: #2A3447 !important; } html.dark body #app .hp-hero.nb .na-foot i { background: #1E3A8A !important; color: #BFDBFE !important; }
+html.dark body #app .hp .hp-g2 .hp-row.hp-row { background: #182133 !important; border-color: #2A3447 !important; box-shadow: none !important; }
+html.dark body #app .hp .hp-g2 .hp-row .hr-t b { color: #F3F4F6 !important; } html.dark body #app .hp .hp-g2 .hp-row .hr-t small { color: #9CA3AF !important; }
+html.dark body #app .hp .hp-g2 .c-blue .hr-ic { background: #1E3A5F !important; } html.dark body #app .hp .hp-g2 .c-blue .hr-ic svg { stroke: #60A5FA !important; }
+html.dark body #app .hp .hp-g2 .c-violet .hr-ic { background: #33285A !important; } html.dark body #app .hp .hp-g2 .c-violet .hr-ic svg { stroke: #A78BFA !important; }
+html.dark body #app .hp .hp-g2 .c-teal .hr-ic { background: #134E4A !important; } html.dark body #app .hp .hp-g2 .c-teal .hr-ic svg { stroke: #2DD4BF !important; }
+html.dark body #app .hp .hp-g2 .c-gray .hr-ic { background: #2A3447 !important; } html.dark body #app .hp .hp-g2 .c-gray .hr-ic svg { stroke: #D1D5DB !important; }
+html.dark body.home-v2 .action-bar { background: #0F1626 !important; border-top-color: #2A3447 !important; }
+/* Dec 26, 2026 (Aldo): taller Site Tools boxes - slightly larger icon and label so they don't look empty */
+html body #app .hp .hp-g2 .hp-row .hr-ic { width: 46px !important; height: 46px !important; border-radius: 12px !important; }
+html body #app .hp .hp-g2 .hp-row .hr-ic svg { width: 23px !important; height: 23px !important; }
+html body #app .hp .hp-g2 .hp-row .hr-t b { font-size: 16px !important; }
+html body #app .hp .hp-g2 .hp-row .hr-t small { font-size: 13px !important; }
 /* Dec 12, 2026: VCORE level of control */
 .ctl-pick { display: flex; flex-direction: column; gap: 8px; }
 .ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
@@ -5683,6 +5885,22 @@ const HOME_SKYLINE = (function () {
 })();
 
 let quickAfterStart = false;   // Dec 9, 2026: Home's Quick Add Hazard - open Quick Add once the new visit is saved
+/* Dec 26, 2026 (Aldo): Site Tools boxes grow taller so the grid fills the empty space between
+   the last row and the sticky New Inspection bar. Measured in JavaScript because phone screens
+   differ in height. Boxes never shrink below their normal size, so short screens still scroll. */
+function fitSiteTools() {
+  const grid = document.querySelector('#app .hp-g2');
+  const bar = document.getElementById('actions');
+  if (!grid || !bar || bar.hidden) return;
+  const tiles = grid.querySelectorAll('.hp-row');
+  tiles.forEach(t => t.style.removeProperty('min-height'));
+  const rows = Math.ceil(tiles.length / 2), gap = 10, gapBelow = 14;
+  const free = bar.getBoundingClientRect().top - grid.getBoundingClientRect().top - gapBelow;
+  const h = Math.floor((free - gap * (rows - 1)) / rows);
+  if (h > 64) tiles.forEach(t => t.style.setProperty('min-height', h + 'px', 'important'));
+}
+window.addEventListener('resize', () => { if (document.body.classList.contains('home-v2')) fitSiteTools(); });
+
 function renderHome() {
   setBar(APP_NAME);
   const app = document.getElementById('app');
@@ -5794,18 +6012,21 @@ function renderHome() {
      for today's visit (or your last one), then six square tiles in a 2 x 3 grid. Back Up is the
      outlined tile at the bottom right. */
   const I = d => '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
-  const tile = (id, cls, icon, label, badge, go) => '<button type="button" class="hp-t ' + cls + '"' + (id ? ' id="' + id + '"' : '') +
-    (go ? ' data-go="' + go + '"' : '') + '>' + (badge || '') + '<i>' + icon + '</i><b>' + label + '</b></button>';
+  // Dec 26, 2026 (Aldo): tiles show a small count line under the name (e.g. "2 projects") instead of a number bubble.
+  const tile = (id, cls, icon, label, sub, go) => '<button type="button" class="hp-t ' + cls + '"' + (id ? ' id="' + id + '"' : '') +
+    (go ? ' data-go="' + go + '"' : '') + '><i>' + icon + '</i><b>' + label + '</b>' + (sub ? '<small class="hp-sub">' + sub + '</small>' : '') + '</button>';
+  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   const subLine = cur
     ? { id: 'hvCont', txt: 'In progress: ' + (cur.company || 'Inspection') }
     : last ? { id: 'hpLast', txt: 'Last visit: ' + (last.company || 'Inspection') } : null;
   html += '<div class="hp">' +
-    '<div class="hp-top">' +
+    '<div class="hp-top hp-top2">' +
       /* Dec 24, 2026 (Aldo): settings gear at the top left (opens the panel with Settings and
          Back Up); the profile-card icon at the top right was removed. */
       '<button type="button" class="hp-ic hp-gear" id="htMore" aria-label="Settings and more">' + (backupDue() ? '<i class="mb-dot" title="Backup due"></i>' : '') +
         I('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>') + '</button>' +
-      '<div class="hp-title">Dashboard</div>' +
+      /* Dec 26, 2026 (Aldo): "Current Project" header (today's visit, else the most recent one); gear in a box at the right. */
+      '<div class="hp-proj"><b class="hp-dash">Dashboard</b></div>' +   // Dec 26, 2026 (Aldo): "Dashboard" title on the left
     '</div>' +
     /* Dec 24, 2026 (Aldo): swipeable dashboard cards. Swipe left for the next open hazard (oldest first).
        A hazard drops off as soon as it is closed (abated). During a visit, the first card is today's
@@ -5821,42 +6042,64 @@ function renderHome() {
       if (cur) {
         const ch = cur.hazards || [], op = ch.filter(h => h.status !== 'corrected').length;
         const fin = ch.filter(h => formatIssues(h, cur).length).length;
-        cards.push('<button type="button" class="hp-hero hh-cur" data-go="#/insp/' + cur.id + '">' +
-          '<span class="hh-ic">' + I('<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/>') + '</span>' + GO +
-          '<span class="hh-k">In Progress &middot; ' + esc(cur.company || 'Inspection') + '</span>' +
-          '<span class="hh-big"><b>' + ch.length + '</b><small>logged today</small></span>' +
-          '<span class="hh-sub"><strong>' + op + '</strong> open &middot; <strong>' + fin + '</strong> to finish &middot; tap to continue</span></button>');
+        cards.push('<div class="hp-hero hh-cur na nb" data-go="#/insp/' + cur.id + '">' +
+          '<span class="nb-tag b">' + I('<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/>') + 'In Progress</span>' +
+          '<span class="nb-body"><span class="nb-t">' + esc(cur.company || 'Inspection') + '</span>' +
+          '<span class="nb-sub">' + ch.length + ' logged · ' + op + ' open · ' + fin + ' to finish</span>' +
+          '<span class="nb-btn" role="button">Continue ' + I('<path d="M7 17L17 7M9 7h8v8"/>') + '</span></span></div>');
       }
+      /* Dec 26, 2026 (Aldo): "Needs Attention" card layout from his design: label on top, priority chip,
+         "View Issue" link, hazard name, big days-open number with the standard, site line, and a
+         "View All Hazards" row at the bottom (opens the Open Hazards list).
+         The app has no priority field yet, so Focus Four hazards (falls, electrical, struck-by,
+         caught-in) show "High Priority" and everything else shows "Open". */
+      const FOCUS4 = /^(Fall Protection|Ladders|Scaffolds|Stairways|Aerial Lifts|Steel Erection|Electrical|Heavy Equipment and Vehicles|Cranes and Rigging|Excavations)$/;
+      const isHigh = h => FOCUS4.test(h.interimCategory || '') || /struck|caught/i.test(h.interimHazard || '');
+      const LINK = I('<path d="M5 12h14M13 6l6 6-6 6"/>');
+      const foot = n => '<span class="na-foot" data-all="1" role="link">View All Hazards <i>' + n + '</i>' + I('<path d="M9 6l6 6-6 6"/>') + '</span>';
       openList.forEach((x, k) => {
         const h = x.h, i = x.i, d = daysOpen(i.date);
         const title = h.interimHazard || h.interimCategory || (h.observation || 'Open hazard').split('.')[0];
-        cards.push('<button type="button" class="hp-hero hh-haz" data-go="#/insp/' + i.id + '/hazard/' + h.id + '">' +
-          '<span class="hh-ic">' + WARN + '</span>' + GO +
-          '<span class="hh-n">' + (k + 1) + ' of ' + openList.length + ' open</span>' +
-          '<span class="hh-k">' + esc(title) + '</span>' +
-          '<span class="hh-big"><b>' + d + '</b><small>day' + (d === 1 ? '' : 's') + ' open</small><em>' + esc(h.standard || '') + '</em></span>' +
-          '<span class="hh-sub">' + esc([i.company, h.location].filter(Boolean).join(' · ')) + '</span>' +
-          (h.attributedTo ? '<span class="hh-sub2">Attributed to ' + esc(h.attributedTo) + '</span>' : '') + '</button>');
+        const hi = isHigh(h);
+        /* Dec 26, 2026 (Aldo): banner format - "Needs Attention" band with the priority tag, hazard name,
+           location and days open, a full-width View Issue button, then View All Hazards. */
+        cards.push('<div class="hp-hero hh-haz na nb" data-go="#/insp/' + i.id + '/hazard/' + h.id + '">' +
+          '<span class="nb-tag ' + (hi ? 'r' : 'a') + '">' + WARN + (hi ? 'High Priority' : 'Open') + '</span>' +
+          '<span class="nb-body"><span class="nb-t">' + esc(title) + '</span>' +
+          '<span class="nb-sub">' + esc([h.location || i.company, d + ' day' + (d === 1 ? '' : 's') + ' open'].filter(Boolean).join(' · ')) + '</span>' +
+          '<span class="nb-btn" role="button">View Hazard ' + LINK + '</span></span>' +
+          foot(openList.length) + '</div>');
       });
       if (!cards.length) {
-        cards.push('<button type="button" class="hp-hero hh-clear" data-go="#/summary/open">' +
-          '<span class="hh-ic">' + I('<path d="M5 12.5l4.5 4.5L19 7.5"/>') + '</span>' +
-          '<span class="hh-k">All Hazards Abated</span>' +
-          '<span class="hh-big"><b>0</b><small>open hazards</small></span>' +
-          '<span class="hh-sub">' + (aAll ? 'All ' + aAll + ' hazard' + (aAll === 1 ? '' : 's') + ' found have been closed.' : 'No hazards logged yet.') + '</span>' +
-          '<span class="hh-sub2">Tap New Inspection to start your next site visit.</span></button>');
+        cards.push('<div class="hp-hero hh-clear na nb" data-go="#/summary/open">' +
+          '<span class="nb-tag g">' + I('<path d="M5 12.5l4.5 4.5L19 7.5"/>') + 'All Clear</span>' +
+          '<span class="nb-body"><span class="nb-t">All Hazards Abated</span>' +
+          '<span class="nb-sub">' + (aAll ? 'All ' + aAll + ' hazard' + (aAll === 1 ? '' : 's') + ' found have been closed.' : 'No hazards logged yet.') + '</span></span></div>');
       }
-      return '<div class="hh-track" id="hhTrack">' + cards.join('') + '</div>' +
-        (cards.length > 1 ? '<div class="hh-pager" id="hhPager">' + cards.map((c, k) => '<i class="' + (k ? '' : 'on') + '"></i>').join('') + '</div>' : '');
+      // Dec 26, 2026 (Aldo): no arrow on the last card - nothing more to swipe to.
+      if (cards.length) cards[cards.length - 1] = cards[cards.length - 1].replace(/(<span class="nb-btn" role="button">[^<]*)<svg[\s\S]*?<\/svg>/, '$1');
+      const dateTxt = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      return '<div class="hp-fq"><b>Open Hazards</b><span>' + dateTxt + '</span></div>' +   // Dec 26, 2026 (Aldo): "Open Hazards" heading (renamed from Field Queue) with today's date
+        '<div class="hh-track" id="hhTrack">' + cards.join('') + '</div>';   // no dots; swipe still works
     })() +
-    '<div class="hp-grid">' +
-      tile('tNew', 'hp-main c-new', '<svg class="duo" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4" width="15" height="17.5" rx="3" fill="currentColor" opacity=".22" stroke="none"/><rect x="4.5" y="4" width="15" height="17.5" rx="3"/><rect x="8.5" y="2.5" width="7" height="3.5" rx="1.5" fill="currentColor" stroke="none"/><path d="M12 10.5v6M9 13.5h6"/></svg>', 'New Inspection') +
-      tile('', 'c-proj', '<svg class="duo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l6-3v14z" fill="currentColor" opacity=".22" stroke="none"/><path d="M3 21V10l6-3v14M9 21V4l11 4.5V21M2 21h20"/><path d="M12.5 10.5h1.5M16 10.5h1.5M12.5 14h1.5M16 14h1.5M12.5 17.5h1.5M16 17.5h1.5"/></svg>', 'Projects', nProj ? '<em>' + nProj + '</em>' : '', '#/projects') +
-      tile('', 'c-train', '<svg class="duo" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11.5v4.5c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2v-4.5L12 14.5z" fill="currentColor" opacity=".22" stroke="none"/><path d="M2 9l10-4.8L22 9l-10 4.8z" fill="currentColor" opacity=".22"/><path d="M2 9l10-4.8L22 9l-10 4.8zM6 11.5v4.5c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2v-4.5M20.5 10v5"/></svg>', 'Training', nTrain ? '<em>' + nTrain + '</em>' : '', '#/trainings') +
-      tile('', 'c-talk', '<svg class="duo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h4L17 5v14l-9-4.5H4z" fill="currentColor" opacity=".22" stroke="none"/><path d="M4 9.5h4L17 5v14l-9-4.5H4zM8 14.5l1.5 5h2.5l-1.3-5M20 9.5a3 3 0 0 1 0 5"/></svg>', 'Toolbox Talks', nTalks ? '<em>' + nTalks + '</em>' : '', '#/talks') +
-      tile('', 'c-rep', '<svg class="duo" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5L19 7v14.5H6z" fill="currentColor" opacity=".22" stroke="none"/><path d="M6 2.5h8.5L19 7v14.5H6zM14.5 2.5V7H19"/><path d="M9.5 18v-3M12.5 18v-5.5M15.5 18v-4"/></svg>', 'Reports', inspections.length ? '<em>' + inspections.length + '</em>' : '', '#/reports') +
-      tile('', 'c-inv', '<svg class="duo" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 2.5h13v19l-2.2-1.6-2.1 1.6-2.2-1.6-2.1 1.6-2.2-1.6-2.2 1.6z" fill="currentColor" opacity=".22" stroke="none"/><path d="M5.5 2.5h13v19l-2.2-1.6-2.1 1.6-2.2-1.6-2.1 1.6-2.2-1.6-2.2 1.6z"/><path d="M14 8.2c-.4-.8-1.2-1.2-2.1-1.2-1.2 0-2.1.7-2.1 1.7 0 2.3 4.4 1.2 4.4 3.5 0 1-1 1.8-2.3 1.8-1 0-1.9-.5-2.3-1.3M12 5.8V7M12 14v1.2"/></svg>', 'Invoices',
-        (function () { const u = inspections.filter(i => i.invoice && i.invoice.status !== 'paid').length; return u ? '<em class="due">' + u + ' unpaid</em>' : ''; })(), '#/invoices') +
+    /* Dec 26, 2026 (Aldo): full-width New Inspection bar, then a "Site Tools" list (one row per tool,
+       icon + name + count line + arrow), from his design. Replaces the 2 x 3 tiles. */
+    '<div class="hp-sec">Site Tools</div>' +
+    '<div class="hp-list hp-g2">' +   // Dec 26, 2026 (Aldo): two per row, colored icon tiles (his "Sticky Bottom Thumb-Zone" design)
+      (function () {
+        const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+        const unpaid = inspections.filter(i => i.invoice && i.invoice.status !== 'paid').length;
+        const rows = [
+          ['#/projects', 'blue', '<path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/>', 'Projects', nProj ? plural(nProj, 'project') : ''],
+          ['#/trainings', 'violet', '<path d="M2 9l10-4.8L22 9l-10 4.8z"/><path d="M6 11.5v4.5c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2v-4.5M20.5 10v5"/>', 'Training', nTrain ? (nTrain === 1 ? '1 class' : nTrain + ' classes') : ''],
+          ['#/talks', 'teal', '<path d="M4 9.5h4L17 5v14l-9-4.5H4zM8 14.5l1.5 5h2.5l-1.3-5M20 9.5a3 3 0 0 1 0 5"/>', 'Toolbox Talks', nTalks ? plural(nTalks, 'talk') : ''],
+          ['#/reports', 'blue', '<path d="M6 2.5h8.5L19 7v14.5H6zM14.5 2.5V7H19"/><path d="M9.5 12h6M9.5 15.5h6"/>', 'Reports', inspections.length ? plural(inspections.length, 'report') : ''],
+          ['#/invoices', 'gray', '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>', 'Invoices', unpaid ? unpaid + ' unpaid' : ''],
+          ['', 'gray', '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18 14.8c1.6.6 2.7 2.2 3 5.2"/>', 'Team', '']   // placeholder; renamed later
+        ];
+        return rows.map(r => '<button type="button" class="hp-row c-' + r[1] + '"' + (r[0] ? ' data-go="' + r[0] + '"' : ' data-soon="1"') + '><span class="hr-ic">' + I(r[2]) + '</span>' +
+          '<span class="hr-t"><b>' + r[3] + '</b>' + (r[4] ? '<small>' + r[4] + '</small>' : '') + '</span></button>').join('');
+      })() +
     '</div>' +
   '</div>';
   html += '</div>';
@@ -5880,7 +6123,10 @@ function renderHome() {
   // Dashboard cards: keep the dots under the cards in step with the swipe; tap a card to open it.
   const trk = document.getElementById('hhTrack');
   if (trk) {
-    trk.querySelectorAll('.hp-hero[data-go]').forEach(c => c.onclick = () => go(c.dataset.go));
+    trk.querySelectorAll('.hp-hero[data-go]').forEach(c => c.onclick = e => {
+      if (e.target.closest('[data-all]')) { go('#/summary/open'); return; }   // "View All Hazards" row
+      go(c.dataset.go);
+    });
     const pg = document.getElementById('hhPager');
     if (pg) trk.addEventListener('scroll', () => {
       const k = Math.round(trk.scrollLeft / trk.clientWidth);
@@ -5894,7 +6140,7 @@ function renderHome() {
   if (hx) hx.onclick = () => { const c = inspections.filter(i => i.date === todayISO()).sort((x, y) => (y.updatedAt || '').localeCompare(x.updatedAt || ''))[0]; if (c) go('#/insp/' + c.id + '/hazard/quick'); };   // straight to Quick Add for today's visit
   const hc = document.getElementById('hvCont');
   if (hc) hc.onclick = () => { const c = inspections.filter(i => i.date === todayISO()).sort((x, y) => (y.updatedAt || '').localeCompare(x.updatedAt || ''))[0]; if (c) go('#/insp/' + c.id); };
-  app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+  app.querySelectorAll('[data-go]:not(.hp-hero)').forEach(b => b.onclick = () => go(b.dataset.go));   // dashboard cards have their own handler (View All row)
   app.querySelectorAll('.hv2-row').forEach(b => b.onclick = () => {
     if (!b.dataset.pid) return;
     pjClientPick = ''; boardStatus = 'open'; boardEmp = ''; boardIdx = 0; boardClient = b.dataset.ck;
@@ -5908,7 +6154,10 @@ function renderHome() {
   const bn = document.getElementById('backupNow');
   if (bn) bn.onclick = () => go('#/backup');
 
-  setActions([]);   // the round + button is the only button on this screen
+  // Dec 26, 2026 (Aldo): New Inspection sits in the bar fixed to the bottom of the screen (thumb zone).
+  setActions([makeButton('+ New Inspection', 'btn-primary hp-ni', openStartSheet)]);
+  app.querySelectorAll('[data-soon]').forEach(b => b.onclick = () => showToast('Coming soon'));
+  fitSiteTools();   // Dec 26, 2026 (Aldo): stretch the Site Tools boxes to fill the screen down to the New Inspection bar
 }
 
 /* =====================================================================
