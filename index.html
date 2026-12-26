@@ -3912,7 +3912,6 @@ function openMenu() {
     item('home', I.home, 'Home', '') +
     item('new', I.plus, 'New inspection', '') +
     item('projects', I.site, 'Projects', projectList().length) +
-    item('insights', I.chart, 'Insights', '') +
     item('talks', I.talk, 'Toolbox Talks', sheetsOf('talk').length) +
     item('trainings', I.cap, 'Training', sheetsOf('training').length) +
     item('settings', I.gear, 'Settings and backup', '') +
@@ -3954,7 +3953,6 @@ function openMenu() {
       // Dec 24, 2026 (Aldo): the tile grid left the menu - the same tiles are on Home.
       '<div class="pf-list">' +
         '<button type="button" class="pf-row" data-k="talks">' + T.talks + '<b>Toolbox Talks</b><span>Library, Español</span></button>' +
-        '<button type="button" class="pf-row" data-k="insights">' + T.insights + '<b>Insights</b><span>Charts, summary</span></button>' +
         '<button type="button" class="pf-row" data-k="settings">' + T.settings + '<b>Settings</b><span>Profile, logo, theme</span></button>' +
         '<button type="button" class="pf-row" id="pfRestore">' + L('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/>') + '<b>Back Up and Restore</b><span>Save or load a backup file</span></button>' +
       '</div>' +
@@ -4011,7 +4009,6 @@ function openMenu() {
   const mc = d.querySelector('.mg-cur'); if (mc) mc.onclick = () => { closeMenu(); go('#/insp/' + mc.dataset.id); };
   d.querySelectorAll('.pf-row[data-k="settings"]').forEach(b => b.onclick = () => { closeMenu(); go('#/settings'); });
   d.querySelectorAll('.pf-row[data-k="talks"]').forEach(b => b.onclick = () => { closeMenu(); go('#/talks'); });
-  d.querySelectorAll('.pf-row[data-k="insights"]').forEach(b => b.onclick = () => { closeMenu(); go('#/insights'); });
   const pr = d.querySelector('#pfRestore'); if (pr) pr.onclick = () => { closeMenu(); go('#/backup'); };
   const meBtn = d.querySelector('.dr-me-t[data-k="settings"]');
   if (meBtn) meBtn.onclick = () => { closeMenu(); go('#/settings'); };
@@ -5804,7 +5801,7 @@ function renderHome() {
     : last ? { id: 'hpLast', txt: 'Last visit: ' + (last.company || 'Inspection') } : null;
   html += '<div class="hp">' +
     '<div class="hp-top">' +
-      /* Dec 24, 2026 (Aldo): settings gear at the top left (opens the panel with Settings, Insights and
+      /* Dec 24, 2026 (Aldo): settings gear at the top left (opens the panel with Settings and
          Back Up); the profile-card icon at the top right was removed. */
       '<button type="button" class="hp-ic hp-gear" id="htMore" aria-label="Settings and more">' + (backupDue() ? '<i class="mb-dot" title="Backup due"></i>' : '') +
         I('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>') + '</button>' +
@@ -6006,7 +6003,7 @@ function openDropdown(anchor, options, current, onPick) {
 function closeDropdown() { document.removeEventListener('click', closeDropdown); const d = document.getElementById('ddPop'); if (d) d.remove(); }
 window.addEventListener('hashchange', closeDropdown);
 
-// Bottom tab bar on the main screens: Home, Projects, Hazards, Insights, Menu.
+// Bottom tab bar on the main screens: Home, Projects, Hazards, Menu (turned off).
 const TAB_VIEWS = { '': 'home', projects: 'projects', summary: 'hazards', insights: 'insights', talks: 'menu', trainings: 'menu' };
 function updateTabbar(view, id) {
   let bar = document.getElementById('tabbar');
@@ -6023,7 +6020,6 @@ function updateTabbar(view, id) {
       t('home', 'Home', '<path d="M4 11l8-7 8 7v9H4z"/>') +
       t('projects', 'Projects', '<path d="M5 20V8h6v12M11 20V4h8v16M3 20h18"/>') +
       t('hazards', 'Hazards', '<path d="M12 3.5L22 20H2z"/><path d="M12 10v4.5M12 17.2v.1"/>') +
-      t('insights', 'Insights', '<path d="M5 20v-8M10 20V6M15 20v-9M20 20V9"/>') +
       t('menu', 'Menu', '<path d="M4 7h16M4 12h16M4 17h16"/>');
     document.body.appendChild(bar);
     bar.querySelectorAll('button').forEach(b => b.onclick = () => {
@@ -10440,115 +10436,6 @@ function signInSheetHtml(t) {
   '</div>';
 }
 
-
-/* =====================================================================
-   INSIGHTS (Dec 7, 2026)
-   One screen of fixed, simple charts from data already in the app - no setup,
-   no scores. Filters: date range chips and client. Print/PDF gives a 1-2 page
-   summary to hand a client. Counts only; the inspector decides what they mean.
-   ===================================================================== */
-let insRange = '3m';    // 'month' | '3m' | 'year' | 'all'
-let insClient = '';     // client key ('' = all clients)
-const INS_RANGES = [['month', 'This Month'], ['3m', '3 Months'], ['year', 'This Year'], ['all', 'All']];
-
-function insYmd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-function insFromDate() {
-  const now = new Date();
-  if (insRange === 'month') return insYmd(new Date(now.getFullYear(), now.getMonth(), 1));
-  if (insRange === '3m') return insYmd(new Date(now.getFullYear(), now.getMonth() - 2, 1));
-  if (insRange === 'year') return now.getFullYear() + '-01-01';
-  return '';
-}
-// Who the hazard is attributed to (a sub client's visits: always that sub).
-function insEmployer(insp, h) {
-  return isSingleEmployer(insp) ? (clientOf(insp).name || 'Not attributed') : ((h.attributedTo || '').trim() || 'Not attributed');
-}
-// Everything the screen and the printout need, for the current filters.
-function insightsData() {
-  const from = insFromDate();
-  const inRange = d => !from || (d || '') >= from;
-  const visits = inspections.filter(i => inRange(i.date) && (!insClient || clientKey(i) === insClient));
-  const bump = (m, k, closed) => { const e = m.get(k) || { k, open: 0, closed: 0 }; if (closed) e.closed++; else e.open++; m.set(k, e); };
-  const byCat = new Map(), byEmp = new Map(), byStd = new Map(), byMonth = new Map(), byCtl = new Map();
-  let open = 0, closed = 0;
-  visits.forEach(i => (i.hazards || []).forEach(h => {
-    const c = h.status === 'corrected';
-    if (c) closed++; else open++;
-    bump(byCat, (h.interimCategory || '').trim() || 'Uncategorized', c);
-    bump(byEmp, insEmployer(i, h), c);
-    if ((h.standard || '').trim()) bump(byStd, h.standard.trim(), c);
-    bump(byMonth, (i.date || '').slice(0, 7), c);
-    if (controlLevel(h.control)) bump(byCtl, h.control, c);
-  }));
-  const sortDesc = m => Array.from(m.values()).sort((a, b) => (b.open + b.closed) - (a.open + a.closed) || a.k.localeCompare(b.k));
-  // Months to show: every month in the range (All: the months that have data, last 12).
-  let months = [];
-  if (from) {
-    const d = new Date(from + 'T00:00:00'), end = new Date();
-    while (d <= end) { months.push(insYmd(d).slice(0, 7)); d.setMonth(d.getMonth() + 1); }
-  } else months = Array.from(byMonth.keys()).filter(Boolean).sort().slice(-12);
-  // Toolbox talks: from site walks for this client. Training has no client, so it shows only for All Clients.
-  const talks = sheetsOf('talk').filter(t => inRange(t.date) && (!insClient || (t.inspectionId && findInspection(t.inspectionId) && clientKey(findInspection(t.inspectionId)) === insClient)));
-  const trains = insClient ? null : sheetsOf('training').filter(t => inRange(t.date));
-  return {
-    visits, open, closed, total: open + closed,
-    cats: sortDesc(byCat), emps: sortDesc(byEmp), stds: sortDesc(byStd).slice(0, 5),
-    // Always in hierarchy order (I to V), only levels that were used.
-    ctls: CONTROL_LEVELS.filter(c => byCtl.has(c[0])).map(c => Object.assign({}, byCtl.get(c[0]), { k: c[1] + ' ' + c[2] })),
-    months: months.map(m => byMonth.get(m) || { k: m, open: 0, closed: 0 }).map(e => Object.assign({}, e, { k: e.k })),
-    talks: talks.length, talkPeople: talks.reduce((n, t) => n + (t.attendees || []).length, 0),
-    trained: trains ? trains.reduce((n, t) => n + (t.attendees || []).length, 0) : null
-  };
-}
-function insRangeText() {
-  const from = insFromDate();
-  return from ? prettyDate(from) + ' – ' + prettyDate(todayISO()) : 'All dates';
-}
-function insClientName() {
-  const c = clientSummaries().find(x => x.key === insClient);
-  return c ? (c.c.name || 'No client set') : 'All Clients';
-}
-// Horizontal bars, red = open and green = closed, longest first.
-function insBars(rows) {
-  if (!rows.length) return '<div class="ins-none">Nothing found in this period.</div>';
-  const max = Math.max.apply(null, rows.map(r => r.open + r.closed)) || 1;
-  return rows.map(r => {
-    const n = r.open + r.closed;
-    return '<div class="ib-row"><div class="ib-lbl">' + esc(r.k) + '</div><div class="ib-line"><div class="ib-track">' +
-      (r.open ? '<span class="ib-op" style="width:' + (r.open / max * 100) + '%"></span>' : '') +
-      (r.closed ? '<span class="ib-ok" style="width:' + (r.closed / max * 100) + '%"></span>' : '') +
-      '</div><b>' + n + '</b></div></div>';
-  }).join('');
-}
-// Columns by month (stacked open on closed).
-function insMonths(rows) {
-  if (!rows.length) return '<div class="ins-none">Nothing found in this period.</div>';
-  const max = Math.max.apply(null, rows.map(r => r.open + r.closed)) || 1;
-  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  return '<div class="im-wrap">' + rows.map(r => {
-    const n = r.open + r.closed;
-    return '<div class="im-col"><b>' + (n || '') + '</b><div class="im-bar">' +
-      (r.open ? '<span class="ib-op" style="height:' + (r.open / max * 100) + '%"></span>' : '') +
-      (r.closed ? '<span class="ib-ok" style="height:' + (r.closed / max * 100) + '%"></span>' : '') +
-      '</div><small>' + (r.k ? MON[+r.k.slice(5, 7) - 1] : '') + '</small></div>';
-  }).join('') + '</div>';
-}
-const INS_LEGEND = '<div class="ins-leg"><span><i class="ib-op"></i>Open</span><span><i class="ib-ok"></i>Closed</span></div>';
-function insTiles(d) {
-  const t = (n, l, cls) => '<div class="ins-t ' + (cls || '') + '"><b>' + n + '</b><span>' + l + '</span></div>';
-  return '<div class="ins-tiles">' + t(d.visits.length, 'Inspections') + t(d.total, 'Hazards Found') + t(d.open, 'Open', 'op') +
-    t(d.closed, 'Closed', 'ok') + t(d.talks, 'Toolbox Talks') + (d.trained === null ? t(d.talkPeople, 'Talk Sign-Ins') : t(d.trained, 'People Trained')) + '</div>';
-}
-function insSections(d) {
-  return '<div class="section-title">Open And Closed By Month</div><div class="card ins-card">' + insMonths(d.months) + INS_LEGEND + '</div>' +
-    '<div class="section-title">Fixes By Level Of Control</div><div class="card ins-card">' +
-      (d.ctls.length ? insBars(d.ctls) + INS_LEGEND + '<div class="ins-sub">Higher levels (I to III) protect workers without relying on people or gear.</div>'
-        : '<div class="ins-none">No hazards have a level of control yet. Pick one under Recommended Action.</div>') + '</div>' +
-    '<div class="section-title">Hazards By Category</div><div class="card ins-card">' + insBars(d.cats) + INS_LEGEND + '</div>' +
-    '<div class="section-title">Hazards By Employer</div><div class="card ins-card">' + insBars(d.emps) + INS_LEGEND + '</div>' +
-    '<div class="section-title">Top 5 Standards Cited</div><div class="card ins-card">' + insBars(d.stds) + INS_LEGEND + '</div>';
-}
-
 /* ---------------------------------------------------------------------------------------------
    Dec 24, 2026 (Aldo): INVOICES (simple, optional).
    - One invoice per site visit, saved on the visit itself as insp.invoice, so it goes into backups
@@ -10719,10 +10606,8 @@ function renderReportsHub() {
   const ic = d => '<span class="rh-sq"><svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg></span>';
   const rows = [
     ['#/reports/visits', ic('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>'), 'Inspection Reports', 'Visit reports for your clients', inspections.length],
-    ['#/summary/open', ic('<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>'), 'Open Hazards', 'Open items on every jobsite', openCount],
     ['#/trainings', ic('<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>'), 'Training Sign-In Sheets', 'Class rosters with signatures', sheetsOf('training').length],
     ['#/talks', ic('<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>'), 'Toolbox Talk Sheets', 'Crew talks with attendee sign-ins', sheetsOf('talk').length],
-    ['#/insights', ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'), 'Insights Report', 'Hazard trends by employer', 0],
     ['#/invoices', ic('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 7v10M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.8-2.5 1.9 0 2.6 5 1.3 5 4 0 1.1-1.1 2-2.5 2-1.2 0-2.2-.5-2.7-1.4"/>'), 'Invoices', 'Print or save invoices as PDF', 0]
   ];
   app.innerHTML = '<div class="rh-list">' + rows.map(r =>
@@ -10759,47 +10644,6 @@ function renderReports() {
   setActions([]);
 }
 
-function renderInsights() {
-  setBar('Insights', '#/');
-  const app = document.getElementById('app');
-  const clients = clientSummaries().slice().sort((a, b) => (a.c.name || '~').localeCompare(b.c.name || '~'));
-  if (!clients.some(c => c.key === insClient)) insClient = '';
-  const d = insightsData();
-  app.innerHTML =
-    '<div class="fc-row" id="insRange" style="margin-top:0">' + INS_RANGES.map(([v, l]) =>
-      '<button type="button" class="fc all" data-v="' + v + '" aria-pressed="' + (v === insRange) + '">' + l + '</button>').join('') + '</div>' +
-    '<label for="insClient">Client</label>' +
-    '<select id="insClient" class="in-client"><option value="">All Clients</option>' +
-      clients.map(c => '<option value="' + esc(c.key) + '"' + (c.key === insClient ? ' selected' : '') + '>' + esc(c.c.name || 'No client set') + '</option>').join('') + '</select>' +
-    '<div class="hint" style="margin-top:0">' + esc(insRangeText()) + '</div>' +
-    insTiles(d) +
-    (d.total ? insSections(d) : '<div class="empty"><p><strong>No hazards in this period.</strong></p><p>Try a longer range or All Clients.</p></div>');
-  document.querySelectorAll('#insRange button').forEach(b => { b.onclick = () => { insRange = b.dataset.v; renderInsights(); }; });
-  document.getElementById('insClient').onchange = e => { insClient = e.target.value; renderInsights(); };
-  setActions([makeButton('Print Summary', 'btn-primary', () => go('#/insights/print'))]);
-}
-
-function renderInsightsPrint() {
-  setBar('Print Summary', '#/insights');
-  const d = insightsData();
-  const co = loadCompany();
-  const app = document.getElementById('app');
-  app.innerHTML = '<div class="report ins-print" style="font-family:' + reportFontCss() + '">' +
-    '<h1 class="ins-h1">Safety Inspection Summary</h1>' +
-    '<table class="r-info"><tbody>' +
-      '<tr><td>Client</td><td>' + esc(insClientName()) + '</td></tr>' +
-      '<tr><td>Period</td><td>' + esc(insRangeText()) + '</td></tr>' +
-      '<tr><td>Prepared by</td><td>' + esc([co.consultantName, co.firmName].filter(Boolean).join(', ')) + '</td></tr>' +
-    '</tbody></table>' +
-    insTiles(d) + (d.total ? insSections(d) : '<p>No hazards were recorded in this period.</p>') +
-    '<p class="ins-note">Counts reflect conditions observed during inspections in this period only.</p>' +
-    '<div class="r-foot">Powered by' + (VCORE_WORDMARK_SRC.indexOf('data:image') === 0
-      ? '<img src="' + VCORE_WORDMARK_SRC + '" alt="VCORE">' : ' <strong>VCORE</strong>') + '</div></div>';
-  setActions([
-    makeButton('Back', 'btn-secondary', () => go('#/insights')),
-    makeButton('Print / Save PDF', 'btn-primary', () => window.print())
-  ]);
-}
 
 function renderTrainingPrint(t) {
   setBar('Print Sign-In Sheet', '#/train/' + t.id);
@@ -11113,7 +10957,7 @@ function render() {
   if (view === 'settings') return renderSettings();
   if (view === 'backup') return renderBackup();
   if (view === 'inspections') return location.replace('#/projects');   // Dec 6, 2026: My Inspections folded into Projects
-  if (view === 'insights') return id === 'print' ? renderInsightsPrint() : renderInsights();
+  if (view === 'insights') return go('#/');   // Dec 26, 2026 (Aldo): Insights removed from the app; old links go Home
   if (view === 'reports') return id === 'visits' ? renderReports() : renderReportsHub();
   if (view === 'invoices') return id === 'new' ? renderInvoiceNew() : id === 'rates' ? renderInvoiceRates() : renderInvoices();
   if (view === 'invoice') {
