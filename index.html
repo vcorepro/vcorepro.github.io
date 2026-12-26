@@ -2693,6 +2693,10 @@ html body #app .hp-hero.nbp .nbp-txt { position: absolute; left: 16px; right: 16
 html body #app .hp-hero.nbp .nbp-t { font-size: 22px; font-weight: 700; color: #fff; line-height: 1.2; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
 html body #app .hp-hero.nbp .nbp-s { font-size: 14px; color: #E5E7EB; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
 html body #app .hp-hero.nbp .nbp-s b { color: #fff; font-weight: 600; }
+html body #app .hp-hero.nbp .nbp-cnt { position: absolute; top: 14px; right: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(17,24,39,.72); color: #fff; font-size: 13px; font-weight: 600; }
+/* Dec 26, 2026 (Aldo): wider peek of the next card so the swipe is easy to spot */
+html body #app .hp-hero.nbp .nbp-tag { max-width: calc(100% - 96px); line-height: 1.25; }
+html body #app .hp-hero.nbp .nbp-tag svg { flex: none; }
 /* Dec 12, 2026: VCORE level of control */
 .ctl-pick { display: flex; flex-direction: column; gap: 8px; }
 .ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
@@ -6161,6 +6165,8 @@ function renderHome() {
                 : '<span class="nbp-none">' + I('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>') + '<small>No photo yet</small></span>') +
             '<span class="nbp-shade"></span>' +
             '<span class="nbp-tag ' + (hi ? 'r' : 'a') + '">' + WARN + esc(tagTxt) + '</span>' +
+            /* Dec 26, 2026 (Aldo): "1 of 3" counter at the top right so it's clear you can swipe left for more */
+            (openList.length > 1 ? '<span class="nbp-cnt">' + (k + 1) + ' of ' + openList.length + '</span>' : '') +
             '<span class="nbp-txt"><span class="nbp-t">' + esc(title) + '</span>' +
               '<span class="nbp-s">' + (h.standard ? '<b>' + esc(h.standard) + '</b> · ' : '') +
               esc([h.location || i.company, d + ' day' + (d === 1 ? '' : 's') + ' open'].filter(Boolean).join(' · ')) + '</span></span>' +
