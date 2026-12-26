@@ -2607,6 +2607,75 @@ html body #app .hp .hp-g2 .hp-row .hr-ic { width: 46px !important; height: 46px 
 html body #app .hp .hp-g2 .hp-row .hr-ic svg { width: 23px !important; height: 23px !important; }
 html body #app .hp .hp-g2 .hp-row .hr-t b { font-size: 16px !important; }
 html body #app .hp .hp-g2 .hp-row .hr-t small { font-size: 13px !important; }
+/* Dec 26, 2026 (Aldo): Hazard Details screen - same colors as the new Home (his Thumb-Zone design) */
+html:not(.dark) body.hz-v2 { background: #F7F8FA !important; }
+body.hz-v2 header.bar, body.hz-v2 #bar { position: relative; }
+html body.hz-v2 #bar .hzd-tag { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+html body.hz-v2 #bar .hzd-tag.r { background: #FDE2E2; color: #B91C1C; }
+html body.hz-v2 #bar .hzd-tag.g { background: #DCFCE7; color: #166534; }
+html body #app .hzd { display: flex; flex-direction: column; gap: 12px; padding-bottom: 8px; }
+html body #app .hzd-count { font-size: 13.5px; font-weight: 500; color: #6B7280; margin: 2px 2px -4px; }
+html body #app .hzd-ban { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-radius: 12px; font-size: 15px; font-weight: 600; border: 1px solid; }
+html body #app .hzd-ban svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+html body #app .hzd-ban.r { background: #FEF2F2; border-color: #FCA5A5; color: #B91C1C; }
+html body #app .hzd-ban.a { background: #FFFBEB; border-color: #FCD34D; color: #92400E; }
+html body #app .hzd-ban.g { background: #F0FDF4; border-color: #86EFAC; color: #166534; }
+html body #app .hzd-card { background: #fff; border: 1px solid #E5E7EB; border-radius: 16px; padding: 16px; box-shadow: 0 1px 2px rgba(17,24,39,.05); }
+html body #app .hzd-t { font-size: 22px; font-weight: 700; color: #111827; line-height: 1.25; }
+html body #app .hzd-s { font-size: 15px; color: #4B5563; margin-top: 4px; }
+html body #app .hzd-l2 { font-size: 13.5px; color: #6B7280; margin-top: 14px; }
+html body #app .hzd-who { font-size: 15.5px; color: #111827; font-weight: 500; margin-top: 2px; }
+html body #app .hzd-l { font-size: 13px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: #6B7280; margin-bottom: 6px; }
+html body #app .hzd-p { font-size: 15.5px; color: #111827; line-height: 1.45; margin-top: 2px; }
+html body #app .hzd-muted { color: #4B5563; font-size: 14.5px; margin-top: 6px; }
+html body #app .hzd-std { font-size: 16px; font-weight: 700; color: #111827; }
+html body #app .hzd-req { border-color: #BFDBFE; background: #EFF6FF; }
+html body #app .hzd-ph { margin-top: 14px; border: 1px solid #E5E7EB; border-radius: 12px; overflow: hidden; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 2px; background: #E5E7EB; }
+html body #app .hzd-ph .ph { padding: 0; border: 0; background: #F3F4F6; aspect-ratio: 4/3; display: block; }
+html body #app .hzd-ph .ph:only-of-type { grid-column: 1 / -1; aspect-ratio: 16/10; }
+html body #app .hzd-ph .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+html body #app .hzd-cap { grid-column: 1 / -1; background: #F9FAFB; font-size: 13px; color: #6B7280; padding: 8px 12px; }
+html body #app .hzd-noph { margin-top: 14px; width: 100%; min-height: 110px; border: 1.5px dashed #D1D5DB; border-radius: 12px; background: #F9FAFB; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #4B5563; font: inherit; font-size: 14.5px; font-weight: 500; cursor: pointer; }
+html body #app .hzd-noph svg { width: 28px; height: 28px; fill: none; stroke: #6B7280; stroke-width: 1.7; stroke-linejoin: round; }
+html body #app .hzd-nav { display: flex; justify-content: space-between; }
+html body #app .hzd-lnk { background: none; border: 0; font: inherit; font-size: 15px; font-weight: 600; color: #1D4ED8; padding: 8px 4px; cursor: pointer; }
+html body #app .hzd-more { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+html body #app .hzd-sec { min-height: 48px; border: 1px solid #E5E7EB; background: #fff; border-radius: 12px; font: inherit; font-size: 15px; font-weight: 600; color: #111827; cursor: pointer; }
+html body #app .hzd-del { background: none; border: 0; font: inherit; font-size: 15px; font-weight: 600; color: #B91C1C; padding: 12px; cursor: pointer; }
+html body.hz-v2 #actions { background: #fff !important; border-top: 1px solid #E5E7EB !important; }
+html body.hz-v2 #actions .hz-edit { background: #fff !important; color: #111827 !important; border: 1px solid #D1D5DB !important; border-radius: 12px !important; box-shadow: none !important; }
+html body.hz-v2 #actions .hz-fix { background: #15803D !important; background-image: none !important; color: #fff !important; border: 0 !important; border-radius: 12px !important; box-shadow: none !important; }
+/* Dark mode: same as the new Home's dark colors */
+html.dark body.hz-v2 { background: #0F1626 !important; }
+html.dark body.hz-v2 #bar .hzd-tag.r { background: #3B1C22; color: #F87171; }
+html.dark body.hz-v2 #bar .hzd-tag.g { background: #14361F; color: #4ADE80; }
+html.dark body #app .hzd-count, html.dark body #app .hzd-l, html.dark body #app .hzd-l2 { color: #9CA3AF; }
+html.dark body #app .hzd-ban.r { background: #2A1418; border-color: #7F1D1D; color: #F87171; }
+html.dark body #app .hzd-ban.a { background: #2A2112; border-color: #78350F; color: #FBBF24; }
+html.dark body #app .hzd-ban.g { background: #102A1A; border-color: #166534; color: #4ADE80; }
+html.dark body #app .hzd-card { background: #182133; border-color: #2A3447; box-shadow: none; }
+html.dark body #app .hzd-req { background: #16233D; border-color: #1E3A8A; }
+html.dark body #app .hzd-t, html.dark body #app .hzd-p, html.dark body #app .hzd-std, html.dark body #app .hzd-who { color: #F3F4F6; }
+html.dark body #app .hzd-s, html.dark body #app .hzd-muted { color: #B6BDCB; }
+html.dark body #app .hzd-ph { border-color: #2A3447; background: #2A3447; }
+html.dark body #app .hzd-cap, html.dark body #app .hzd-noph { background: #111A2B; color: #B6BDCB; }
+html.dark body #app .hzd-noph { border-color: #3A465C; }
+html.dark body #app .hzd-lnk { color: #60A5FA; }
+html.dark body #app .hzd-sec { background: #182133; border-color: #2A3447; color: #F3F4F6; }
+html.dark body #app .hzd-del { color: #F87171; }
+html.dark body.hz-v2 #actions { background: #0F1626 !important; border-top-color: #2A3447 !important; }
+html.dark body.hz-v2 #actions .hz-edit { background: #182133 !important; color: #F3F4F6 !important; border-color: #3A465C !important; }
+/* Dec 26, 2026 (Aldo): Hazard Details - flat top bar on the page color, like his design (no floating pill) */
+html body.hz-v2, html body.hz-v2 main, html body.hz-v2 #app { background: #F7F8FA !important; background-image: none !important; }
+html body.hz-v2 header.bar { background: #F7F8FA !important; background-image: none !important; border: 0 !important; border-bottom: 1px solid #E5E7EB !important; box-shadow: none !important; border-radius: 0 !important; margin: 0 !important; left: 0 !important; right: 0 !important; width: auto !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html body.hz-v2 header.bar::before, html body.hz-v2 header.bar::after { display: none !important; }
+html body.hz-v2 header.bar h1 { color: #111827 !important; font-weight: 600 !important; }
+html.dark body.hz-v2, html.dark body.hz-v2 main, html.dark body.hz-v2 #app { background: #0F1626 !important; }
+html.dark body.hz-v2 header.bar { background: #0F1626 !important; border-bottom-color: #2A3447 !important; }
+html.dark body.hz-v2 header.bar h1 { color: #F3F4F6 !important; } html.dark body.hz-v2 header.bar #backBtn svg { stroke: #F3F4F6 !important; }
+html.dark body.hz-v2 header.bar.bar, html.dark body.hz-v2 #bar.bar { background: #0F1626 !important; background-image: none !important; }
+html:not(.dark) body.hz-v2 header.bar.bar, html:not(.dark) body.hz-v2 #bar.bar { background: #F7F8FA !important; }
+html body #app .hzd-req .hzd-l { color: #1E40AF; } html.dark body #app .hzd-req .hzd-l { color: #93C5FD; }
 /* Dec 12, 2026: VCORE level of control */
 .ctl-pick { display: flex; flex-direction: column; gap: 8px; }
 .ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
@@ -8714,16 +8783,35 @@ function deleteHazard(insp, h) {
    8. SCREEN: ONE HAZARD ITEM, IN WRITE-UP FORMAT
    ===================================================================== */
 function renderHazardView(insp, h) {
+  /* Dec 26, 2026 (Aldo): "Hazard Details" layout from his design - status tag in the top bar,
+     priority banner, a main card (hazard name, project and location, Attributed To, date),
+     a photo card, the write-up sections in their own cards, and a sticky bottom bar with
+     Edit Item and a green Mark Corrected button. Same data and buttons as before, new look.
+     Priority uses the same rule as the Home card: Focus Four categories (falls, electrical,
+     struck-by, caught-in) show "High Priority", everything else shows "Open". */
   const num = hazardNumber(insp, h);
-  setBar('Item ' + num + ' of ' + insp.hazards.length, '#/insp/' + insp.id);
+  setBar('Hazard Details', '#/insp/' + insp.id);
+  document.body.classList.add('hz-v2');
   const app = document.getElementById('app');
+  const I = d => '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
+  const closed = h.status === 'corrected';
+  const today = new Date().toISOString().slice(0, 10);
+  const days = Math.max(0, Math.floor((Date.now() - new Date((insp.date || today) + 'T12:00:00')) / 864e5));
+  const FOCUS4 = /^(Fall Protection|Ladders|Scaffolds|Stairways|Aerial Lifts|Steel Erection|Electrical|Heavy Equipment and Vehicles|Cranes and Rigging|Excavations)$/;
+  const high = FOCUS4.test(h.interimCategory || '') || /struck|caught/i.test(h.interimHazard || '');
+  const title = h.interimHazard || h.interimCategory || (h.observation || 'Hazard').split('.')[0];
+  const dateTxt = insp.date ? new Date(insp.date + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+
+  // Status tag in the top bar, at the right: "Open · 24d" or "Corrected"
+  const bar = document.getElementById('bar');
+  bar.insertAdjacentHTML('beforeend', '<span class="hzd-tag ' + (closed ? 'g' : 'r') + '">' + (closed ? 'Corrected' : 'Open · ' + days + 'd') + '</span>');
 
   const missing = '<span class="wu-missing">Not entered</span>';
-  const sec = (label, body) =>
-    '<div class="wu-sec"><div class="wu-label">' + esc(label) + '</div>' + body + '</div>';
-  const text = v => (v || '').trim() ? '<div class="wu-text">' + escLines(v) + '</div>' : missing;
+  const text = v => (v || '').trim() ? '<div class="hzd-p">' + escLines(v) + '</div>' : missing;
+  const box = (label, body) => '<div class="hzd-card"><div class="hzd-l">' + esc(label) + '</div>' + body + '</div>';
+  const attributed = isSingleEmployer(insp) ? clientOf(insp).name : h.attributedTo;
 
-  let html = '';
+  let html = '<div class="hzd">';
 
   // Format reminders (never block saving)
   const issues = formatIssues(h, insp);
@@ -8732,88 +8820,90 @@ function renderHazardView(insp, h) {
             issues.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul></div>';
   }
 
-  // Condition block: observation, then Location and Attributed To on their own lines
-  const condition =
-    text(h.observation) +
-    '<div class="wu-text" style="margin-top:6px">Location: ' + (h.location ? esc(h.location) : missing) + '</div>' +
-    '<div class="wu-text">Attributed To: ' + (isSingleEmployer(insp)
-      ? (esc(clientOf(insp).name) || missing)                    // sub is the client: always that sub
-      : (h.attributedTo ? esc(h.attributedTo) : missing)) + '</div>';
+  // Item counter and priority banner
+  html += '<div class="hzd-count">Item ' + num + ' of ' + insp.hazards.length + '</div>';
+  html += closed
+    ? '<div class="hzd-ban g">' + I('<path d="M5 12.5l4.5 4.5L19 7.5"/>') + 'Corrected' + (h.interimCategory ? ' · ' + esc(h.interimCategory) : '') + '</div>'
+    : '<div class="hzd-ban ' + (high ? 'r' : 'a') + '">' + I('<path d="M12 3L22 20H2z"/><path d="M12 10v4.5M12 17.2v.1"/>') +
+      (high ? 'High Priority' : 'Open Hazard') + (h.interimCategory ? ' · ' + esc(h.interimCategory) : '') + '</div>';
 
-  // Tappable photo grid (opens full screen).
-  const photoGrid = (list, label) => (list || []).length
-    ? '<div class="ph-grid">' + list.map((id, i) =>
-        '<button type="button" class="ph" data-id="' + esc(id) + '" aria-label="Open ' + label + ' ' + (i + 1) + '">' +
-        '<img data-photo="' + esc(id) + '" alt="' + label + ' ' + (i + 1) + '"><span class="ph-num">' + (i + 1) + '</span></button>').join('') + '</div>'
-    : '<div class="meta">No photos.</div>';
-
-  // Interim protection: bold heading, then the sentence
-  const heading = interimHeading(h);
-  let interim = '';
-  if (h.status !== 'corrected') {   // corrected during visit: no interim protection
-    interim = (heading ? '<div><strong>' + esc(heading) + '</strong></div>' : missing) +
-              (h.interimText ? '<div class="wu-text">' + escLines(h.interimText) + '</div>' : '');
-  }
-
-  // Status
-  let statusBody = statusPill(h.status);
-  if (h.status === 'corrected') {
-    statusBody += '<div class="wu-text" style="margin-top:6px"><strong>Abatement:</strong> ' +
-                  (h.abatementNote ? escLines(h.abatementNote) : missing) + '</div>';
-  }
-
-  html += '<div class="card">' +
-    sec('Standard', h.standard ? '<div class="wu-text"><strong>' + esc(h.standard) + '</strong></div>' : missing) +
-    sec('Standard Text', text(h.standardText)) +
-    sec('Condition', condition) +
-    sec('Hazardous Condition Photos', photoGrid(h.photos, 'Hazardous condition photo')) +
-    (h.status === 'corrected' ? sec('Abatement Photos', photoGrid(h.abatementPhotos, 'Abatement photo')) : '') +
-    sec('Potential Effect', text(h.potentialEffect)) +
-    sec('Recommended Action', text(h.recommendedAction) + (controlLevel(h.control) ? '<div class="ctl-line">Level of control: ' + controlTagHtml(h.control) + '</div>' : '')) +
-    (h.status === 'corrected' ? '' : sec('Interim Protection', interim)) +
-    sec('Status', statusBody) +
+  // Main card: name, project and location, Attributed To, date, then photos
+  const photos = h.photos || [];
+  html += '<div class="hzd-card hzd-main">' +
+    '<div class="hzd-t">' + esc(title) + '</div>' +
+    '<div class="hzd-s">' + esc([insp.company, h.location].filter(Boolean).join(' · ')) + '</div>' +
+    '<div class="hzd-l2">Attributed To</div>' +
+    '<div class="hzd-who">' + (attributed ? esc(attributed) : missing) + (dateTxt ? ' · ' + esc(dateTxt) : '') + '</div>' +
+    (photos.length
+      ? '<div class="hzd-ph">' + photos.map((id, i) =>
+          '<button type="button" class="ph" data-id="' + esc(id) + '" aria-label="Open photo ' + (i + 1) + '">' +
+          '<img data-photo="' + esc(id) + '" alt="Hazard photo ' + (i + 1) + '"></button>').join('') +
+        '<div class="hzd-cap">Inspection Photo' + (photos.length > 1 ? 's (' + photos.length + ')' : '') + (dateTxt ? ' · ' + esc(dateTxt) : '') + '</div></div>'
+      : '<button type="button" class="hzd-noph" id="addPhBtn">' + I('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>') + '<span>No photos yet · Tap to add</span></button>') +
   '</div>';
 
-  // Dec 3, 2026: come back to an open hazard later and document the correction in one tap.
-  if (h.status !== 'corrected') {
-    html += '<button type="button" class="btn btn-close-hz" id="closeHzBtn">&#10003; Close Hazard &amp; Add Abatement</button>' +
-      '<div class="hint" style="text-align:center">Corrected while you were on site? Add the abatement photo and note.</div>';
+  // Recommended Action highlighted first (what has to be done), then the rest of the write-up
+  html += '<div class="hzd-card hzd-req"><div class="hzd-l">Recommended Action</div>' + text(h.recommendedAction) +
+    (controlLevel(h.control) ? '<div class="ctl-line">Level of control: ' + controlTagHtml(h.control) + '</div>' : '') + '</div>';
+
+  html += box('Standard', (h.standard ? '<div class="hzd-std">' + esc(h.standard) + '</div>' : missing) +
+    ((h.standardText || '').trim() ? '<div class="hzd-p hzd-muted">' + escLines(h.standardText) + '</div>' : ''));
+  html += box('Condition', text(h.observation) +
+    '<div class="hzd-p">Location: ' + (h.location ? esc(h.location) : missing) + '</div>' +
+    '<div class="hzd-p">Attributed To: ' + (attributed ? esc(attributed) : missing) + '</div>');
+  html += box('Potential Effect', text(h.potentialEffect));
+  if (!closed) {
+    const heading = interimHeading(h);
+    html += box('Interim Protection', (heading ? '<div class="hzd-std">' + esc(heading) + '</div>' : missing) +
+      (h.interimText ? '<div class="hzd-p">' + escLines(h.interimText) + '</div>' : ''));
   } else {
-    html += '<button type="button" class="btn btn-secondary" id="closeHzBtn" style="margin-top:16px">&#128247; Add or Change Abatement</button>';
+    const ab = h.abatementPhotos || [];
+    html += box('Abatement', (h.abatementNote ? '<div class="hzd-p">' + escLines(h.abatementNote) + '</div>' : missing) +
+      (ab.length ? '<div class="hzd-ph hzd-ph2">' + ab.map((id, i) =>
+        '<button type="button" class="ph" data-id="' + esc(id) + '" aria-label="Open abatement photo ' + (i + 1) + '"><img data-photo="' + esc(id) + '" alt="Abatement photo ' + (i + 1) + '"></button>').join('') + '</div>' : ''));
   }
 
   // Previous / next item, for walking through the list
   const list = insp.hazards;
   const idx = num - 1;
   if (list.length > 1) {
-    html += '<div class="btn-row">' +
-      '<button type="button" class="btn btn-secondary btn-small" id="prevBtn"' + (idx === 0 ? ' disabled style="visibility:hidden"' : '') + '>&#8592; Item ' + (idx) + '</button>' +
-      '<button type="button" class="btn btn-secondary btn-small" id="nextBtn"' + (idx === list.length - 1 ? ' disabled style="visibility:hidden"' : '') + '>Item ' + (idx + 2) + ' &#8594;</button>' +
+    html += '<div class="hzd-nav">' +
+      '<button type="button" class="hzd-lnk" id="prevBtn"' + (idx === 0 ? ' disabled style="visibility:hidden"' : '') + '>&#8592; Item ' + idx + '</button>' +
+      '<button type="button" class="hzd-lnk" id="nextBtn"' + (idx === list.length - 1 ? ' disabled style="visibility:hidden"' : '') + '>Item ' + (idx + 2) + ' &#8594;</button>' +
     '</div>';
   }
 
-  html += '<button type="button" class="btn btn-secondary" id="dupHzBtn" style="margin-top:16px">&#10697; Duplicate Hazard</button>' +
-    '<div class="hint" style="text-align:center">Same hazard somewhere else or with another employer: copies this write-up into a new item.</div>';
-  html += '<div style="margin-top:24px"><button type="button" class="btn btn-danger" id="delHzBtn">Delete Hazard Item</button></div>';
+  // Other actions, kept quiet below the write-up
+  html += '<div class="hzd-more">' +
+    '<button type="button" class="hzd-sec" id="addHzBtn">+ Add Hazard</button>' +
+    '<button type="button" class="hzd-sec" id="dupHzBtn">&#10697; Duplicate</button>' +
+  '</div>' +
+  '<div class="hint" style="text-align:center">Duplicate copies this write-up for the same hazard somewhere else or with another employer.</div>' +
+  '<button type="button" class="hzd-del" id="delHzBtn">Delete Hazard Item</button>';
+  html += '</div>';
   app.innerHTML = html;
+
   document.getElementById('dupHzBtn').onclick = () => {
     duplicateFrom = { inspId: insp.id, fromItem: idx + 1, hazard: h };
     go('#/insp/' + insp.id + '/hazard/new');
   };
-
+  document.getElementById('addHzBtn').onclick = () => go('#/insp/' + insp.id + '/hazard/new');
+  const addPh = document.getElementById('addPhBtn');
+  if (addPh) addPh.onclick = () => go(hazardHash(insp.id, h.id, true));
   if (list.length > 1) {
     // replace() keeps Back going straight to the inspection, not through every item
     if (idx > 0) document.getElementById('prevBtn').onclick = () => location.replace(hazardHash(insp.id, list[idx - 1].id));
     if (idx < list.length - 1) document.getElementById('nextBtn').onclick = () => location.replace(hazardHash(insp.id, list[idx + 1].id));
   }
   document.getElementById('delHzBtn').onclick = () => deleteHazard(insp, h);
-  document.getElementById('closeHzBtn').onclick = () => go('#/insp/' + insp.id + '/hazard/' + h.id + '/close');
   showPhotos(app);
   app.querySelectorAll('button.ph').forEach(b => { b.onclick = () => openLightbox(b.dataset.id); });
 
+  const closeHz = () => go('#/insp/' + insp.id + '/hazard/' + h.id + '/close');
   setActions([
-    makeButton('Edit Item', 'btn-secondary', () => go(hazardHash(insp.id, h.id, true))),
-    makeButton('+ Add Hazard', 'btn-primary', () => go('#/insp/' + insp.id + '/hazard/new'))
+    makeButton('Edit Item', 'btn-secondary hz-edit', () => go(hazardHash(insp.id, h.id, true))),
+    closed ? makeButton('Abatement', 'btn-primary hz-fix', closeHz)
+           : makeButton('\u2713 Mark Corrected', 'btn-primary hz-fix', closeHz)
   ]);
 }
 
@@ -11186,6 +11276,7 @@ function render() {
   applyTheme();   // dark mode on/off for this screen (report screens stay light)
   document.getElementById('app').classList.remove('es-screen');   // Spanish screens keep normal capitals
   updateTabbar(view, id);   // Dec 8, 2026: bottom tab bar on the main screens
+  document.body.classList.remove('hz-v2');   // Dec 26, 2026: Hazard Details look, added by renderHazardView
   document.body.classList.toggle('home-v2', !view && setupComplete());   // Dec 9, 2026: new Home look
   // Dec 6, 2026: no background pictures behind Projects or My Inspections any more (Aldo's call).
   // The old bg-site / bg-insp styles are still in the CSS but are never switched on.
