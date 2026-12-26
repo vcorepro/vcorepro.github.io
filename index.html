@@ -2726,6 +2726,14 @@ html.dark body #app .hzd-cb.call { background: #2563EB; border-color: #2563EB; c
 html body #app a.hzd-cb.call, html body #app a.hzd-cb.call:visited { color: #fff !important; }
 html body #app a.hzd-cb.call svg { stroke: #fff !important; }
 html body #app a.hzd-cb:not(.call) { color: #111827 !important; } html.dark body #app a.hzd-cb:not(.call) { color: #F3F4F6 !important; }
+/* Dec 26, 2026 (Aldo): red tags on Hazard Details are solid red with white letters (status tag and High Priority banner) */
+html body.hz-v2 #bar .hzd-tag.r, html.dark body.hz-v2 #bar .hzd-tag.r { background: #DC2626 !important; color: #fff !important; }
+html body #app .hzd-ban.r, html.dark body #app .hzd-ban.r { background: #DC2626 !important; border-color: #DC2626 !important; color: #fff !important; }
+html body #app .hzd-ban .hzd-days { margin-left: auto; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+/* Dec 26, 2026 (Aldo): "Exposing Employer" is the sub-header, so it's bold; the company name under it is regular */
+html body #app .hzd-l2 { font-weight: 700 !important; color: #111827 !important; font-size: 15px !important; }
+html body #app .hzd-who { font-weight: 400 !important; color: #374151 !important; }
+html.dark body #app .hzd-l2 { color: #F3F4F6 !important; } html.dark body #app .hzd-who { color: #D1D5DB !important; }
 /* Dec 12, 2026: VCORE level of control */
 .ctl-pick { display: flex; flex-direction: column; gap: 8px; }
 .ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
@@ -8917,7 +8925,8 @@ function renderHazardView(insp, h) {
 
   // Status tag in the top bar, at the right: "Open · 24d" or "Corrected"
   const bar = document.getElementById('bar');
-  bar.insertAdjacentHTML('beforeend', '<span class="hzd-tag ' + (closed ? 'g' : 'r') + '">' + (closed ? 'Corrected' : 'Open · ' + days + 'd') + '</span>');
+  // Dec 26, 2026 (Aldo): status pill at the top right removed; the banner below shows the status.
+  void bar;
 
   const missing = '<span class="wu-missing">Not entered</span>';
   const text = v => (v || '').trim() ? '<div class="hzd-p">' + escLines(v) + '</div>' : missing;
@@ -8938,14 +8947,15 @@ function renderHazardView(insp, h) {
   html += closed
     ? '<div class="hzd-ban g">' + I('<path d="M5 12.5l4.5 4.5L19 7.5"/>') + 'Corrected' + (h.interimCategory ? ' · ' + esc(h.interimCategory) : '') + '</div>'
     : '<div class="hzd-ban ' + (high ? 'r' : 'a') + '">' + I('<path d="M12 3L22 20H2z"/><path d="M12 10v4.5M12 17.2v.1"/>') +
-      (high ? 'High Priority' : 'Open Hazard') + (h.interimCategory ? ' · ' + esc(h.interimCategory) : '') + '</div>';
+      (high ? 'High Priority' : 'Open Hazard') + (h.interimCategory ? ' · ' + esc(h.interimCategory) : '') +
+      '<span class="hzd-days">' + days + 'd open</span></div>';   // days open moved here from the removed top-right pill
 
   // Main card: name, project and location, Attributed To, date, then photos
   const photos = h.photos || [];
   html += '<div class="hzd-card hzd-main">' +
     '<div class="hzd-t">' + esc(title) + '</div>' +
     '<div class="hzd-s">' + esc([insp.company, h.location].filter(Boolean).join(' · ')) + '</div>' +
-    '<div class="hzd-l2">Attributed To</div>' +
+    '<div class="hzd-l2">Attributed To</div>' +   // Dec 26, 2026 (Aldo): back to "Attributed To" (the employer it's written under, any role)
     '<div class="hzd-who">' + (attributed ? esc(attributed) : missing) + (dateTxt ? ' · ' + esc(dateTxt) : '') + '</div>' +
     (photos.length
       ? '<div class="hzd-ph">' + photos.map((id, i) =>
@@ -8962,18 +8972,46 @@ function renderHazardView(insp, h) {
      No contact for that employer: falls back to the general contractor's contacts, then to an
      "Add contact" button. */
   if (!closed) {
-    const same = (a, b) => (a || '').trim().toLowerCase() === (b || '').trim().toLowerCase();
-    const all = insp.contacts || [];
-    let who = all.filter(c => attributed && same(c.company, attributed));
+    /* Dec 26, 2026 (Aldo): find the contact even when it was entered on a different visit or the
+       company is spelled a little differently ("Carter Construction" = "Carter Construction, LLC").
+       Looks in this visit first, then other visits to the same project (newest first), then any
+       visit. Duplicate people (same name and phone) are shown once. */
+    const coKey = n => String(n || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9 ]+/g, ' ')
+      .replace(/\b(inc|llc|l l c|co|corp|corporation|company|ltd|incorporated)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    const same = (a, b) => !!coKey(a) && coKey(a) === coKey(b);
+    const pool = [insp].concat(
+      inspections.filter(v => v !== insp && v.projectId && v.projectId === insp.projectId).sort((a, b) => (b.date || '').localeCompare(a.date || '')),
+      inspections.filter(v => v !== insp && !(v.projectId && v.projectId === insp.projectId)).sort((a, b) => (b.date || '').localeCompare(a.date || '')));
+    const findFor = company => {
+      const seen = new Set(), out = [];
+      for (const v of pool) {
+        (v.contacts || []).forEach(c => {
+          if (!same(c.company, company)) return;
+          const k = (c.name || '').trim().toLowerCase() + '|' + (c.phone || '').replace(/\D/g, '');
+          if (seen.has(k)) return; seen.add(k); out.push(c);
+        });
+        if (out.length && v === insp) break;          // this visit has them: don't mix in older ones
+      }
+      return out;
+    };
+    let who = attributed ? findFor(attributed) : [];
     let fallback = '';
     if (!who.length && insp.generalContractor && !same(insp.generalContractor, attributed)) {
-      who = all.filter(c => same(c.company, insp.generalContractor));
+      who = findFor(insp.generalContractor);
       if (who.length) fallback = insp.generalContractor;
     }
-    const me = loadCompany().consultantName || '';
-    const note = 'Open hazard at ' + (insp.company || 'the site') + ': ' + title +
-      (h.location ? ' (' + h.location + ')' : '') + (h.standard ? ', ' + h.standard : '') +
-      '. Please correct it and let me know when it is done.' + (me ? ' - ' + me : '');
+    /* Dec 26, 2026 (Aldo): follow-up reminder that abatement isn't complete yet. Filled into Text and
+       Email; you can change it before sending. Nothing sends until you press send. */
+    const co = loadCompany();
+    const me = co.consultantName || '';
+    const sig = [me, co.firmName].filter(Boolean).join(', ');
+    const note = 'Reminder: abatement has not been completed yet for this hazard.\n\n' +
+      'Hazard: ' + title + (h.standard ? ' (29 CFR ' + h.standard + ')' : '') + '\n' +
+      'Project: ' + (insp.company || '') + '\n' +
+      (h.location ? 'Location: ' + h.location + '\n' : '') +
+      'Identified: ' + (dateTxt || '') + ' (' + days + ' day' + (days === 1 ? '' : 's') + ' open)\n\n' +
+      'Please correct it as soon as possible and reply with a photo once it is fixed. Thank you.' +
+      (sig ? '\n\n' + sig : '');
     const CALL = I('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>');
     const TEXT = I('<path d="M4 5h16v11H8l-4 4z"/>');
     const MAIL = I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>');
@@ -8985,7 +9023,7 @@ function renderHazardView(insp, h) {
         '<div class="hzd-ct-b">' +
           (tel ? '<a class="hzd-cb call" href="tel:' + esc(tel) + '">' + CALL + 'Call</a>' +
                  '<a class="hzd-cb" href="sms:' + esc(tel) + '?body=' + encodeURIComponent(note) + '">' + TEXT + 'Text</a>' : '') +
-          (c.email ? '<a class="hzd-cb" href="mailto:' + esc(c.email) + '?subject=' + encodeURIComponent('Open hazard: ' + title) + '&body=' + encodeURIComponent(note) + '">' + MAIL + 'Email</a>' : '') +
+          (c.email ? '<a class="hzd-cb" href="mailto:' + esc(c.email) + '?subject=' + encodeURIComponent('Reminder: abatement not completed - ' + title + (h.standard ? ' (' + h.standard + ')' : '')) + '&body=' + encodeURIComponent(note) + '">' + MAIL + 'Email</a>' : '') +
           (!tel && !c.email ? '<span class="hzd-ct-none">No phone or email entered</span>' : '') +
         '</div></div>';
     };
