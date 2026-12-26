@@ -2707,6 +2707,25 @@ html body #app .hp .hp-off i { width: 7px; height: 7px; border-radius: 50%; back
 html body #app .hp .hp-off.is-off { color: #92400E; } html body #app .hp .hp-off.is-off i { background: #D97706; }
 html.dark body #app .hp .hp-off { color: #B6BDCB; } html.dark body #app .hp .hp-off i { background: #4ADE80; }
 html.dark body #app .hp .hp-off.is-off { color: #FBBF24; } html.dark body #app .hp .hp-off.is-off i { background: #FBBF24; }
+/* Dec 26, 2026 (Aldo): Contact card on Hazard Details */
+html body #app .hzd-ct + .hzd-ct { border-top: 1px solid #E5E7EB; margin-top: 12px; padding-top: 12px; }
+html body #app .hzd-ct-n { font-size: 17px; font-weight: 700; color: #111827; }
+html body #app .hzd-ct-r { font-size: 14px; color: #4B5563; margin-top: 2px; }
+html body #app .hzd-ct-fb { font-size: 13.5px; color: #92400E; margin-bottom: 8px; }
+html body #app .hzd-ct-b { display: flex; gap: 8px; margin-top: 10px; }
+html body #app .hzd-cb { flex: 1; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; border: 1px solid #D1D5DB; background: #fff; color: #111827; font-size: 15px; font-weight: 600; text-decoration: none; }
+html body #app .hzd-cb svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html body #app .hzd-cb.call { background: #2563EB; border-color: #2563EB; color: #fff; }
+html body #app .hzd-ct-none { font-size: 14px; color: #6B7280; }
+html body #app .hzd-addct { width: 100%; margin-top: 10px; }
+html.dark body #app .hzd-ct + .hzd-ct { border-top-color: #2A3447; }
+html.dark body #app .hzd-ct-n { color: #F3F4F6; } html.dark body #app .hzd-ct-r, html.dark body #app .hzd-ct-none { color: #B6BDCB; }
+html.dark body #app .hzd-ct-fb { color: #FBBF24; }
+html.dark body #app .hzd-cb { background: #182133; border-color: #3A465C; color: #F3F4F6; }
+html.dark body #app .hzd-cb.call { background: #2563EB; border-color: #2563EB; color: #fff; }
+html body #app a.hzd-cb.call, html body #app a.hzd-cb.call:visited { color: #fff !important; }
+html body #app a.hzd-cb.call svg { stroke: #fff !important; }
+html body #app a.hzd-cb:not(.call) { color: #111827 !important; } html.dark body #app a.hzd-cb:not(.call) { color: #F3F4F6 !important; }
 /* Dec 12, 2026: VCORE level of control */
 .ctl-pick { display: flex; flex-direction: column; gap: 8px; }
 .ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
@@ -8936,6 +8955,48 @@ function renderHazardView(insp, h) {
       : '<button type="button" class="hzd-noph" id="addPhBtn">' + I('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>') + '<span>No photos yet · Tap to add</span></button>') +
   '</div>';
 
+  /* Dec 26, 2026 (Aldo): Contact card - who to call about this hazard, right under the main card.
+     Shows the contacts entered for the employer the hazard is attributed to (Employers and contacts
+     on the inspection). Call, Text and Email buttons open the phone's own apps; Text and Email come
+     with a short note about the hazard already filled in, which you can change before sending.
+     No contact for that employer: falls back to the general contractor's contacts, then to an
+     "Add contact" button. */
+  if (!closed) {
+    const same = (a, b) => (a || '').trim().toLowerCase() === (b || '').trim().toLowerCase();
+    const all = insp.contacts || [];
+    let who = all.filter(c => attributed && same(c.company, attributed));
+    let fallback = '';
+    if (!who.length && insp.generalContractor && !same(insp.generalContractor, attributed)) {
+      who = all.filter(c => same(c.company, insp.generalContractor));
+      if (who.length) fallback = insp.generalContractor;
+    }
+    const me = loadCompany().consultantName || '';
+    const note = 'Open hazard at ' + (insp.company || 'the site') + ': ' + title +
+      (h.location ? ' (' + h.location + ')' : '') + (h.standard ? ', ' + h.standard : '') +
+      '. Please correct it and let me know when it is done.' + (me ? ' - ' + me : '');
+    const CALL = I('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>');
+    const TEXT = I('<path d="M4 5h16v11H8l-4 4z"/>');
+    const MAIL = I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>');
+    const person = c => {
+      const tel = (c.phone || '').replace(/[^0-9+]/g, '');
+      return '<div class="hzd-ct">' +
+        '<div class="hzd-ct-n">' + esc(c.name || '(No name)') + '</div>' +
+        '<div class="hzd-ct-r">' + esc([c.role, c.company].filter(Boolean).join(' · ')) + (tel ? ' · ' + esc(fmtPhone(c.phone)) : '') + '</div>' +
+        '<div class="hzd-ct-b">' +
+          (tel ? '<a class="hzd-cb call" href="tel:' + esc(tel) + '">' + CALL + 'Call</a>' +
+                 '<a class="hzd-cb" href="sms:' + esc(tel) + '?body=' + encodeURIComponent(note) + '">' + TEXT + 'Text</a>' : '') +
+          (c.email ? '<a class="hzd-cb" href="mailto:' + esc(c.email) + '?subject=' + encodeURIComponent('Open hazard: ' + title) + '&body=' + encodeURIComponent(note) + '">' + MAIL + 'Email</a>' : '') +
+          (!tel && !c.email ? '<span class="hzd-ct-none">No phone or email entered</span>' : '') +
+        '</div></div>';
+    };
+    html += '<div class="hzd-card hzd-contact"><div class="hzd-l">Contact</div>' +
+      (fallback ? '<div class="hzd-ct-fb">No contact entered for ' + esc(attributed) + '. General contractor:</div>' : '') +
+      (who.length ? who.map(person).join('')
+        : '<div class="hzd-p hzd-muted">No contact entered' + (attributed ? ' for ' + esc(attributed) : '') + '.</div>' +
+          '<button type="button" class="hzd-sec hzd-addct" id="addCtBtn">+ Add Contact</button>') +
+    '</div>';
+  }
+
   // Recommended Action highlighted first (what has to be done), then the rest of the write-up
   html += '<div class="hzd-card hzd-req"><div class="hzd-l">Recommended Action</div>' + text(h.recommendedAction) +
     (controlLevel(h.control) ? '<div class="ctl-line">Level of control: ' + controlTagHtml(h.control) + '</div>' : '') + '</div>';
@@ -8982,6 +9043,8 @@ function renderHazardView(insp, h) {
     go('#/insp/' + insp.id + '/hazard/new');
   };
   document.getElementById('addHzBtn').onclick = () => go('#/insp/' + insp.id + '/hazard/new');
+  const addCt = document.getElementById('addCtBtn');
+  if (addCt) addCt.onclick = () => go('#/edit/' + insp.id);   // Employers and contacts are on the visit's edit screen
   const addPh = document.getElementById('addPhBtn');
   if (addPh) addPh.onclick = () => go(hazardHash(insp.id, h.id, true));
   if (list.length > 1) {
