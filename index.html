@@ -2755,6 +2755,39 @@ html body #app .fp-it input { flex: none; width: 28px; height: 28px; min-height:
 .fp-it em { font-style: normal; font-size: 14px; color: #4B5563; }
 html.dark .fp-note { background: #3d3020; color: #FDE68A; } html.dark .fp-it + .fp-it { border-top-color: #2A3447; } html.dark .fp-it em { color: #9CA3AF; }
 .fp-print { margin: 10px 0; font-size: 10.5pt; } .fp-print ul { margin: 2px 0 6px; padding-left: 18px; } .fp-print ul { columns: 2; column-gap: 24px; } .fp-print li { margin: 1px 0; break-inside: avoid; } .fp-print li span { font-size: 9pt; color: #374151; } .fp-pg > b { font-size: 11pt; }
+/* Dec 27, 2026 (Aldo): training slides */
+body.pres-on { overflow: hidden; }
+#pres { position: fixed; inset: 0; z-index: 99999; display: flex; flex-direction: column; background: #fff; color: #111827; outline: 0; font-family: inherit; text-transform: none; padding-bottom: env(safe-area-inset-bottom); }
+#pres * { box-sizing: border-box; }
+#pres .pr-top { display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 16px; background: #000232; color: #fff; font-size: 16px; font-weight: 600; }
+#pres .pr-top span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#pres .pr-x { width: 48px; height: 48px; border: 0; background: none; color: #fff; font-size: 32px; line-height: 1; cursor: pointer; }
+#pres .pr-bar { height: 5px; background: #DBE3F5; } #pres .pr-bar i { display: block; height: 100%; background: #2966ff; }
+#pres .pr-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
+#pres .pr-pic { flex: 0 1 auto; background: #EEF4FF; display: flex; justify-content: center; }
+#pres .pr-pic svg, #pres .pr-pic img { display: block; width: 100%; max-height: 38vh; object-fit: contain; }
+#pres .pr-txt { flex: 1; padding: 16px 18px; }
+#pres h2 { margin: 0 0 10px; font-size: 27px; line-height: 1.15; font-weight: 700; color: #000232; text-transform: none; letter-spacing: 0; }
+#pres ul { margin: 0; padding-left: 22px; } #pres li { margin: 0 0 8px; font-size: 20px; line-height: 1.3; } #pres li::marker { color: #2966ff; }
+#pres .pr-ask { margin-top: 12px; padding: 11px 14px; border-radius: 12px; background: #FEF3C7; color: #78350F; font-size: 18px; font-weight: 600; line-height: 1.3; }
+#pres .pr-std { margin-top: 12px; font-size: 14px; color: #4B5563; }
+#pres .pr-cover { margin: auto; padding: 24px; text-align: center; } #pres .pr-body.start, #pres .pr-body.end { background: #000232; color: #fff; }
+#pres h1 { margin: 0 0 14px; font-size: 40px; line-height: 1.1; color: #fff; text-transform: none; } #pres .pr-cover p { margin: 6px 0; font-size: 20px; color: #DBE3F5; }
+#pres .pr-foot { display: grid; grid-template-columns: 1fr 1.7fr 1fr; gap: 10px; padding: 10px 12px; border-top: 1px solid #E5E7EB; background: #fff; }
+#pres .pr-foot button { min-height: 54px; border: 1.5px solid #CBD5E1; border-radius: 12px; background: #fff; color: #111827; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer; }
+#pres .pr-foot button:disabled { opacity: .35; } #pres .pr-foot .pr-go { background: #2563EB; border-color: #2563EB; color: #fff; } #pres .pr-foot .pr-go.on { background: #15803D; border-color: #15803D; }
+@media (orientation: landscape) {
+  #pres .pr-body.item { flex-direction: row; } #pres .pr-pic { flex: 0 0 48%; align-items: center; } #pres .pr-pic svg, #pres .pr-pic img { max-height: 100%; }
+  #pres .pr-top { padding-top: 0; padding-bottom: 0; } #pres .pr-foot { padding: 6px 12px; } #pres .pr-foot button { min-height: 44px; }
+  #pres .pr-txt { overflow-y: auto; margin: auto 0; flex: 1; max-height: 100%; }
+  #pres li { font-size: clamp(17px, 2.3vw, 40px); } #pres h2 { font-size: clamp(23px, 3.4vw, 60px); } #pres .pr-ask { font-size: clamp(16px, 2vw, 34px); } #pres h1 { font-size: clamp(34px, 6vw, 96px); } #pres .pr-std { font-size: clamp(13px, 1.2vw, 20px); }
+}
+@media (orientation: landscape) and (max-height: 480px) {   /* phone turned sideways: everything on one screen */
+  #pres .pr-x { height: 36px; } #pres .pr-foot { padding: 5px 12px; } #pres .pr-foot button { min-height: 42px; font-size: 17px; }
+  #pres .pr-txt { padding: 8px 16px; } #pres h2 { font-size: 21px; margin-bottom: 6px; } #pres li { font-size: 16.5px; margin-bottom: 4px; line-height: 1.25; }
+  #pres .pr-ask { margin-top: 6px; padding: 7px 11px; font-size: 15px; line-height: 1.25; } #pres .pr-std { margin-top: 5px; font-size: 12.5px; }
+}
+@media print { #pres { display: none; } }
 @keyframes nbpHint { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-4px); } }
 /* Dec 26, 2026 (Aldo): small offline note under "Dashboard" */
 html body #app .hp .hp-proj { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 2px; }
@@ -11209,6 +11242,153 @@ function fpPrintHtml(t) {
       : '<div>No items checked off yet.</div>') + '</div>';
 }
 
+/* ---------- Training slides (Dec 27, 2026, Aldo's idea) ----------
+   Full-screen slides built into the app, so they work with no signal. The slides follow the equipment
+   picked on the sheet (fpGroups). "Covered" checks the item off on the training record and moves on.
+   FP_SLIDES = crew wording and picture for an item id. An item with no entry still gets a slide with its
+   outline wording and no picture.
+   PLACEHOLDER PICTURES: the drawings in SLIDE_ART. To use a photo instead, put it in SLIDE_PHOTO by item id,
+   for example SLIDE_PHOTO.p4 = 'data:image/webp;base64,...'. A photo always wins over the drawing. */
+const SLIDE_PHOTO = {};
+const FP_SLIDES = {
+  c1: { t: 'Fall hazards on this site', b: ['Open sides and edges', 'Floor holes and skylights', 'Leading edges'], ask: 'Where could you fall here today?' },
+  c2: { t: 'When do you need protection?', b: ['Generally at 6 feet or more above a lower level', 'Scaffolds, ladders and steel erection have their own rules', 'Not sure? Stop and ask'], ask: 'Which areas on this job are 6 feet or higher?' },
+  c3: { t: 'Materials near an edge', b: ['Keep materials and tools back from the edge', 'Know the safe way to move a load near an edge', 'Stay under overhead protection where it is set up'], ask: 'Where do we store materials on this level?' },
+  p1: { t: 'The three parts: A, B, C', b: ['A: Anchor', 'B: Body harness', 'C: Connector (the lanyard)', 'All three have to work together'], ask: 'Trainer: set up and take down the system while the crew watches.' },
+  p2: { t: 'Inspect it before every use', b: ['Webbing: cuts, burns, fraying', 'Stitching: loose or pulled', 'D-rings and snaphooks: cracks, bends, rust', 'Label: there and readable'], ask: 'Everyone: inspect the harness in your hands now.' },
+  p3: { t: 'Wear it right', b: ['D-ring in the center of your back, near shoulder level', 'Straps flat, not twisted', 'Snug on the chest and legs'], ask: 'Everyone: put it on. Check your partner\'s fit.' },
+  p4: { t: 'Tie off to a strong anchor', b: ['5,000 pounds for each person attached', 'Or a system designed and used under a qualified person', 'Use only the approved anchors'], ask: 'Point to the approved anchors on this job.' },
+  p5: { t: 'Where not to tie off', b: ['Never to a guardrail', 'Never to a hoist', 'Not sure it is an anchor? Do not use it'], ask: 'What do we have here that looks strong but is not an anchor?' },
+  p6: { t: 'Hook it up right', b: ['Locking snaphooks only', 'Do not hook two snaphooks together', 'Do not hook back onto the webbing unless it is made for that'], ask: 'Everyone: connect, then tug to be sure it locked.' },
+  p7: { t: 'Will you clear what is below?', b: ['Free fall: 6 feet at most', 'Add the distance it takes to slow you down', 'You must never hit a lower level'], ask: 'Trainer: work out the clearance for this job with the crew.' },
+  p8: { t: 'After a fall, take it out of service', b: ['Tag it and take it away', 'A competent person inspects it', 'No one uses it until that person says it is safe'], ask: 'Where do we put damaged equipment?' },
+  p9: { t: 'Rescue has to be fast', b: ['Know who does the rescue', 'Know what equipment they will use', 'Call for help right away'], ask: 'If you fell here, how would we get you down?' },
+  mf1: { t: 'Read the manufacturer\'s manual', b: ['Setup, limits, inspection and care', 'Use the manual for the exact model you have', 'Keep a copy on site'], ask: 'Trainer: show the crew where the manual is kept.' }
+};
+const SLIDE_ART = (() => {
+  const N = '#132C5E', L = '#D4EE3B', B = '#BFD9F8', C = '#94A3B8', R = '#DC2626', G = '#15803D', O = '#F97316';
+  const svg = x => '<svg viewBox="0 0 400 240" role="img" aria-hidden="true">' + x + '</svg>';
+  const tx = (x, y, s, o) => { o = o || {}; return '<text x="' + x + '" y="' + y + '" font-size="' + (o.z || 16) + '" font-weight="700" fill="' + (o.c || N) + '" text-anchor="' + (o.a || 'middle') + '">' + s + '</text>'; };
+  const ln = (a, b, c, d, col, w, x) => '<line x1="' + a + '" y1="' + b + '" x2="' + c + '" y2="' + d + '" stroke="' + col + '" stroke-width="' + (w || 4) + '" stroke-linecap="round" ' + (x || '') + '/>';
+  const rc = (x, y, w, h, f, r) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r || 0) + '" fill="' + f + '"/>';
+  // Feet at x,y. About 104 tall at size 1. o.arms = [left hand, right hand]; o.h = harness; o.back = seen from behind
+  const man = (x, y, s, o) => { o = o || {}; const a = o.arms || [[-25, -44], [25, -44]];
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')' + (o.rot ? ' rotate(' + o.rot + ' 0 -60)' : '') + '">' +
+      ln(-14, -74, a[0][0], a[0][1], N, 9) + ln(14, -74, a[1][0], a[1][1], N, 9) +
+      rc(-13, -46, 11, 44, N, 3) + rc(2, -46, 11, 44, N, 3) + rc(-16, -6, 15, 7, '#0B1B3D', 3) + rc(1, -6, 15, 7, '#0B1B3D', 3) +
+      rc(-17, -82, 34, 42, L, 8) + rc(-17, -56, 34, 5, '#fff') + rc(-10, -82, 4, 42, '#fff') + rc(6, -82, 4, 42, '#fff') +
+      '<circle cx="0" cy="-93" r="9.500" fill="' + N + '"/><path d="M-12 -95a12 12 0 0 1 24 0z" fill="#fff" stroke="' + N + '" stroke-width="2"/>' + ln(-14, -95, 14, -95, N, 3) +
+      (o.h ? ln(-11, -81, 9, -46, O, 4) + ln(11, -81, -9, -46, O, 4) + ln(-13, -46, 13, -46, O, 4) + ln(-12, -30, -3, -33, O, 4) + ln(12, -30, 3, -33, O, 4) +
+        '<circle cx="0" cy="-66" r="4" fill="none" stroke="#334155" stroke-width="2.500"/>' : '') + '</g>'; };
+  const bad = (x, y, r) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + R + '"/>' + ln(x - r * .4, y - r * .4, x + r * .4, y + r * .4, '#fff', r * .25) + ln(x + r * .4, y - r * .4, x - r * .4, y + r * .4, '#fff', r * .25);
+  const ok = (x, y, r) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + G + '"/><path d="M' + (x - r * .45) + ' ' + y + 'l' + r * .3 + ' ' + r * .35 + 'l' + r * .55 + ' ' + (-r * .65) + '" fill="none" stroke="#fff" stroke-width="' + r * .25 + '" stroke-linecap="round" stroke-linejoin="round"/>';
+  const dim = (x, a, b, c) => ln(x, a + 3, x, b - 3, c, 3) + ln(x - 8, a, x + 8, a, c, 3) + ln(x - 8, b, x + 8, b, c, 3);
+  const warn = (x, y) => '<path d="M' + x + ' ' + (y - 16) + 'l17 30h-34z" fill="#FBBF24" stroke="' + N + '" stroke-width="3" stroke-linejoin="round"/>' + ln(x, y - 5, x, y + 4, N, 3.5) + ln(x, y + 9, x, y + 9.1, N, 4);
+  const hook = (x, y, r) => '<g transform="translate(' + x + ' ' + y + ') rotate(' + (r || 0) + ')"><circle cx="0" cy="-34" r="8" fill="none" stroke="#475569" stroke-width="6"/><path d="M0 -26v8c-18 4 -20 40 2 42c20 0 20 -20 16 -28" fill="none" stroke="#475569" stroke-width="8" stroke-linecap="round"/><path d="M3 -16l15 11" stroke="' + O + '" stroke-width="6" stroke-linecap="round"/></g>';
+  const harness = (x, y, s) => '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')" fill="none" stroke="' + O + '" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M-28 -80C-46 -60 -46 -10 -36 20M28 -80C46 -60 46 -10 36 20"/><path d="M-28 -80L0 -32L-36 20M28 -80L0 -32L36 20"/><path d="M-36 20q36 12 72 0"/>' +
+    '<ellipse cx="-24" cy="54" rx="17" ry="30" transform="rotate(8 -24 54)"/><ellipse cx="24" cy="54" rx="17" ry="30" transform="rotate(-8 24 54)"/><path d="M-20 -58h40" stroke-width="8"/>' +
+    '<circle cx="0" cy="-30" r="11" stroke="#475569" stroke-width="6" fill="#fff"/></g>';
+  const tag = (x, y, s, px, py, a) => ln(px, py, x, y - 5, C, 2) + tx(a === 'end' ? x - 5 : x + 5, y, s, { a: a, z: 15 });
+  const beam = rc(40, 14, 320, 16, C, 2) + rc(40, 14, 320, 5, '#64748B', 2);
+  return {
+    c1: svg(rc(0, 160, 96, 16, C) + rc(150, 160, 130, 16, C) + rc(0, 226, 400, 14, B) + man(210, 160, 1.15) + warn(123, 135) + tx(123, 198, 'Hole') + warn(312, 135) + tx(322, 198, 'Open edge')),
+    c2: svg(rc(0, 104, 220, 14, C) + rc(150, 118, 14, 108, B) + rc(30, 118, 14, 108, B) + rc(0, 226, 400, 14, C) + man(120, 104, .92) + dim(262, 104, 226, R) + tx(280, 160, '6 feet', { a: 'start', z: 24, c: R }) + tx(280, 184, 'or more', { a: 'start', z: 18, c: R })),
+    c3: svg(rc(0, 176, 330, 16, C) + rc(322, 160, 8, 18, O) + [0, 1, 2, 3].map(i => rc(24, 160 - i * 17, 104, 13, i % 2 ? '#D6A35C' : '#C08A3E', 2)).join('') + man(170, 176, 1) + ln(208, 150, 312, 150, G, 3) + ln(208, 143, 208, 157, G, 3) + ln(312, 143, 312, 157, G, 3) + tx(262, 138, 'Keep back', { c: G }) + tx(330, 212, 'Edge', { z: 14 })),
+    p1: svg(beam + rc(192, 26, 16, 12, '#334155', 2) + '<path d="M200 38C184 62 214 84 200 118" fill="none" stroke="#334155" stroke-width="5"/>' + rc(195, 72, 10, 24, L, 3) + man(200, 236, 1.45, { h: 1 }) + rc(0, 236, 400, 4, C) +
+      tag(262, 52, 'A  Anchor', 208, 34, 'start') + tag(262, 90, 'C  Connector', 206, 84, 'start') + tag(262, 170, 'B  Body harness', 214, 166, 'start')),
+    p2: svg(harness(200, 122, 1.12) + tag(292, 70, 'D-ring', 212, 88, 'start') + tag(108, 66, 'Webbing', 156, 66, 'end') + tag(108, 156, 'Stitching', 158, 146, 'end') + rc(232, 100, 22, 28, '#fff', 3) + ln(237, 108, 249, 108, N, 2) + ln(237, 114, 249, 114, N, 2) + ln(237, 120, 245, 120, N, 2) + tag(292, 140, 'Label', 254, 118, 'start')),
+    p3: svg('<g transform="translate(-34 0)">' + man(170, 330, 2.75, { h: 1 }) + '</g>' + ok(258, 92, 17) + tx(284, 90, 'D-ring', { a: 'start', z: 20, c: G }) + tx(284, 112, 'center of back', { a: 'start', z: 14 }) + ln(150, 148, 244, 102, G, 3)),
+    p4: svg(beam + '<path d="M184 12h32v28h-32z" fill="none" stroke="' + O + '" stroke-width="7" stroke-linejoin="round"/>' + ln(200, 44, 200, 96, '#334155', 6) + '<circle cx="200" cy="104" r="9" fill="none" stroke="#334155" stroke-width="6"/><path d="M146 118h108l22 104h-152z" fill="' + N + '"/>' + tx(200, 172, '5,000 lb', { c: '#fff', z: 28 }) + tx(200, 198, 'per person', { c: '#fff', z: 16 }) + ok(330, 70, 20)),
+    p5: svg(ln(30, 90, 170, 90, C, 9) + ln(30, 134, 170, 134, C, 9) + ln(48, 90, 48, 196, C, 9) + ln(152, 90, 152, 196, C, 9) + rc(14, 194, 172, 12, C) + '<path d="M100 92c-10 30 30 40 16 78" fill="none" stroke="' + O + '" stroke-width="5"/>' + bad(100, 56, 22) + tx(100, 230, 'Guardrail', { c: R }) +
+      ln(204, 20, 204, 220, B, 3) + rc(232, 78, 150, 16, C, 2) + '<path d="M292 72h30v30h-30z" fill="none" stroke="' + O + '" stroke-width="7"/><path d="M307 104c-10 26 14 40 0 70" fill="none" stroke="#334155" stroke-width="5"/>' + ok(307, 44, 22) + tx(307, 230, 'Approved anchor', { c: G })),
+    p6: svg(hook(72, 122, 90) + hook(136, 122, -90) + bad(104, 46, 22) + tx(104, 222, 'Hook to hook', { c: R }) + ln(204, 20, 204, 220, B, 3) + '<g transform="translate(300 132) scale(1.500)">' + hook(0, 0, 0) + '</g>' + ok(362, 60, 20) + tx(306, 222, 'Locking hook', { c: G })),
+    p7: svg(rc(120, 4, 120, 10, C, 2) + rc(176, 12, 12, 9, '#334155', 2) + rc(0, 78, 136, 12, C) + ln(182, 20, 182, 122, '#334155', 3) + man(182, 176, .62, { h: 1, arms: [[-26, -92], [26, -92]] }) + rc(0, 226, 400, 14, C) + tx(196, 32, 'Anchor', { a: 'start', z: 13 }) +
+      '<path d="M150 84v40m-7 -9l7 9l7 -9" fill="none" stroke="' + R + '" stroke-width="3"/>' +
+      dim(262, 56, 108, R) + tx(276, 87, 'Free fall: 6 ft max', { a: 'start', z: 13, c: R }) + dim(262, 110, 176, '#B45309') + tx(276, 148, 'Slowing down', { a: 'start', z: 13, c: '#B45309' }) + dim(262, 178, 226, G) + tx(276, 207, 'Room to spare', { a: 'start', z: 13, c: G })),
+    p8: svg(harness(140, 122, 1.12) + ln(176, 150, 236, 130, '#334155', 3) + '<g transform="rotate(6 296 140)">' + rc(232, 96, 134, 92, R, 8) + '<circle cx="244" cy="130" r="5" fill="#fff"/>' + tx(302, 134, 'DO NOT', { c: '#fff', z: 22 }) + tx(302, 162, 'USE', { c: '#fff', z: 22 }) + '</g>'),
+    p9: svg(rc(0, 56, 92, 184, B) + rc(0, 50, 104, 12, C) + ln(96, 50, 136, 92, '#334155', 3) + man(138, 152, .68, { h: 1, arms: [[-20, -34], [28, -84]] }) + rc(0, 230, 400, 10, C) +
+      ln(290, 206, 226, 160, O, 9) + rc(256, 196, 96, 20, O, 4) + '<circle cx="276" cy="222" r="11" fill="' + N + '"/><circle cx="332" cy="222" r="11" fill="' + N + '"/>' + man(212, 152, .68, { h: 1, arms: [[-34, -78], [24, -50]] }) + rc(188, 124, 48, 5, O) + ln(190, 124, 190, 156, O, 4) + ln(234, 124, 234, 156, O, 4) + rc(186, 152, 52, 8, O, 2) + tx(310, 60, 'Have a plan', { z: 18 }) + tx(310, 82, 'before you start', { z: 14 })),
+    mf1: svg('<path d="M200 62C170 40 110 40 66 52v136c44 -12 104 -12 134 10c30 -22 90 -22 134 -10V52C290 40 230 40 200 62z" fill="#fff" stroke="' + N + '" stroke-width="6" stroke-linejoin="round"/>' + ln(200, 62, 200, 198, N, 5) + '<g transform="translate(133 118) scale(.52)">' + harness(0, 0, 1) + '</g>' + [84, 104, 124, 144].map((y, i) => ln(226, y, i === 3 ? 270 : 308, y - 4, C, 6)).join(''))
+  };
+})();
+let presState = null;   // { id, i } while slides are showing; remembers the slide if you leave and come back
+let presLock = null, presKeys = null;
+function closePresent() {
+  const el = document.getElementById('pres'); if (!el) return;
+  el.remove(); document.body.classList.remove('pres-on');
+  if (presKeys) { document.removeEventListener('keydown', presKeys); presKeys = null; }
+  if (presLock) { presLock.release().catch(() => {}); presLock = null; }
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+window.addEventListener('hashchange', () => { if (!/\/present$/.test(location.hash)) closePresent(); });
+function renderPresent(t) {
+  if (!fpCount(t)) return location.replace('#/train/' + t.id);
+  renderTraining(t);
+  closePresent();
+  const slides = [{ kind: 'start' }];
+  fpGroups(t).forEach(g => g.items.forEach(i => slides.push({ kind: 'item', g: g, it: i })));
+  slides.push({ kind: 'end' });
+  if (!presState || presState.id !== t.id) presState = { id: t.id, i: 0 };
+  const el = document.createElement('div');
+  el.id = 'pres'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Training slides');
+  document.body.appendChild(el); document.body.classList.add('pres-on');
+  if (navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { if (document.getElementById('pres')) presLock = l; else l.release(); }).catch(() => {});
+  const move = n => { presState.i = Math.max(0, Math.min(slides.length - 1, presState.i + n)); draw(); };
+  const leave = () => location.replace('#/train/' + t.id);
+  const cover = id => {
+    const d = new Set(t.fp.done || []);
+    if (!d.has(id)) { d.add(id); t.fp.done = Array.from(d); t.updatedAt = new Date().toISOString(); if (!saveTrainings()) return; }
+    move(1);
+  };
+  const draw = () => {
+    const i = Math.min(presState.i, slides.length - 1), s = slides[i], done = new Set(t.fp.done || []);
+    let body, main;
+    if (s.kind === 'start') {
+      body = '<div class="pr-cover"><h1>' + esc(t.title || 'Fall Protection Training') + '</h1><p>' +
+        esc(FP_SYSTEMS.filter(x => t.fp.sys.includes(x.id)).map(x => x.name).join(', ')) + '</p><p>' + esc(prettyDate(t.date)) + (t.trainer ? ' &middot; ' + esc(t.trainer) : '') + '</p></div>';
+      main = '<button type="button" class="pr-go" data-a="next">Start</button>';
+    } else if (s.kind === 'end') {
+      const left = fpCount(t) - fpDone(t);
+      body = '<div class="pr-cover"><h1>Questions?</h1><p>' + (left ? left + ' item' + (left === 1 ? '' : 's') + ' not checked off yet' : 'Every item is checked off') + '</p></div>';
+      main = '<button type="button" class="pr-go" data-a="sign">Sign In</button>';
+    } else {
+      const c = FP_SLIDES[s.it[0]] || { t: s.it[2], b: s.it[3].split(/(?<=\.)\s+/) };
+      const pic = SLIDE_PHOTO[s.it[0]] ? '<img src="' + SLIDE_PHOTO[s.it[0]] + '" alt="">' : SLIDE_ART[s.it[0]] || '';
+      body = (pic ? '<div class="pr-pic">' + pic + '</div>' : '') + '<div class="pr-txt"><h2>' + esc(c.t) + '</h2><ul>' + c.b.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+        (c.ask ? '<div class="pr-ask">' + esc(c.ask) + '</div>' : '') + '<div class="pr-std">' + esc(s.it[1]) + '</div></div>';
+      main = '<button type="button" class="pr-go' + (done.has(s.it[0]) ? ' on' : '') + '" data-a="cover">' + (done.has(s.it[0]) ? '&#10003; Covered' : 'Covered') + '</button>';
+    }
+    el.innerHTML = '<div class="pr-top"><span>' + esc(s.kind === 'item' ? s.g.name : 'Training') + '</span><span>' + (i + 1) + ' / ' + slides.length + '</span>' +
+        '<button type="button" class="pr-x" data-a="close" aria-label="Close slides">&times;</button></div>' +
+      '<div class="pr-bar"><i style="width:' + (i / (slides.length - 1) * 100) + '%"></i></div>' +
+      '<div class="pr-body ' + s.kind + '">' + body + '</div>' +
+      '<div class="pr-foot"><button type="button" data-a="prev"' + (i ? '' : ' disabled') + '>Back</button>' + main +
+        '<button type="button" data-a="next"' + (i < slides.length - 1 ? '' : ' disabled') + '>' + (s.kind === 'item' && !done.has(s.it[0]) ? 'Skip' : 'Next') + '</button></div>';
+    el.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
+      const a = b.dataset.a;
+      if (a === 'next') move(1); else if (a === 'prev') move(-1); else if (a === 'close') leave();
+      else if (a === 'cover') cover(s.it[0]); else if (a === 'sign') { presState = null; location.replace('#/train/' + t.id + '/sign'); }
+    });
+  };
+  let x0 = null, y0 = 0;
+  el.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+  el.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
+  });
+  el.tabIndex = -1; el.focus();
+  // On the document, not el: redrawing a slide drops the focus, and a clicker must keep working.
+  presKeys = e => {   // laptop or slide clicker
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Escape') leave();
+  };
+  document.addEventListener('keydown', presKeys);
+  draw();
+}
+
 /* ---------- Training sheet details: topics and who has signed ---------- */
 function renderTraining(t) {
   const insp = t.inspectionId ? findInspection(t.inspectionId) : null;
@@ -11280,7 +11460,10 @@ function renderTraining(t) {
     }
   };
   setActions([
-    makeButton('Print Sheet', 'btn-secondary', () => { reportAnim.start('Building your sign-in sheet', 'sheet'); go('#/train/' + t.id + '/print'); }),
+    ...(fpCount(t) ? [makeButton('Slides', 'btn-secondary', () => {
+      if (document.documentElement.requestFullscreen && matchMedia('(pointer: coarse)').matches) document.documentElement.requestFullscreen().catch(() => {});
+      go('#/train/' + t.id + '/present'); })] : []),
+    makeButton(fpCount(t) ? 'Print' : 'Print Sheet', 'btn-secondary', () => { reportAnim.start('Building your sign-in sheet', 'sheet'); go('#/train/' + t.id + '/print'); }),
     makeButton('+ Sign In', 'btn-primary', () => go('#/train/' + t.id + '/sign'))
   ]);
 }
@@ -11953,6 +12136,7 @@ function render() {
     if (parts[2] === 'sign') return renderSignIn(t);
     if (parts[2] === 'es') return renderTalkSpanish(t);
     if (parts[2] === 'print') return renderTrainingPrint(t);
+    if (parts[2] === 'present') return renderPresent(t);
     return renderTraining(t);
   }
 
