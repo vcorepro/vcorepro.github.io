@@ -2742,6 +2742,19 @@ html.dark body #app .hp .hp-g2 .c-amber .hr-ic { background: #3d3020 !important;
 .tn-tag { display: inline-block; align-self: flex-start; width: fit-content; margin: 4px 0 3px; padding: 2px 9px; border-radius: 999px; font-size: 13px; font-weight: 600; }
 .tn-tag.talk { background: #CCFBF1; color: #115E59; } .tn-tag.training { background: #EDE9FE; color: #5B21B6; }
 html.dark .tn-tag.talk { background: #134E4A; color: #99F6E4; } html.dark .tn-tag.training { background: #33285A; color: #DDD6FE; }
+/* Dec 27, 2026 (Aldo): fall protection training outline */
+.fp-pick { margin: 14px 0; padding: 14px; border: 2px solid #2563EB; border-radius: 14px; }
+.fp-sum { margin-top: 10px; font-size: 16px; }
+.fp-note { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: #FEF3C7; color: #78350F; font-size: 15px; line-height: 1.35; }
+.fp-gh { font-size: 18px; font-weight: 700; }
+html body #app .fp-it, html body #app .fp-it * { text-transform: none !important; }
+html body #app .fp-it { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 12px 0; font-weight: 400; cursor: pointer; }
+.fp-it + .fp-it { border-top: 1px solid #E5E7EB; }
+html body #app .fp-it input { flex: none; width: 28px; height: 28px; min-height: 0; margin: 0; accent-color: #15803D; }
+.fp-it b { display: block; font-size: 17px; font-weight: 600; } .fp-it .fp-say { display: block; font-size: 16px; line-height: 1.4; margin: 2px 0; }
+.fp-it em { font-style: normal; font-size: 14px; color: #4B5563; }
+html.dark .fp-note { background: #3d3020; color: #FDE68A; } html.dark .fp-it + .fp-it { border-top-color: #2A3447; } html.dark .fp-it em { color: #9CA3AF; }
+.fp-print { margin: 10px 0; font-size: 10.5pt; } .fp-print ul { margin: 2px 0 6px; padding-left: 18px; } .fp-print ul { columns: 2; column-gap: 24px; } .fp-print li { margin: 1px 0; break-inside: avoid; } .fp-print li span { font-size: 9pt; color: #374151; } .fp-pg > b { font-size: 11pt; }
 @keyframes nbpHint { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-4px); } }
 /* Dec 26, 2026 (Aldo): small offline note under "Dashboard" */
 html body #app .hp .hp-proj { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 2px; }
@@ -7597,7 +7610,7 @@ function renderTrainingList(want) {
     draw();
   });
   document.getElementById('tlOpen').onclick = () => go('#/library');
-  document.getElementById('tnTalk').onclick = () => go(SHEET_KIND.talk.newHash);
+  document.getElementById('tnTalk').onclick = () => go(inspections.length ? SHEET_KIND.talk.newHash : '#/library');   // no site walks yet: open the Talk Library
   document.getElementById('tnTrain').onclick = () => go(SHEET_KIND.training.newHash);
   setActions([]);
 }
@@ -10716,7 +10729,22 @@ function renderTrainingForm(existing, fromInspId, newKind) {
           '<div class="tp-chips" id="t-chips">' + TOPICS.map(c =>
             '<button type="button" class="chip" data-topic="' + esc(c) + '" aria-pressed="' + picked.has(c.toLowerCase()) + '">' + esc(c) + '</button>').join('') +
             '<button type="button" class="chip chip-other" id="t-other">+ Other</button></div>' +
-          '<div class="field-error" id="err-topics" hidden>Pick at least one topic.</div>') +
+          '<div class="field-error" id="err-topics" hidden>Pick at least one topic.</div>' +
+          '<div class="fp-pick" id="fp-pick" hidden><label style="margin-top:0">Fall Protection Used <span class="req">*</span></label>' +
+            '<div class="hint" style="margin-top:0">Tap everything this crew uses. The training outline is built from your picks.</div>' +
+            '<div class="tp-chips" id="fp-chips">' + FP_SYSTEMS.map(s => '<button type="button" class="chip" data-fps="' + s.id + '" aria-pressed="' +
+              (((t.fp || {}).sys || []).includes(s.id)) + '">' + esc(s.name) + '</button>').join('') + '</div>' +
+            '<div class="field-error" id="err-fp" hidden>Pick at least one.</div>' +
+            '<div id="srl-pick" hidden><label>Self-Retracting Lifeline Class <span class="req">*</span></label>' +
+              '<div class="hint" style="margin-top:0">Check the label. The class decides how it is set up.</div>' +
+              '<div class="tp-chips" id="srl-chips">' + SRL_CLASSES.map(c => '<button type="button" class="chip" data-srl="' + c[0] + '" aria-pressed="' +
+                (((t.fp || {}).srl || []).includes(c[0])) + '">' + c[1] + '</button>').join('') + '</div>' +
+              '<div class="hint"><b>Class 1:</b> anchor at or above the D-ring only.<br><b>Class 2:</b> anchor above or below the D-ring, rated for edges.</div>' +
+              '<div class="field-error" id="err-srl" hidden>Pick the class.</div></div>' +
+            '<label for="fp-gear">Equipment Make and Model</label>' +
+            '<input id="fp-gear" type="text" placeholder="From the label or manual" value="' + esc((t.fp || {}).gear || '') + '">' +
+            '<div class="hint">Prints on the record, so it shows which manual was used.</div>' +
+            '<div class="fp-sum" id="fp-sum"></div></div>') +
 
       '<label for="t-title">' + K.titleLbl + ' <span class="req">*</span></label>' +
       '<input id="t-title" type="text" autocapitalize="words" placeholder="' + K.ph + '" value="' + esc(t.title) + '">' +
@@ -10794,6 +10822,27 @@ function renderTrainingForm(existing, fromInspId, newKind) {
     };
   });
 
+  // Dec 27, 2026 (Aldo): Fall Protection picked -> choose the systems used; the outline is built from them.
+  const fpPick = document.getElementById('fp-pick');
+  const fpSys = () => Array.from(document.querySelectorAll('#fp-chips .chip[aria-pressed="true"]')).map(b => b.dataset.fps);
+  const srlCls = () => fpSys().includes('srl') ? Array.from(document.querySelectorAll('#srl-chips .chip[aria-pressed="true"]')).map(b => b.dataset.srl) : [];
+  const fpDraw = () => {
+    if (!fpPick) return;
+    document.getElementById('srl-pick').hidden = !fpSys().includes('srl');
+    fpPick.hidden = !fpOn(pickedTopics());
+    const sys = fpSys(), notes = FP_SYSTEMS.filter(s => sys.includes(s.id) && s.note);
+    document.getElementById('fp-sum').innerHTML = sys.length
+      ? '<b>' + fpCount({ fp: { sys, srl: srlCls() } }) + ' training items will be added.</b>' + notes.map(s => '<div class="fp-note"><b>' + esc(s.name) + ':</b> ' + esc(s.note) + '</div>').join('') : '';
+  };
+  if (fpPick) {
+    fpPick.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+      document.getElementById('err-fp').hidden = true; document.getElementById('err-srl').hidden = true; fpDraw();
+    });
+    document.getElementById('t-chips').addEventListener('click', fpDraw);   // runs after the chip's own tap
+    fpDraw();
+  }
+
   const fromSel = document.getElementById('t-from');
   const fillBtn = document.getElementById('t-fill');
   const updateFill = () => { fillBtn.hidden = !isTalk || !fromSel.value || !!t.libId; };
@@ -10837,6 +10886,15 @@ function renderTrainingForm(existing, fromInspId, newKind) {
     const typed = Array.from(document.querySelectorAll('.t-topic')).map(i => i.value.trim()).filter(Boolean);
     const allTopics = isTalk ? typed : mergeLists(pickedTopics(), typed);
     if (!isTalk && !allTopics.length) { document.getElementById('err-topics').hidden = false; showToast('Pick at least one topic.', true); return; }
+    const useFp = !isTalk && fpOn(allTopics);
+    if (useFp && !fpSys().length) {
+      fpPick.hidden = false; document.getElementById('err-fp').hidden = false; fpPick.scrollIntoView({ block: 'center' });
+      showToast('Pick the fall protection used.', true); return;
+    }
+    if (useFp && fpSys().includes('srl') && !srlCls().length) {
+      document.getElementById('err-srl').hidden = false; document.getElementById('srl-pick').scrollIntoView({ block: 'center' });
+      showToast('Pick the self-retracting lifeline class.', true); return;
+    }
     const now = new Date().toISOString();
     const fields = {
       title, date: v('t-date') || todayISO(), trainer: v('t-trainer'), site: v('t-site'), duration: v('t-dur'),
@@ -10846,6 +10904,7 @@ function renderTrainingForm(existing, fromInspId, newKind) {
       updatedAt: now
     };
     if (isTalk) fields.lang = lang;
+    if (useFp) fields.fp = { sys: fpSys(), srl: srlCls(), gear: v('fp-gear'), done: ((existing && existing.fp) || {}).done || [] };
     let target;
     if (existing) { Object.assign(existing, fields); target = existing; }
     else { target = Object.assign({ id: newId(), kind, attendees: [], createdAt: now }, fields); trainings.push(target); }
@@ -10860,6 +10919,167 @@ function renderTrainingForm(existing, fromInspId, newKind) {
   ]);
 }
 
+/* ---------- Fall Protection training outline (Dec 27, 2026, Aldo's idea) ----------
+   Pick the fall protection systems the crew uses; the app builds the outline from 29 CFR 1926.503(a)(2)
+   plus the 1926.502 rules for those systems. The trainer checks off what was covered and only the
+   checked items print. Checked against osha.gov (1926.501, .502, .503), Dec 27, 2026.
+   Plain words for the trainer, not the standard text. Saved on the sheet as t.fp = { sys: [ids], srl: [classes], gear: 'make and model', done: [item ids] }.
+   Item = [id, standard, heading, what to teach]. Ids are saved, so never reuse or rename one. */
+const FP_CORE = { id: 'core', name: 'Everyone', items: [
+  ['c1', '1926.503(a)(2)(i)', 'Fall hazards on this site', 'Walk the work area. Point out each open side, edge, hole and leading edge where someone could fall.'],
+  ['c2', '1926.503(a)(2)(viii)', 'When protection is required', 'Subpart M generally requires fall protection at 6 feet or more above a lower level. Scaffolds, ladders and steel erection have their own rules.'],
+  ['c3', '1926.503(a)(2)(vi)', 'Handling and storing materials', 'Show where materials and equipment are kept, how to move them safely near an edge, and how overhead protection is put up.']
+] };
+const FP_SYSTEMS = [
+  { id: 'rail', name: 'Guardrails', items: [
+    ['g1', '1926.503(a)(2)(ii)', 'Putting up, taking down and inspecting', 'Show the correct way to install, maintain, inspect and remove the guardrails used here.'],
+    ['g2', '1926.502(b)(1)', 'Top rail height', '42 inches above the walking surface, plus or minus 3 inches.'],
+    ['g3', '1926.502(b)(2)', 'Midrail', 'Halfway between the top rail and the walking surface, unless there is a wall or parapet at least 21 inches high. Screens or mesh can be used instead.'],
+    ['g4', '1926.502(b)(3)', 'Strength', 'The top rail must hold 200 pounds pushed outward or down. Report any loose, damaged or missing rail.'],
+    ['g5', '1926.502(b)(9)', 'Wire rope rails', 'If wire rope is the top rail, it is flagged with high-visibility material at least every 6 feet.'] ] },
+  { id: 'pfas', name: 'Harness and Lanyard', items: [
+    ['p1', '1926.503(a)(2)(ii)', 'Setting up and taking down', 'Show how to set up, maintain and take down the harness, connector and anchor used here.'],
+    ['p2', '1926.502(d)(21)', 'Inspect before each use', 'Check webbing, stitching, D-rings, snaphooks and labels. Take anything damaged out of service.'],
+    ['p3', '1926.502(d)(17)', 'Wearing it right', 'The D-ring sits in the center of the back, near shoulder level. Have each person put the harness on and check the fit.'],
+    ['p4', '1926.502(d)(15)', 'Anchor points', 'Each anchor holds 5,000 pounds per person, or is part of a system designed and used under a qualified person with a safety factor of at least 2. Show the approved anchors.'],
+    ['p5', '1926.502(d)(23)', 'Where not to tie off', 'Do not tie off to guardrails or hoists.'],
+    ['p6', '1926.502(d)(5)-(6)', 'Snaphooks', 'Use locking snaphooks only. Do not hook them to each other or back onto the webbing unless they are made for it.'],
+    ['p7', '1926.502(d)(16)', 'Free fall and clearance', 'Free fall is no more than 6 feet, and no one can hit a lower level. Work out the clearance needed for this job.'],
+    ['p8', '1926.502(d)(19)', 'After a fall', 'Take the equipment out of service until a competent person inspects it and says it can be used again.'],
+    ['p9', '1926.502(d)(20)', 'Rescue', 'Explain how a person who falls will be rescued promptly, who does it and with what equipment.'],
+    ['mf1', 'Manufacturer\'s instructions', 'Manufacturer\'s manual', 'Go over the manual for the exact model used here. It covers setup, limits, inspection and care that this outline does not. Keep a copy on site.'] ] },
+  // Rope and rope grab (Aldo, Dec 27, 2026). The harness items (p1-p9) are always taught with it; see fpGroups.
+  { id: 'rope', name: 'Harness, Rope and Rope Grab', harness: true, items: [
+    ['r1', '1926.503(a)(2)(ii)-(iii)', 'Attaching the rope and rope grab', 'Show how to connect the rope to the anchor and put the rope grab on the right way up. Follow the arrow and the manufacturer\'s instructions, then tug it to see that it locks.'],
+    ['r2', '1926.503(a)(2)(iii)', 'Matching parts', 'The rope type and size, rope grab and lanyard must be made to work together. Check the labels.'],
+    ['r3', '1926.502(d)(10)', 'One person per rope', 'Each worker has a separate lifeline. Do not share a rope.'],
+    ['r4', '1926.502(d)(9), (d)(14)', 'Rope strength', 'The lifeline has a breaking strength of at least 5,000 pounds and is made of synthetic fiber.'],
+    ['r5', '1926.502(d)(11)', 'Protect the rope', 'Keep the rope from being cut or worn. Pad it where it runs over an edge.'],
+    ['r6', '1926.502(d)(16)', 'Where to keep the rope grab', 'Move it as you work and keep it as high on the rope as you can, with little slack. Free fall can never be more than 6 feet.'],
+    ['r7', '1926.502(d)(16)', 'Swing and rope length', 'Work below the anchor as much as possible so you do not swing into something. The rope must be long enough for the whole work area, with a stop at the end so the rope grab cannot slide off.'],
+    ['r8', '1926.502(d)(21)', 'Inspect before each use', 'Look along the whole rope for cuts, burns, fraying, knots and chemical damage. Check that the rope grab moves freely and locks.'],
+    ['mf2', 'Manufacturer\'s instructions', 'Manufacturer\'s manual', 'Go over the manual for the exact model used here. It covers setup, limits, inspection and care that this outline does not. Keep a copy on site.'] ] },
+  // Lifelines (Dec 27, 2026). harness: true = the harness items (p1-p9) are always taught with it.
+  { id: 'srl', name: 'Self-Retracting Lifeline', harness: true, classes: true, items: [
+    ['s0', 'ANSI/ASSP Z359.14-2021', 'Know the class first', 'Find the class on the label. It decides where the unit can be anchored and how it is set up.'],
+    ['s11', 'ANSI/ASSP Z359.14-2021', 'Class 1: anchor overhead only', 'Anchor at or above the D-ring on the back, never below it. Free fall is 2 feet or less.', '1'],
+    ['s12', 'ANSI/ASSP Z359.14-2021', 'Class 1: keep it off edges', 'It is not rated for edges. Do not use it where the line could go over an edge in a fall.', '1'],
+    ['s21', 'ANSI/ASSP Z359.14-2021', 'Class 2: where to anchor', 'It can be anchored above or below the D-ring when an overhead anchor is not possible. Free fall is never more than 6 feet.', '2'],
+    ['s22', 'ANSI/ASSP Z359.14-2021', 'Class 2: edges and clearance', 'It is rated for edges, but a low anchor means a longer fall. Use the manual for the setback from the edge and the clearance needed below.', '2'],
+    ['s31', 'ANSI/ASSP Z359.14-2021', 'Older unit or no class marked', 'Older units may say Class A, Class B or LE. Use the manual to find where it can be anchored. If you cannot confirm it, do not use it.', 'x'],
+    ['s1', '1926.503(a)(2)(ii)-(iii)', 'Hooking up', 'Show how to attach it to the anchor and the harness D-ring the way the manufacturer says for its class.'],
+    ['s2', '1926.502(d)(12)-(13)', 'Strength', 'If it limits free fall to 2 feet or less, it holds 3,000 pounds. If not, it holds 5,000 pounds. Check the label.'],
+    ['s3', '1926.502(d)(11)', 'Protect the line', 'Keep the line from being cut or worn.'],
+    ['s4', '1926.503(a)(2)(iii)', 'Keep it working', 'Let the line retract. Do not tie, clamp or knot it, and do not add a lanyard unless the manufacturer allows it.'],
+    ['s5', '1926.502(d)(16)', 'Swing', 'Work as close to under the anchor as you can, so a fall does not swing you into something or to a lower level.'],
+    ['s6', '1926.502(d)(21)', 'Inspect before each use', 'Pull the line out and check it for damage. Give it a sharp tug to see that it locks, and let it back in. Check the label and any fall indicator.'],
+    ['mf3', 'Manufacturer\'s instructions', 'Manufacturer\'s manual', 'Go over the manual for the exact model used here. It covers setup, limits, inspection and care that this outline does not. Keep a copy on site.'] ] },
+  { id: 'hll', name: 'Horizontal Lifeline', harness: true, items: [
+    ['l1', '1926.502(d)(8)', 'Qualified person', 'It is designed, installed and used under a qualified person as part of a complete fall arrest system with a safety factor of at least 2. Name that person.'],
+    ['l2', '1926.502(d)(8)', 'How many people', 'Never have more people on the line than it was designed for. State the limit for this line.'],
+    ['l3', '1926.502(d)(16)', 'Sag and clearance', 'The line sags when someone falls, so more clearance is needed below. Go over the clearance for this line.'],
+    ['l4', '1926.502(d)(6)', 'Connecting to the line', 'Use only a locking snaphook or connector made to attach to this horizontal lifeline.'],
+    ['l5', '1926.503(a)(2)(iii)', 'Passing supports', 'Show how to move past a support or get on and off the line without being unprotected.'],
+    ['l6', '1926.502(d)(21)', 'Inspect before each use', 'Check the line, end anchors, supports and tension for damage or changes. Do not use it if anything looks wrong.'],
+    ['mf4', 'Manufacturer\'s instructions', 'Manufacturer\'s manual', 'Go over the manual for the exact model used here. It covers setup, limits, inspection and care that this outline does not. Keep a copy on site.'] ] },
+  // Fall restraint (Aldo, Dec 27, 2026). The text of 1926.502 does not name restraint; OSHA accepts it by
+  // interpretation letter (Nov 2, 1995; Apr 20, 1998), so those items cite the letters.
+  { id: 'rest', name: 'Fall Restraint', items: [
+    ['t1', 'OSHA letter, Nov 2, 1995', 'What restraint does', 'It keeps you from reaching the edge, so you cannot fall. It is not made to stop a fall. If a fall is possible, use a fall arrest system instead.'],
+    ['t2', '1926.503(a)(2)(ii)', 'Setting up and taking down', 'Show how to set up, maintain, inspect and take down the restraint equipment used here.'],
+    ['t3', 'OSHA letter, Apr 20, 1998', 'Lanyard length', 'Set the length so the worker cannot get to any edge or hole. Walk it out in every direction before starting work.'],
+    ['t4', 'OSHA letter, Nov 2, 1995', 'Anchor points', 'OSHA suggests at least 3,000 pounds, or twice the most force expected to hold the person back. Show the approved anchors.'],
+    ['t5', 'OSHA letter, Apr 20, 1998', 'Belt or harness', 'Either one can be used for restraint. A body belt can never be used for fall arrest.'],
+    ['t6', '1926.503(a)(2)(iii)', 'When the work moves', 'Check the setup again when you change anchors, work near a corner, or a new hole or edge opens up.'],
+    ['mf5', 'Manufacturer\'s instructions', 'Manufacturer\'s manual', 'Go over the manual for the exact model used here. It covers setup, limits, inspection and care that this outline does not. Keep a copy on site.'] ],
+    note: 'Must be set so no one can reach the edge. If a fall is possible, use fall arrest. OSHA letter, Nov 2, 1995' },
+  { id: 'net', name: 'Safety Nets', items: [
+    ['n1', '1926.503(a)(2)(ii)', 'Putting up, taking down and inspecting', 'Show the correct way to install, maintain, inspect and remove the nets used here.'],
+    ['n2', '1926.502(c)(1)', 'Net location', 'As close as practical under the work, and never more than 30 feet below it.'],
+    ['n3', '1926.502(c)(4)', 'Testing', 'Nets are drop-tested before use, after being moved or repaired, and every 6 months, or certified in writing where a drop test is not reasonable.'],
+    ['n4', '1926.502(c)(5)', 'Inspection', 'Nets are inspected at least once a week and after anything that could damage them. Do not use a defective net.'],
+    ['n5', '1926.502(c)(6)', 'Debris', 'Remove fallen materials and tools as soon as possible, and before the next shift at the latest.'],
+    ['mf6', 'Manufacturer\'s instructions', 'Manufacturer\'s manual', 'Go over the manual for the exact model used here. It covers setup, limits, inspection and care that this outline does not. Keep a copy on site.'] ] },
+  { id: 'pos', name: 'Positioning Device', items: [
+    ['d1', '1926.503(a)(2)(ii)', 'Setting up and taking down', 'Show how to set up, maintain and take down the positioning equipment used here.'],
+    ['d2', '1926.502(e)(1)', 'Free fall', 'Rigged so a person cannot free fall more than 2 feet.'],
+    ['d3', '1926.502(e)(2)', 'Anchor points', 'Anchors hold 3,000 pounds or twice the possible impact load, whichever is greater.'],
+    ['d4', '1926.502(e)(9)', 'Inspect before each use', 'Look for wear and damage. Take anything defective out of service.'],
+    ['d5', '1926.501(b)(5)', 'Where it is allowed', 'Used on the face of formwork or rebar. Explain what protects the worker when climbing or moving to another spot.'],
+    ['mf7', 'Manufacturer\'s instructions', 'Manufacturer\'s manual', 'Go over the manual for the exact model used here. It covers setup, limits, inspection and care that this outline does not. Keep a copy on site.'] ] },
+  { id: 'line', name: 'Warning Line', items: [
+    ['w1', '1926.503(a)(2)(ii)', 'Putting up, taking down and inspecting', 'Show the correct way to install, maintain, inspect and remove the warning line.'],
+    ['w2', '1926.502(f)(1)', 'Distance from the edge', 'At least 6 feet from the roof edge. With mechanical equipment, 10 feet from edges the equipment runs toward.'],
+    ['w3', '1926.502(f)(2)', 'Height and flags', 'Line is 34 to 39 inches high and flagged at least every 6 feet.'],
+    ['w4', '1926.502(f)(3)', 'Who may cross it', 'Only workers doing roofing work in that area may be between the line and the edge.'],
+    ['w5', '1926.501(b)(10)', 'What goes with it', 'A warning line is not enough by itself. Name the second system used: guardrails, nets, harness or safety monitor.'] ],
+    note: 'Low-slope roofing work only, and used with a second system. 1926.501(b)(10)' },
+  { id: 'mon', name: 'Safety Monitor', items: [
+    ['m1', '1926.503(a)(2)(iv)', 'Each person\'s role', 'Explain what the monitor does and what each worker must do. Name the monitor.'],
+    ['m2', '1926.502(h)(1)', 'The monitor\'s job', 'A competent person on the same surface who can see the workers, is close enough to talk to them, and has no other duties that take attention away.'],
+    ['m3', '1926.502(h)(4)', 'Obey warnings', 'Follow the monitor\'s fall hazard warnings right away.'],
+    ['m4', '1926.502(h)(2)', 'No mechanical equipment', 'Mechanical equipment is not used or stored where a monitor is protecting low-slope roofing workers.'] ],
+    note: 'Low-slope roofing or a fall protection plan only. By itself, only on roofs 50 feet wide or less. 1926.501(b)(10)' },
+  { id: 'caz', name: 'Controlled Access Zone', items: [
+    ['z1', '1926.503(a)(2)(iii)', 'How the zone works', 'Show where the zone starts and ends, and how the control line is put up and taken down.'],
+    ['z2', '1926.502(g)(1)-(2)', 'Control line distance', 'Leading edge work: 6 to 25 feet from the edge (precast can be up to 60 feet). Overhand bricklaying: 10 to 15 feet.'],
+    ['z3', '1926.502(g)(3)', 'Line height and flags', 'Line is 39 to 45 inches high (up to 50 for overhand bricklaying) and flagged at least every 6 feet.'],
+    ['z4', '1926.502(g)(2)(iv), (k)(9)', 'Who may enter', 'Only the workers doing that work may enter. Name them.'] ],
+    note: 'Overhand bricklaying, or work under a fall protection plan. 1926.501(b)(9), 1926.502(k)' },
+  { id: 'cov', name: 'Hole Covers', items: [
+    ['h1', '1926.501(b)(4)', 'Holes and skylights', 'Show the holes and skylights on this site and how each one is protected.'],
+    ['h2', '1926.502(i)(2)', 'Strength', 'Covers hold at least twice the weight of the workers, equipment and materials that may be on them.'],
+    ['h3', '1926.502(i)(3)', 'Secured', 'Covers are secured so wind, equipment or people cannot move them.'],
+    ['h4', '1926.502(i)(4)', 'Marked', 'Covers are color coded or marked HOLE or COVER. Never remove one without protecting the hole.'] ] },
+  { id: 'plan', name: 'Fall Protection Plan', items: [
+    ['f1', '1926.503(a)(2)(vii)', 'Each person\'s role in the plan', 'Go over the written plan and what each worker does under it.'],
+    ['f2', '1926.502(k)(3)-(4)', 'Where the plan is', 'Show where the plan is kept on site and name the competent person in charge of it.'],
+    ['f3', '1926.502(k)(7), (k)(9)', 'Controlled areas', 'Point out the areas covered by the plan and name who is allowed in them.'] ],
+    note: 'Leading edge, precast or residential work only, when regular systems are shown to be infeasible or more dangerous. 1926.502(k)' },
+  { id: 'mech', name: 'Equipment on Low-Slope Roof', items: [
+    ['e1', '1926.503(a)(2)(v)', 'Limits on mechanical equipment', 'Explain where mechanical equipment may and may not be used during roofing work.'],
+    ['e2', '1926.502(f)(4)', 'Protected areas only', 'Equipment is used or stored only where a warning line, guardrail or harness system protects the workers.'] ] }
+];
+// Self-retracting lifeline classes, picked before the outline is built. Saved as t.fp.srl.
+const SRL_CLASSES = [['1', 'Class 1'], ['2', 'Class 2'], ['x', 'Older or Not Marked']];
+const FP_TOPIC = 'fall protection';
+function fpOn(topics) { return (topics || []).some(x => (x || '').trim().toLowerCase() === FP_TOPIC); }
+function fpGroups(t) {
+  const on = (t && t.fp && t.fp.sys) || [];
+  if (!on.length) return [];
+  const add = !on.includes('pfas') && FP_SYSTEMS.some(s => s.harness && on.includes(s.id));   // lifelines alone still need the harness items
+  return [FP_CORE].concat(FP_SYSTEMS.filter(s => on.includes(s.id) || (add && s.id === 'pfas'))
+    .map(s => s.id === 'rope' ? Object.assign({}, s, { name: 'Rope and Rope Grab' }) : add && s.id === 'pfas' ? Object.assign({}, s, { name: 'Harness' })
+      : s.classes ? Object.assign({}, s, { items: s.items.filter(i => !i[4] || (t.fp.srl || []).includes(i[4])) }) : s));
+}
+function fpCount(t) { return fpGroups(t).reduce((n, g) => n + g.items.length, 0); }
+function fpDone(t) { const d = new Set((t.fp && t.fp.done) || []); return fpGroups(t).reduce((n, g) => n + g.items.filter(i => d.has(i[0])).length, 0); }
+
+/* On the training sheet: the outline, one check box per item. */
+function fpOutlineHtml(t) {
+  const d = new Set((t.fp && t.fp.done) || []);
+  return '<div class="section-title" id="fpTitle">Training Outline (' + fpDone(t) + '/' + fpCount(t) + ')</div>' +
+    '<div class="hint" style="margin-top:0">Check each item as you cover it. Only checked items print.</div>' +
+    fpGroups(t).map(g => '<div class="card fp-grp"><div class="fp-gh">' + esc(g.name) + '</div>' +
+      (g.note ? '<div class="fp-note">' + esc(g.note) + '</div>' : '') +
+      g.items.map(i => '<label class="fp-it"><input type="checkbox" data-fp="' + i[0] + '"' + (d.has(i[0]) ? ' checked' : '') + '>' +
+        '<span><b>' + esc(i[2]) + '</b><span class="fp-say">' + esc(i[3]) + '</span><em>' + esc(i[1]) + '</em></span></label>').join('') + '</div>').join('') +
+    '<div class="hint">Retrain when the site or equipment changes, or when someone shows they did not keep the skill. 1926.503(c)</div>';
+}
+/* On the printed sheet: what was covered. */
+function fpPrintHtml(t) {
+  if (!fpCount(t)) return '';
+  const d = new Set((t.fp && t.fp.done) || []);
+  const gs = fpGroups(t).map(g => ({ g, it: g.items.filter(i => d.has(i[0])) })).filter(x => x.it.length);
+  return '<div class="fp-print"><div class="tk-ptitle">Fall protection systems used</div><div>' +
+      esc(FP_SYSTEMS.filter(s => t.fp.sys.includes(s.id)).map(s => s.name + (s.classes && (t.fp.srl || []).length ? ' (' + SRL_CLASSES.filter(c => t.fp.srl.includes(c[0])).map(c => c[1]).join(', ') + ')' : '')).join(', ')) + '</div>' +
+      (t.fp.gear ? '<div><b>Equipment:</b> ' + esc(t.fp.gear) + '</div>' : '') +
+    '<div class="tk-ptitle">Training covered (29 CFR 1926.503)</div>' +
+    (gs.length ? gs.map(x => '<div class="fp-pg"><b>' + esc(x.g.name) + '</b><ul>' + x.it.map(i =>
+      '<li>' + esc(i[2]) + ' <span>(' + esc(i[1]) + ')</span></li>').join('') + '</ul></div>').join('')
+      : '<div>No items checked off yet.</div>') + '</div>';
+}
+
 /* ---------- Training sheet details: topics and who has signed ---------- */
 function renderTraining(t) {
   const insp = t.inspectionId ? findInspection(t.inspectionId) : null;
@@ -10871,7 +11091,7 @@ function renderTraining(t) {
   app.innerHTML =
     '<div class="card">' +
       kv('Type', K.one) + kv(K.titleLbl, esc(t.title)) + kv('Date', esc(prettyDate(t.date))) + kv(K.leader, esc(t.trainer)) +
-      kv('Company / site', esc(t.site)) + kv('Duration', esc(t.duration)) +
+      kv('Company / site', esc(t.site)) + kv('Duration', esc(t.duration)) + (fpCount(t) ? kv('Equipment', esc(t.fp.gear)) : '') +
       kv(sheetKind(t) === 'talk' ? 'Employees expected' : 'Employees to be trained', t.expected ? esc(t.expected) : '') +
       kv('From the Talk Library', t.libId && findLib(t.libId) ? esc(findLib(t.libId).std) : '') +
       kv('Based on inspection', insp ? esc((insp.company || 'Untitled') + ' – ' + prettyDate(insp.date)) : '') +
@@ -10885,6 +11105,8 @@ function renderTraining(t) {
       : (t.topics || []).length
       ? '<div class="card"><ul class="plain">' + t.topics.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>'
       : '<div class="card meta">No topics listed. Tap Edit to add them.</div>') +
+    (sheetKind(t) === 'training' && fpOn(t.topics) ? (fpCount(t) ? fpOutlineHtml(t)
+      : '<div class="card meta">Tap <strong>Edit Details</strong> and pick the fall protection used to build the training outline.</div>') : '') +
     '<div class="section-title">Signed in (' + people.length + (t.expected ? ' of ' + esc(t.expected) : '') + ')</div>' +
     (people.length
       ? people.map((a, i) =>
@@ -10896,7 +11118,7 @@ function renderTraining(t) {
       : '<div class="card meta">No one has signed yet. Tap <strong>+ Sign In</strong> below.</div>') +
     '<div class="btn-row" style="margin-top:16px">' +
       '<button type="button" class="btn btn-secondary" id="trEdit">Edit Details</button>' +
-      '<button type="button" class="btn btn-secondary" id="trPrint">Print Sheet</button>' +
+      // Dec 27, 2026 (Aldo): second Print Sheet button removed; the one in the bottom bar stays
     '</div>' +
     '<div style="margin-top:12px"><button type="button" class="btn btn-danger" id="trDel">Delete ' + K.one + '</button></div>';
 
@@ -10910,9 +11132,15 @@ function renderTraining(t) {
       if (saveTrainings()) { deletePhotos([a.sig]); renderTraining(t); }
     };
   });
+  app.querySelectorAll('[data-fp]').forEach(c => c.onchange = () => {
+    const d = new Set(t.fp.done || []);
+    if (c.checked) d.add(c.dataset.fp); else d.delete(c.dataset.fp);
+    t.fp.done = Array.from(d); t.updatedAt = new Date().toISOString();
+    if (!saveTrainings()) { c.checked = !c.checked; return; }
+    document.getElementById('fpTitle').textContent = 'Training Outline (' + fpDone(t) + '/' + fpCount(t) + ')';
+  });
   document.getElementById('trEdit').onclick = () => go('#/train/' + t.id + '/edit');
   const trEs = document.getElementById('trEs'); if (trEs) trEs.onclick = () => go('#/train/' + t.id + '/es');
-  document.getElementById('trPrint').onclick = () => { reportAnim.start('Building your sign-in sheet', 'sheet'); go('#/train/' + t.id + '/print'); };
   document.getElementById('trDel').onclick = () => {
     if (!confirm('Delete the ' + K.one.toLowerCase() + ' "' + t.title + '" and its ' + people.length + ' signature(s)? This cannot be undone.')) return;
     trainings = trainings.filter(x => x.id !== t.id);
@@ -11045,6 +11273,7 @@ function signInSheetHtml(t) {
         ? '<tr><td>' + K.points + '</td><td>' + ((t.topics || []).length ? t.topics.map(esc).join('<br>') : blank) + '</td></tr>' : '') +
     '</tbody></table>' +
     (sheetKind(t) === 'talk' ? ((talkLang(t) !== 'en' || t.libId) && talkPoints(t).length ? '<div class="tk-ptitle">' + tl(t, K.points, 'points') + '</div>' : '') + talkPointsHtml(t, 'tk-print') : '') +
+    (sheetKind(t) === 'training' && fpOn(t.topics) ? fpPrintHtml(t) : '') +
     '<p style="margin:8px 0">' + (sheetKind(t) === 'talk' ? (talkLang(t) === 'es' ? TALK_ES.ack : talkLang(t) === 'both' ? K.ack + '<br><i>' + TALK_ES.ack + '</i>' : K.ack) : K.ack) + '</p>' +
     '<table class="si-table"><thead><tr><th class="num">#</th><th>' + tl(t, 'Printed name', 'name') + '</th><th>' + tl(t, 'Employer', 'employer') + '</th><th>' + tl(t, 'Signature', 'sig') + '</th></tr></thead>' +
     '<tbody>' + rows + '</tbody></table>' +
