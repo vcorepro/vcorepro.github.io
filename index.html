@@ -2790,6 +2790,31 @@ html body #app .hzd-ban .hzd-days { margin-left: auto; font-size: 13.5px; font-w
 html body #app .hzd-l2 { font-weight: 700 !important; color: #111827 !important; font-size: 15px !important; }
 html body #app .hzd-who { font-weight: 400 !important; color: #374151 !important; }
 html.dark body #app .hzd-l2 { color: #F3F4F6 !important; } html.dark body #app .hzd-who { color: #D1D5DB !important; }
+/* Dec 27, 2026 (Aldo): Hazard Corrected and Visit Summary screens */
+html body #app .hzd-ban.g .hzd-days, html body #app .hzd-ban.r .hzd-days { color: #fff; }
+html body #app .hzd-ban.g { background: #15803D !important; border-color: #15803D !important; color: #fff !important; }
+html.dark body #app .hzd-ban.g { background: #15803D !important; border-color: #15803D !important; color: #fff !important; }
+html body #app .vs-kv { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin-top: 12px; }
+html body #app .vs-kv span { display: block; font-size: 13px; color: #6B7280; } html body #app .vs-kv b { display: block; font-size: 15px; font-weight: 600; color: #111827; margin-top: 2px; }
+html body #app .vs-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+html body #app .vs-stats > div { background: #F9FAFB; border: 1px solid #EEF0F3; border-radius: 12px; padding: 10px 6px; text-align: center; }
+html body #app .vs-stats b { display: block; font-size: 24px; font-weight: 700; color: #111827; } html body #app .vs-stats span { font-size: 13px; font-weight: 500; color: #4B5563; }
+html body #app .vs-stats .c b { color: #15803D; } html body #app .vs-stats .o b { color: #B91C1C; }
+html body #app .vs-er { display: flex; align-items: center; gap: 6px; padding: 10px 0; border-top: 1px solid #F0F1F4; font-size: 15px; font-weight: 500; color: #111827; }
+html body #app .vs-er:first-of-type { border-top: 0; } html body #app .vs-er span { flex: 1; }
+html body #app .vs-er i { font-style: normal; font-size: 13px; font-weight: 600; color: #B91C1C; background: #FEF2F2; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+html body #app .vs-er i.c { color: #166534; background: #DCFCE7; }
+html body #app .vs-row { display: flex; gap: 12px; align-items: center; }
+html body #app .vs-ic { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex: none; }
+html body #app .vs-ic svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html body #app .vs-ic.g { background: #DCFCE7; color: #15803D; } html body #app .vs-ic.b { background: #DBEAFE; color: #2563EB; }
+html body #app .vs-rt { font-size: 15px; font-weight: 600; color: #111827; } html body #app .vs-rs { font-size: 13.5px; color: #4B5563; margin-top: 2px; }
+html body.hz-v2 #actions .hz-go { background: #2563EB !important; background-image: none !important; color: #fff !important; border: 0 !important; border-radius: 12px !important; box-shadow: none !important; }
+html.dark body #app .vs-kv span { color: #9CA3AF; } html.dark body #app .vs-kv b, html.dark body #app .vs-stats b, html.dark body #app .vs-er, html.dark body #app .vs-rt { color: #F3F4F6; }
+html.dark body #app .vs-stats > div { background: #111A2B; border-color: #2A3447; } html.dark body #app .vs-stats span, html.dark body #app .vs-rs { color: #B6BDCB; }
+html.dark body #app .vs-stats .c b { color: #4ADE80; } html.dark body #app .vs-stats .o b { color: #F87171; }
+html.dark body #app .vs-er { border-top-color: #2A3447; } html.dark body #app .vs-er i { background: #3B1C22; color: #F87171; } html.dark body #app .vs-er i.c { background: #14361F; color: #4ADE80; }
+html.dark body #app .vs-ic.g { background: #14361F; color: #4ADE80; } html.dark body #app .vs-ic.b { background: #16233D; color: #60A5FA; }
 /* Dec 12, 2026: VCORE level of control */
 .ctl-pick { display: flex; flex-direction: column; gap: 8px; }
 .ctl-pick button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text);
@@ -8175,7 +8200,9 @@ function renderDetail(insp) {
   // ---- Report ----
   // Dec 3, 2026: the "Some hazard items still have fields to finish." line under this button was removed
   // (each hazard row still shows its own "N to finish" tag).
-  html += '<button type="button" class="btn btn-primary report-big" id="reportBtn" style="margin-top:20px">View / Print Report</button>';
+  // Dec 27, 2026 (Aldo): Finish Visit opens the Visit Summary (hazards found, corrected, open, by employer)
+  html += '<button type="button" class="btn btn-secondary report-big" id="finishBtn" style="margin-top:20px">&#10003; Finish Visit &middot; Summary</button>';
+  html += '<button type="button" class="btn btn-primary report-big" id="reportBtn" style="margin-top:12px">View / Print Report</button>';
 
 
   // ---- Training Record (optional) ---- (Dec 3, 2026: renamed, and placed after the report button)
@@ -8205,6 +8232,7 @@ function renderDetail(insp) {
     pendingScroll = '';
     if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 30);
   }
+  document.getElementById('finishBtn').onclick = () => go('#/insp/' + insp.id + '/summary');
   document.getElementById('reportBtn').onclick = () => { reportAnim.start('Building your report'); go('#/insp/' + insp.id + '/report'); };
   document.getElementById('talkBtn').onclick = () => go('#/talk/new/' + insp.id);
 
@@ -8952,9 +8980,12 @@ function saveHazard(insp, existing, data, addNext, quick) {
   const now = new Date().toISOString();
   insp.hazards = insp.hazards || [];
   let target;
+  // Dec 27, 2026 (Aldo): remember if this save closes an open hazard, to show the Hazard Corrected screen
+  const justClosed = !!existing && existing.status !== 'corrected' && data.status === 'corrected';
   if (existing) {
     Object.assign(existing, data, { updatedAt: now });   // keeps id and createdAt
     target = existing;
+    if (justClosed && !target.closedOn) target.closedOn = todayISO();
   } else {
     target = Object.assign({ id: newId(), photos: [], createdAt: now, updatedAt: now }, data);
     insp.hazards.push(target);
@@ -8976,7 +9007,8 @@ function saveHazard(insp, existing, data, addNext, quick) {
   // New item + Save (not "Add Next") = done adding hazards, so go back to the inspection details.
   // If the form was opened from the details screen, step back to it (so Back doesn't show it twice).
   const details = '#/insp/' + insp.id;
-  if (existing) location.replace(hazardHash(insp.id, target.id));
+  if (justClosed) location.replace('#/insp/' + insp.id + '/hazard/' + target.id + '/done');   // Hazard Corrected screen
+  else if (existing) location.replace(hazardHash(insp.id, target.id));
   else if (lastScreenBeforeForm === details) history.back();
   else location.replace(details);
   return true;
@@ -9197,6 +9229,103 @@ function renderHazardView(insp, h) {
   ]);
 }
 
+
+/* =====================================================================
+   Dec 27, 2026 (Aldo): HAZARD CORRECTED and VISIT SUMMARY screens.
+   Same look as Hazard Details (flat top bar, solid banner, white cards, sticky bottom buttons).
+   ===================================================================== */
+const SVGI = d => '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
+const ICON_CHECK = SVGI('<path d="M5 12.5l4.5 4.5L19 7.5"/>');
+const ICON_WARN = SVGI('<path d="M12 3L22 20H2z"/><path d="M12 10v4.5M12 17.2v.1"/>');
+const ICON_CLOCK = SVGI('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>');
+const ICON_DOC = SVGI('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>');
+const vsDate = iso => iso ? new Date(iso + 'T12:00:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+
+/* Shown right after an open hazard is saved as corrected (Mark Corrected -> save). */
+function renderHazardDone(insp, h) {
+  if (h.status !== 'corrected') return location.replace(hazardHash(insp.id, h.id));
+  setBar('Hazard Corrected', '#/insp/' + insp.id);
+  document.body.classList.add('hz-v2');
+  const app = document.getElementById('app');
+  const title = h.interimHazard || h.interimCategory || (h.observation || 'Hazard').split('.')[0];
+  const attributed = isSingleEmployer(insp) ? clientOf(insp).name : h.attributedTo;
+  const closed = h.closedOn || todayISO();
+  const days = Math.max(0, Math.round((new Date(closed + 'T12:00:00') - new Date((insp.date || closed) + 'T12:00:00')) / 864e5));
+  const ab = h.abatementPhotos || [];
+  app.innerHTML = '<div class="hzd">' +
+    '<div class="hzd-ban g">' + ICON_CHECK + 'Corrected' + (h.interimCategory ? ' · ' + esc(h.interimCategory) : '') +
+      '<span class="hzd-days">' + esc(vsDate(closed)) + '</span></div>' +
+    '<div class="hzd-card hzd-main"><div class="hzd-t">' + esc(title) + '</div>' +
+      '<div class="hzd-s">' + esc([insp.company, h.location].filter(Boolean).join(' · ')) + '</div>' +
+      '<div class="hzd-l2">Attributed To</div>' +
+      '<div class="hzd-who">' + esc(attributed || '') + (insp.date ? ' · Found ' + esc(vsDate(insp.date)) : '') + '</div>' +
+      (ab.length ? '<div class="hzd-ph">' + ab.map((id, i) => '<button type="button" class="ph" data-id="' + esc(id) + '" aria-label="Open abatement photo ' + (i + 1) + '"><img data-photo="' + esc(id) + '" alt="Abatement photo ' + (i + 1) + '"></button>').join('') +
+        '<div class="hzd-cap">Abatement Photo' + (ab.length > 1 ? 's (' + ab.length + ')' : '') + '</div></div>' : '') +
+    '</div>' +
+    '<div class="hzd-card"><div class="hzd-l">Abatement</div>' +
+      ((h.abatementNote || '').trim() ? '<div class="hzd-p">' + escLines(h.abatementNote) + '</div>' : '<span class="wu-missing">No abatement note entered</span>') +
+      '<div class="vs-kv"><div><span>Corrected</span><b>' + esc(prettyDate(closed)) + '</b></div><div><span>Days open</span><b>' + days + '</b></div></div></div>' +
+    '<div class="hzd-card"><div class="vs-row"><span class="vs-ic g">' + ICON_CLOCK + '</span><div><div class="vs-rt">Saved to this hazard</div>' +
+      '<div class="vs-rs">Written up ' + esc(vsDate(insp.date)) + ' · Corrected ' + esc(vsDate(closed)) + '</div></div></div></div>' +
+  '</div>';
+  showPhotos(app);
+  app.querySelectorAll('button.ph').forEach(b => { b.onclick = () => openLightbox(b.dataset.id); });
+  setActions([
+    makeButton('View Hazard', 'btn-secondary hz-edit', () => location.replace(hazardHash(insp.id, h.id))),
+    makeButton('Back to Hazards', 'btn-primary hz-go', () => go('#/'))
+  ]);
+}
+
+/* Visit Summary: opened with "Finish Visit" on the visit. Works for visits with and without hazards. */
+function renderVisitSummary(insp) {
+  setBar('Visit Summary', '#/insp/' + insp.id);
+  document.body.classList.add('hz-v2');
+  const app = document.getElementById('app');
+  const hz = insp.hazards || [];
+  const open = hz.filter(h => h.status !== 'corrected').length;
+  const fixed = hz.length - open;
+  const client = clientOf(insp);
+  const me = (insp.inspector || loadCompany().consultantName || '').trim();
+  const kv = (k, v) => v ? '<div><span>' + esc(k) + '</span><b>' + esc(v) + '</b></div>' : '';
+  let html = '<div class="hzd">';
+  html += hz.length
+    ? '<div class="hzd-ban ' + (open ? 'r' : 'g') + '">' + (open ? ICON_WARN : ICON_CHECK) +
+        hz.length + ' Hazard' + (hz.length === 1 ? '' : 's') + ' Found · ' + (open ? open + ' Open' : 'All Corrected') +
+        '<span class="hzd-days">' + esc(vsDate(insp.date)) + '</span></div>'
+    : '<div class="hzd-ban g">' + ICON_CHECK + 'No Hazards Found<span class="hzd-days">' + esc(vsDate(insp.date)) + '</span></div>';
+  html += '<div class="hzd-card hzd-main"><div class="hzd-t">' + esc(insp.company || 'Untitled visit') + '</div>' +
+    (insp.siteAddress ? '<div class="hzd-s">' + escLines(insp.siteAddress) + '</div>' : '') +
+    '<div class="vs-kv">' +
+      kv(client.type === 'sub' ? 'Subcontractor (Client)' : 'General Contractor', client.name) +
+      kv('Visit Date', prettyDate(insp.date)) +
+      kv('Inspector', me) +
+      (hz.length ? '' : kv('Hazards', '0 recorded')) +
+    '</div></div>';
+  if (hz.length) {
+    html += '<div class="hzd-card"><div class="hzd-l">Hazards</div><div class="vs-stats">' +
+      '<div><b>' + hz.length + '</b><span>Found</span></div>' +
+      '<div class="c"><b>' + fixed + '</b><span>Corrected</span></div>' +
+      '<div class="o"><b>' + open + '</b><span>Open</span></div></div></div>';
+    if (!isSingleEmployer(insp) && client.type !== 'sub') {
+      const by = {};
+      hz.forEach(h => { const k = (h.attributedTo || 'Not attributed').trim(); (by[k] = by[k] || { o: 0, c: 0 }); h.status === 'corrected' ? by[k].c++ : by[k].o++; });
+      const rows = Object.keys(by).sort((a, b) => by[b].o - by[a].o || a.localeCompare(b));
+      html += '<div class="hzd-card"><div class="hzd-l">By Employer</div>' + rows.map(k =>
+        '<div class="vs-er"><span>' + esc(k) + '</span>' +
+          (by[k].o ? '<i>' + by[k].o + ' open</i>' : '') + (by[k].c ? '<i class="c">' + by[k].c + ' corrected</i>' : '') + '</div>').join('') + '</div>';
+    }
+  } else {
+    html += '<div class="hzd-card"><div class="hzd-l">Finding</div><div class="hzd-p">No hazards were observed in the areas inspected during this visit.</div></div>';
+  }
+  html += '<div class="hzd-card"><div class="vs-row"><span class="vs-ic b">' + ICON_DOC + '</span><div><div class="vs-rt">Inspection report ready</div>' +
+    '<div class="vs-rs">' + (hz.length ? 'Every hazard with photos, standards and the employer responsible.' : 'The report records the visit and the no-hazards finding.') + '</div></div></div></div>';
+  html += '</div>';
+  app.innerHTML = html;
+  setActions([
+    makeButton('Done', 'btn-secondary hz-edit', () => go('#/')),
+    makeButton('View Report', 'btn-primary hz-go', () => { reportAnim.start('Building your report'); go('#/insp/' + insp.id + '/report'); })
+  ]);
+}
 
 /* =====================================================================
    8b. SCREEN: PRINTABLE REPORT
@@ -11838,6 +11967,7 @@ function render() {
 
     if (parts[2] === 'photos') return renderPhotos(insp);
     if (parts[2] === 'people') return renderPeople(insp);
+    if (parts[2] === 'summary') return renderVisitSummary(insp);   // Dec 27, 2026: Visit Summary
     if (parts[2] === 'report') return renderReport(insp, parts[3] ? decodeURIComponent(parts[3]) : '');
     if (parts[2] === 'hazard') {
       if (parts[3] === 'new') return renderHazardForm(insp, null, false);
@@ -11848,6 +11978,7 @@ function render() {
         return location.replace('#/insp/' + insp.id);
       }
       if (parts[4] === 'close') return renderHazardForm(insp, h, false, true);   // Close Hazard & Add Abatement
+      if (parts[4] === 'done') return renderHazardDone(insp, h);   // Dec 27, 2026: Hazard Corrected confirmation
       return parts[4] === 'edit' ? renderHazardForm(insp, h) : renderHazardView(insp, h);
     }
     renderDetail(insp);
